@@ -340,17 +340,14 @@
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!f.checkValidity()){f.reportValidity();return;}
-    var fn=f.firstName.value.trim(),ln=f.lastName.value.trim(),em=f.email.value.trim(),
-        co=f.company.value.trim(),rsEl=f.querySelector('input[name=reason]:checked'),
-        rs=rsEl?rsEl.value:'Not specified';
-    var subject='DB Pulse Hub \u2014 download request';
-    var body='Download request for DB Pulse Hub.\n\nName: '+fn+' '+ln+'\nWork email: '+em+'\nCompany: '+(co||'-')+'\nReason: '+rs+'\n';
-    /* MVP: opens the visitor's mail client to send us the request; we reply with the link.
-       To auto-deliver, replace this with a POST to your form/CRM endpoint (e.g. Formspree/Hostinger). */
-    window.location.href='mailto:hello@dbpulsehub.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    document.getElementById('dlThanksMsg').textContent='We\u2019ll email your download link to '+em+' shortly.';
-    f.style.display='none';
-    document.getElementById('dlThanks').style.display='block';
+    var lead={firstName:f.firstName.value.trim(),lastName:f.lastName.value.trim(),
+      email:f.email.value.trim(),company:f.company.value.trim(),
+      reason:(f.querySelector('input[name=reason]:checked')||{}).value||'Not specified',
+      ts:new Date().toISOString()};
+    try{sessionStorage.setItem('dbpulse_lead',JSON.stringify(lead));}catch(_){}
+    /* TODO: POST `lead` to your form/CRM endpoint (Formspree/Hostinger) to capture it and
+       trigger the download email. For now it unlocks the downloads page below. */
+    window.location.href='downloads.html';
   });
 })();
 </script>
