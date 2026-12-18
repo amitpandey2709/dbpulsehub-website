@@ -1,0 +1,32 @@
+/* Shared site navigation bar. Self-contained (hardcoded colors) so it drops into
+   any page regardless of that page's own stylesheet. Class prefix: sn- */
+.sn{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);
+  background:rgba(11,16,32,.8);border-bottom:1px solid #223059}
+.sn-in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;
+  justify-content:space-between;height:62px}
+.sn-left{display:flex;align-items:center;gap:22px}
+.sn-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.sn-logo:hover{text-decoration:none}
+.sn-dot{width:12px;height:12px;border-radius:50%;background:#38d6b0;box-shadow:0 0 12px #38d6b0}
+.sn-links{display:flex;gap:2px;align-items:center}
+.sn-links>a,.sn-item>button{color:#9aa6c4;font-weight:500;font-size:15px;padding:8px 12px;
+  border-radius:8px;background:none;border:none;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px}
+.sn-links>a:hover,.sn-item>button:hover,.sn-item:hover>button,.sn-item:focus-within>button{color:#e7ecf7;text-decoration:none}
+.sn-item{position:relative}
+.sn-caret{font-size:9px;opacity:.75;transition:transform .15s}
+.sn-item:hover .sn-caret,.sn-item:focus-within .sn-caret{transform:rotate(180deg)}
+.sn-drop{position:absolute;top:calc(100% + 6px);left:0;min-width:244px;background:#121a35;
+  border:1px solid #223059;border-radius:12px;padding:8px;display:none;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:50}
+.sn-item:hover>.sn-drop,.sn-item:focus-within>.sn-drop{display:block}
+.sn-drop a{display:block;color:#e7ecf7;padding:9px 11px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none}
+.sn-drop a:hover{background:#0f1730;text-decoration:none}
+.sn-drop a small{display:block;color:#9aa6c4;font-weight:400;font-size:12px;margin-top:1px}
+.sn-right{display:flex;gap:18px;align-items:center}
+.sn-right>a:not(.sn-btn){color:#9aa6c4;font-weight:500;font-size:15px;text-decoration:none}
+.sn-right>a:not(.sn-btn):hover{color:#e7ecf7;text-decoration:none}
+.sn-btn{display:inline-block;background:linear-gradient(135deg,#4f8cff,#3b6ddb);color:#fff;
+  padding:11px 20px;border-radius:9px;font-weight:700;font-size:15px;text-decoration:none}
+.sn-btn:hover{text-decoration:none;filter:brightness(1.08)}
+@media(max-width:900px){.sn-links,.sn-right>a:not(.sn-btn){display:none}}
