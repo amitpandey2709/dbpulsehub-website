@@ -335,6 +335,11 @@
 </section>
 <script>
 (function(){
+  /* Lead capture via Web3Forms (https://web3forms.com): submissions are emailed to the inbox
+     you verify (e.g. hello@dbpulsehub.com). The access key is public by design — safe to commit.
+     Setup: verify your email at web3forms.com, then paste the key below. Until it's set, the form
+     still unlocks the downloads page; it just doesn't record the lead. */
+  var WEB3FORMS_KEY='YOUR_ACCESS_KEY';   /* <-- paste your Web3Forms access key here */
   var f=document.getElementById('dlForm');
   if(!f)return;
   f.addEventListener('submit',function(e){
@@ -345,8 +350,23 @@
       reason:(f.querySelector('input[name=reason]:checked')||{}).value||'Not specified',
       ts:new Date().toISOString()};
     try{sessionStorage.setItem('dbpulse_lead',JSON.stringify(lead));}catch(_){}
-    /* TODO: POST `lead` to your form/CRM endpoint (Formspree/Hostinger) to capture it and
-       trigger the download email. For now it unlocks the downloads page below. */
+    if(WEB3FORMS_KEY && WEB3FORMS_KEY!=='YOUR_ACCESS_KEY'){
+      try{
+        fetch('https://api.web3forms.com/submit',{
+          method:'POST', keepalive:true,
+          headers:{'Content-Type':'application/json', Accept:'application/json'},
+          body:JSON.stringify({
+            access_key:WEB3FORMS_KEY,
+            subject:'DB Pulse Hub \u2014 download request',
+            from_name:'DB Pulse Hub website',
+            name:lead.firstName+' '+lead.lastName,
+            email:lead.email,
+            company:lead.company||'-',
+            reason:lead.reason
+          })
+        }).catch(function(){});
+      }catch(_){}
+    }
     window.location.href='downloads.html';
   });
 })();
