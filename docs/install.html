@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Install — DB Pulse Hub docs</title>
+<meta name="description" content="Install — DB Pulse Hub documentation." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
+<link rel="stylesheet" href="docs.css" />
+</head>
+<body>
+<header class="dnav"><div class="wrap dnav-in">
+  <a class="logo" href="/"><span class="dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+  <nav class="dnav-links">
+    <a href="/#features">Features</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="index.html">Docs</a>
+    <a class="btn" href="/#download">Download</a>
+  </nav>
+</div></header>
+<div class="wrap layout">
+  <aside class="side">
+    <div class="side-t">Documentation</div>
+    <a href="index.html">Overview</a>
+    <a href="install.html" class="on">Install</a>
+    <a href="admin.html">Admin &amp; manager guide</a>
+    <a href="deployment.html">Production deployment</a>
+  </aside>
+  <main class="doc">
+<h1>Installing DB Pulse Hub</h1>
+<p>There are several ways to get DB Pulse Hub running, online or in an air-gapped (offline) environment:</p>
+<ul><li><strong>Installer script</strong> (<code>install.sh</code> / <code>install.ps1</code>) — Docker-based, Linux and Windows</li><li><strong>Air-gapped bundle</strong> — a <code>docker save</code> image tarball you import on a server with no internet</li><li><strong>Helm chart</strong> — for Kubernetes</li><li><strong>docker compose</strong> — see <a href="deployment.html">DEPLOYMENT.md</a> for the production stack with an Nginx TLS proxy</li></ul>
+<p>All methods run the same hub image. Everything the hub stores lives in one data volume (<code>/data</code>): the SQLite store and the encryption key. <strong>Back that volume up.</strong></p>
+<hr>
+<h2>1. Installer script (online)</h2>
+<p>The scripts in <code><code>install/</code></code> install Docker&#x27;s DB Pulse Hub image and start it. They need Docker (Docker Engine on Linux, Docker Desktop on Windows).</p>
+<h3>Linux</h3>
+<pre><code class="lang-bash">cd install
+./install.sh install
+# private registry:   ./install.sh install --registry registry.company.com
+# custom port:        ./install.sh install --port 9000</code></pre>
+<h3>Windows (PowerShell)</h3>
+<pre><code class="lang-powershell">cd install
+.\install.ps1 install
+# private registry:   .\install.ps1 install -Registry registry.company.com
+# custom port:        .\install.ps1 install -Port 9000</code></pre>
+<p>When it finishes it prints the URL and the one-time <strong>setup token</strong> — open the URL and paste the token to create the first admin. For production, put the hub behind a TLS reverse proxy (see <a href="deployment.html">DEPLOYMENT.md</a>).</p>
+<p>Useful commands:</p>
+<pre><code class="lang-bash">./install.sh uninstall     # stop &amp; remove the container (keeps the data volume)</code></pre>
+<p>Environment overrides (both scripts): <code>DBPULSE_IMAGE</code>, <code>DBPULSE_TAG</code>, <code>DBPULSE_PORT</code>, <code>DBPULSE_NAME</code>, <code>DBPULSE_VOLUME</code>, <code>DBPULSE_REGISTRY</code>.</p>
+<hr>
+<h2>2. Air-gapped (offline) install</h2>
+<p>For servers with no internet access, build a <strong>bundle</strong> on a connected machine and carry it across. The bundle is the offline equivalent of a package repository: a tarball holding the hub&#x27;s Docker image (<code>docker save</code>) plus the run files. No internet is needed on the target.</p>
+<p><strong>On a machine with internet</strong> (and the image available or pullable):</p>
+<pre><code class="lang-bash">cd install
+./install.sh bundle                      # writes dbpulse-bundle-6.7.7.tgz
+# Windows:  .\install.ps1 bundle</code></pre>
+<p><strong>Copy the <code>.tgz</code> to the air-gapped server</strong>, then import and start it:</p>
+<pre><code class="lang-bash">./install.sh install --offline dbpulse-bundle-6.7.7.tgz
+# Windows:  .\install.ps1 install -Offline dbpulse-bundle-6.7.7.tgz</code></pre>
+<p>The script runs <code>docker load</code> from the bundle instead of pulling, then starts the hub exactly as the online install does. To refresh an offline server later, build a new bundle from the new image tag and run <code>install --offline</code> again (the data volume is kept).</p>
+<blockquote><p>The closed-source <strong>compiled</strong> image works the same way — build the bundle from <code>dbpulse-hub:&lt;version&gt;-release</code> (set <code>DBPULSE_TAG=6.7.7-release</code>).</p></blockquote>
+<hr>
+<h2>3. Helm chart (Kubernetes)</h2>
+<p>The chart is in <code><code>deploy/helm/dbpulse-hub</code></code>.</p>
+<pre><code class="lang-bash">helm install dbpulse ./deploy/helm/dbpulse-hub \
+  --set image.repository=&lt;your-registry&gt;/dbpulse-hub \
+  --set image.tag=6.7.7</code></pre>
+<p>Enable an Ingress with TLS:</p>
+<pre><code class="lang-bash">helm install dbpulse ./deploy/helm/dbpulse-hub \
+  --set ingress.enabled=true \
+  --set ingress.host=dbpulse.company.com \
+  --set ingress.className=nginx \
+  --set ingress.tls.enabled=true \
+  --set ingress.tls.secretName=dbpulse-tls</code></pre>
+<p>For a private registry, create an image pull secret and pass <code>--set imagePullSecret=&lt;name&gt;</code>. Put sensitive settings (<code>DBPULSE_SECRET_KEY</code>, <code>DBPULSE_API_TOKEN</code>) in a Secret and pass <code>--set envFromSecret=&lt;secret-name&gt;</code>.</p>
+<p>After install, Helm prints how to read the setup token and reach the hub. The chart keeps the hub&#x27;s <code>/data</code> on a PersistentVolumeClaim — <strong>include it in your backups</strong>. Keep <code>replicaCount: 1</code>; the hub uses a single SQLite store.</p>
+<p><strong>Air-gapped Kubernetes:</strong> load the image into your cluster&#x27;s own registry (or every node) first, then point <code>image.repository</code> at it.</p>
+<hr>
+<h2>After installing</h2>
+<ol><li>Create the first admin from the setup token.</li><li>Activate your licence under <strong>Settings → Licences</strong>.</li><li>Create a read-only monitoring user on each database (scripts in <code>sql/</code>), then add the databases via <strong>Add instance</strong> or <strong>Discovery</strong>.</li></ol>
+<p>See <a href="deployment.html">DEPLOYMENT.md</a> for the full production walk-through (TLS, hardening, day-2 ops).</p>
+  </main>
+</div>
+<footer><div class="wrap">© <span id="yr"></span> DB Pulse Hub · <a href="/">dbpulsehub.com</a></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

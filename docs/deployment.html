@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Production deployment — DB Pulse Hub docs</title>
+<meta name="description" content="Production deployment — DB Pulse Hub documentation." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
+<link rel="stylesheet" href="docs.css" />
+</head>
+<body>
+<header class="dnav"><div class="wrap dnav-in">
+  <a class="logo" href="/"><span class="dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+  <nav class="dnav-links">
+    <a href="/#features">Features</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="index.html">Docs</a>
+    <a class="btn" href="/#download">Download</a>
+  </nav>
+</div></header>
+<div class="wrap layout">
+  <aside class="side">
+    <div class="side-t">Documentation</div>
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="admin.html">Admin &amp; manager guide</a>
+    <a href="deployment.html" class="on">Production deployment</a>
+  </aside>
+  <main class="doc">
+<h1>Deploying DB Pulse Hub for a company</h1>
+<p>DB Pulse Hub is one small web application the company runs on its own server. It connects <em>out</em> to each database with a read-only login and never installs anything on the database servers.</p>
+<p>This guide uses the production compose file in this repo:</p>
+<ul><li><code><code>docker-compose.prod.yml</code></code> — the hub behind an Nginx TLS reverse proxy</li><li><code><code>deploy/nginx/dbpulse.conf</code></code> — the Nginx site config</li></ul>
+<hr>
+<h2>1. Plan it</h2>
+<ul><li><strong>One hub for the company.</strong> A single hub monitors all the databases. Put it on one small Linux VM.</li><li><strong>Sizing:</strong> 2 vCPU / 4 GB RAM handles dozens of instances. History is kept in a SQLite file, so allow a few GB of disk.</li><li><strong>Network:</strong> the hub must reach each database&#x27;s port (5432, 3306, 1433, …). Databases do <strong>not</strong> need to reach the hub.</li><li><strong>Access:</strong> decide who signs in (admins vs. read-only viewers) and keep it behind your VPN or SSO.</li></ul>
+<h2>2. Prerequisites</h2>
+<ul><li><strong>Docker</strong> and <strong>Docker Compose</strong> on the server.</li><li>A <strong>DNS name</strong> (e.g. <code>dbpulse.company.com</code>) and a <strong>TLS certificate</strong> for it.</li><li>The hub image available on the server: pull it from your private registry, e.g. <code>docker pull &lt;your-registry&gt;/dbpulse-hub:6.7.7</code>, or build it from source.</li></ul>
+<h2>3. Get the files onto the server</h2>
+<p>Copy this repo (or at least <code>docker-compose.prod.yml</code>, the <code>deploy/</code> folder and <code>.env.example</code>) to the server, e.g. <code>/opt/dbpulse/</code>.</p>
+<p>If you pulled the image under a registry name, edit the <code>image:</code> line in <code>docker-compose.prod.yml</code> to match (e.g. <code>&lt;your-registry&gt;/dbpulse-hub:6.7.7</code>).</p>
+<h2>4. Add your TLS certificate</h2>
+<p>Put the certificate chain and private key where Nginx expects them:</p>
+<pre><code>deploy/nginx/certs/fullchain.pem      # certificate + intermediate chain
+deploy/nginx/certs/privkey.pem        # private key</code></pre>
+<ul><li>With <strong>Let&#x27;s Encrypt</strong>, these are the <code>fullchain.pem</code> and <code>privkey.pem</code> certbot produces — copy or symlink them in.</li><li>Edit <code>server_name _;</code> in <code>deploy/nginx/dbpulse.conf</code> to your real host name.</li><li><strong>For a quick test only</strong>, you can self-sign (browsers will warn): ``<code> openssl req -x509 -newkey rsa:2048 -nodes -days 365 \ -keyout deploy/nginx/certs/privkey.pem \ -out   deploy/nginx/certs/fullchain.pem \ -subj &quot;/CN=dbpulse.company.com&quot; </code>``</li></ul>
+<h2>5. Set the environment</h2>
+<p>Copy <code>.env.example</code> to <code>.env</code>. The two settings that matter most for production:</p>
+<ul><li><strong><code>DBPULSE_SECRET_KEY</code></strong> — encrypts stored database passwords. Generate one and keep it safe: ``<code> python -c &quot;from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())&quot; </code>`<code> If you leave it empty, the hub generates one into </code>/data/secret.key` on first start — back that up.</li><li><strong><code>DBPULSE_API_TOKEN</code></strong> — set this <strong>only</strong> if scripts or Virtual DBA will call the hub&#x27;s API. It has admin rights, so treat it like a password. Leave it blank otherwise.</li></ul>
+<p>Sign-in is already on (<code>DBPULSE_AUTH=1</code>) and the Secure cookie is enabled over HTTPS (<code>DBPULSE_COOKIE_SECURE=auto</code>) in the compose file. Every other setting in <code>.env.example</code> is optional and has a sensible default.</p>
+<h2>6. Start it</h2>
+<pre><code>docker compose -f docker-compose.prod.yml up -d</code></pre>
+<p>Only Nginx is published to the host (ports 80 and 443). Plain HTTP is redirected to HTTPS, and Nginx forwards to the hub on its internal port 8080, passing <code>X-Forwarded-Proto</code> so the hub issues a Secure cookie.</p>
+<p>Check both containers are healthy:</p>
+<pre><code>docker compose -f docker-compose.prod.yml ps</code></pre>
+<h2>7. Create the first admin</h2>
+<p>On first start the hub writes a <strong>one-time setup token</strong> to <code>/data/first-admin-token.txt</code>:</p>
+<pre><code>docker compose -f docker-compose.prod.yml exec dbpulse cat /data/first-admin-token.txt</code></pre>
+<p>Open <code>https://&lt;your-host&gt;/</code>, paste the token, and create the first admin. Then add colleagues under <strong>Users &amp; sign-ins</strong> — give them <strong>viewer</strong> accounts unless they must change settings.</p>
+<p><em>(For unattended setup, set <code>DBPULSE_ADMIN_USER</code> / <code>DBPULSE_ADMIN_PASSWORD</code> in <code>.env</code> and the first admin is created on startup instead.)</em></p>
+<h2>8. Activate the licence</h2>
+<p>Go to <strong>Settings → Licences → Register key</strong> and paste the key you were issued. The free tier covers 2 instances; the key adds the rest. If your key is bound to this hub, copy the <strong>Hub ID</strong> shown on that page and send it when requesting the key.</p>
+<h2>9. Create a read-only monitoring user on each database</h2>
+<p>This is the only step that touches the databases. For each one, a DBA runs the matching script from <code>sql/</code> once, to create a least-privilege, read-only login. The hub then signs in with it.</p>
+<table><thead><tr><th>Engine</th><th>Script</th></tr></thead><tbody><tr><td>PostgreSQL</td><td><code>sql/postgresql_monitoring_user.sql</code></td></tr><tr><td>MySQL / MariaDB</td><td><code>sql/mysql_monitoring_user.sql</code></td></tr><tr><td>MongoDB</td><td><code>sql/mongodb_monitoring_user.js</code> (run against the primary or mongos)</td></tr><tr><td>SQL Server</td><td><code>sql/mssql_monitoring_user.sql</code></td></tr><tr><td>Oracle</td><td><code>sql/oracle_monitoring_user.sql</code></td></tr><tr><td>ClickHouse</td><td><code>sql/clickhouse_monitoring_user.sql</code></td></tr><tr><td>CockroachDB</td><td><code>sql/cockroachdb_monitoring_user.sql</code></td></tr><tr><td>Redis</td><td><code>sql/redis_monitoring_user.acl</code></td></tr></tbody></table>
+<p>Managed-cloud variants (RDS, Azure, Cloud SQL) are under <code>sql/cloud/</code>.</p>
+<h2>10. Add the databases</h2>
+<ul><li><strong>Add instance</strong> (one at a time): choose engine/vendor/version, enter host, port and the monitoring login, click <strong>Test connection</strong>, then <strong>Add &amp; assess</strong>.</li><li><strong>Discovery</strong> (bulk): scan an IP range you are authorised to scan and register what it finds.</li></ul>
+<p>The hub then assesses health, security, performance and backups on a schedule you can set per instance.</p>
+<h2>11. Set up alerting</h2>
+<p>Under <strong>Settings</strong>, create <strong>Alert rules</strong> and <strong>Notification</strong> channels (Email, Slack, PagerDuty, ServiceNow, or a webhook) so the hub tells your team about problems.</p>
+<h2>12. Run it day to day</h2>
+<ul><li><strong>Back up the <code>dbpulse-data</code> volume.</strong> It holds the SQLite store <em>and</em> the encryption key. Lose the key and stored database passwords can&#x27;t be decrypted.</li><li><strong>Upgrade:</strong> change the image tag, then <code>docker compose -f docker-compose.prod.yml up -d</code>. The store migrates itself; the volume carries your data forward.</li><li><strong>Certificate renewal:</strong> drop the new cert into <code>deploy/nginx/certs/</code> and <code>docker compose -f docker-compose.prod.yml restart nginx</code>.</li></ul>
+<h2>Hardening checklist</h2>
+<ul><li>Keep sign-in <strong>on</strong>; set <code>DBPULSE_SECRET_KEY</code>; keep TLS terminated at Nginx.</li><li>Give each person their own account; use <strong>viewer</strong> unless they must change things.</li><li>Set <code>DBPULSE_API_TOKEN</code> only if scripts need it, and guard it like a password.</li><li>Restrict Discovery scans to ranges you are <strong>authorised</strong> to scan.</li><li>Treat exported evidence reports like audit evidence — they contain account names and security config.</li><li>Review <code>app/data/versions.json</code> each quarter (vendor release cadence).</li></ul>
+<h2>Adding Virtual DBA (the suite)</h2>
+<p>To also run the automation side, deploy <strong>Virtual DBA</strong> next to the hub with <code>suite/docker-compose.suite.yml</code>. It links Virtual DBA to the hub, and a single <strong>bundle licence key</strong> (<code>--product both</code>) unlocks both. Virtual DBA has the same first-run and licence steps.</p>
+  </main>
+</div>
+<footer><div class="wrap">© <span id="yr"></span> DB Pulse Hub · <a href="/">dbpulsehub.com</a></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

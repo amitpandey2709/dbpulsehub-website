@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documentation — DB Pulse Hub docs</title>
+<meta name="description" content="Documentation — DB Pulse Hub documentation." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
+<link rel="stylesheet" href="docs.css" />
+</head>
+<body>
+<header class="dnav"><div class="wrap dnav-in">
+  <a class="logo" href="/"><span class="dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+  <nav class="dnav-links">
+    <a href="/#features">Features</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="index.html">Docs</a>
+    <a class="btn" href="/#download">Download</a>
+  </nav>
+</div></header>
+<div class="wrap layout">
+  <aside class="side">
+    <div class="side-t">Documentation</div>
+    <a href="index.html" class="on">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="admin.html">Admin &amp; manager guide</a>
+    <a href="deployment.html">Production deployment</a>
+  </aside>
+  <main class="doc">
+<h1>DB Pulse Hub documentation</h1>
+<p>Everything you need to install, run and administer DB Pulse Hub &mdash; the agentless,
+read-only monitoring hub for eight database engines.</p>
+<div class="cards">
+  <a class="dcard" href="install.html"><h3>Install &rarr;</h3><p>Installer script, air-gapped bundle, Helm or Docker Compose.</p></a>
+  <a class="dcard" href="admin.html"><h3>Admin &amp; manager guide &rarr;</h3><p>Sign-in, licence activation, users &amp; roles, downloads, audit.</p></a>
+  <a class="dcard" href="deployment.html"><h3>Production deployment &rarr;</h3><p>The full production stack behind Nginx TLS, hardening and day-2 ops.</p></a>
+</div>
+<h2>Quickstart</h2>
+<pre><code>docker run -d --name dbpulse-hub -p 8080:8080 \
+  -v dbpulse-data:/data \
+  ghcr.io/amitpandey2709/dbpulse-hub:6.7.8</code></pre>
+<p>Then open <strong>http://localhost:8080</strong> and create your admin account.</p>
+  </main>
+</div>
+<footer><div class="wrap">© <span id="yr"></span> DB Pulse Hub · <a href="/">dbpulsehub.com</a></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

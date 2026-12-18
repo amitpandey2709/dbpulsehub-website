@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin & manager guide — DB Pulse Hub docs</title>
+<meta name="description" content="Admin & manager guide — DB Pulse Hub documentation." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
+<link rel="stylesheet" href="docs.css" />
+</head>
+<body>
+<header class="dnav"><div class="wrap dnav-in">
+  <a class="logo" href="/"><span class="dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+  <nav class="dnav-links">
+    <a href="/#features">Features</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="index.html">Docs</a>
+    <a class="btn" href="/#download">Download</a>
+  </nav>
+</div></header>
+<div class="wrap layout">
+  <aside class="side">
+    <div class="side-t">Documentation</div>
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="admin.html" class="on">Admin &amp; manager guide</a>
+    <a href="deployment.html">Production deployment</a>
+  </aside>
+  <main class="doc">
+<h1>DB Pulse Hub — Administrator &amp; Manager Guide</h1>
+<p>This guide is for the person who runs DB Pulse Hub for a company — a <strong>manager, team lead, or administrator</strong>. It covers signing in, activating your licence, creating and managing user accounts, and the self-service <strong>Downloads</strong> page.</p>
+<blockquote><p><strong>Roles at a glance.</strong> DB Pulse Hub has two roles:</p>
+<ul><li><strong>Admin</strong> — full control: manage users, activate/manage licences, change settings, add databases. Give this to managers, leads, and DBAs who need to make changes.</li><li><strong>Viewer</strong> — read-only: can see every dashboard, health score and alert, but cannot change anything (they can still change their own password). Give this to team members who only need to watch.</li></ul></blockquote>
+<hr>
+<h2>1. Installing / going live (IT / ops)</h2>
+<p>Whoever runs your servers installs the hub once. See <strong><a href="install.html">INSTALL.md</a></strong> for all methods (installer script, air-gapped bundle, Helm) and <strong><a href="deployment.html">DEPLOYMENT.md</a></strong> for the production setup behind TLS.</p>
+<p>The short version:</p>
+<pre><code class="lang-bash">./install.sh install        # Linux   (or  .\install.ps1 install  on Windows)</code></pre>
+<p>When it finishes it prints the <strong>URL</strong> and a <strong>one-time setup token</strong>. Ops hands those to the manager who will become the first admin.</p>
+<hr>
+<h2>2. First sign-in (becoming the first admin)</h2>
+<ol><li>Open the hub <strong>URL</strong> in a browser. Because no user exists yet, the hub shows a <strong>&quot;Finish setting up&quot;</strong> screen.</li><li>Paste the <strong>one-time setup token</strong>, then choose the management <strong>username and password</strong>. This first account is created as an <strong>Admin</strong>. The token is single-use and will not work again.</li></ol>
+<p>Unattended alternative: ops can set <code>DBPULSE_ADMIN_USER</code> and <code>DBPULSE_ADMIN_PASSWORD</code> before first start, and the admin is created automatically — then just share those credentials.</p>
+<hr>
+<h2>3. Activate your licence</h2>
+<p>The hub runs with a free allowance out of the box. A paid licence raises the number of database instances you may register.</p>
+<ol><li>You receive a <strong>licence key</strong> (a signed string beginning <code>DBP1-…</code>) from DB Pulse.</li><li>Sign in as an Admin and go to <strong>Settings → Licences</strong>.</li><li>Click <strong>Register key</strong>, paste the key, and save.</li><li>The <strong>Covers</strong> column shows what the key unlocks (e.g. <em>DB Pulse Hub</em>, or <em>DB Pulse Hub + Virtual DBA</em> for a bundle), and your allowed instance count goes up.</li></ol>
+<p>Notes:</p>
+<ul><li>The hub <strong>enforces</strong> the instance count. When all licensed slots are in use, adding another database is blocked until you register more capacity.</li><li>To add seats later, register an additional/replacement key the same way.</li><li>You can <strong>View</strong> a key, <strong>export the key list to CSV</strong>, or <strong>Delete</strong> a key you no longer use.</li><li>The current seat usage (allowed / used / available) is also shown on the <strong>Downloads</strong> page.</li></ul>
+<hr>
+<h2>4. Create and manage user accounts</h2>
+<p>The <strong>Users &amp; sign-ins</strong> page is visible only to Admins.</p>
+<p><strong>Create a user</strong></p>
+<ol><li>Click your username (top-right) → <strong>Users &amp; sign-ins</strong> (or go to <code>#/users</code>).</li><li>Click <strong>New user</strong>. Enter a <strong>username</strong> and a <strong>password</strong>, and choose a <strong>role</strong>:<ul><li><strong>Admin</strong> — for other managers/leads/DBAs who manage the hub.</li><li><strong>Viewer (read-only)</strong> — for team members who only watch.</li></ul></li><li>Save, and give that person their username and password. Ask them to change it on first sign-in.</li></ol>
+<p><strong>Manage existing users</strong> (all from the same page)</p>
+<ul><li><strong>Change role</strong> — promote a lead to Admin, or demote to Viewer, with the role dropdown.</li><li><strong>Reset password</strong> — for someone locked out.</li><li><strong>Disable</strong> — revoke access immediately while keeping the account and its history.</li><li><strong>Delete</strong> — remove the account entirely.</li></ul>
+<blockquote><p><strong>Safety rail:</strong> the hub will not let you delete, disable, or demote the <strong>last</strong> active Admin, so management can never lock itself out.</p></blockquote>
+<hr>
+<h2>5. How a team member signs in</h2>
+<ol><li>The team member opens the hub <strong>URL</strong> and signs in with the username and password you gave them.</li><li>They should change their own password: username menu → <strong>Change password</strong>. A Viewer can always change their own password even though they cannot change anything else.</li><li>What they see depends on role — an Admin sees Users and Settings; a Viewer sees read-only dashboards with no edit or add buttons.</li></ol>
+<hr>
+<h2>6. The Downloads page (self-service)</h2>
+<p>Any signed-in user can open <strong>Settings → Downloads</strong> to get the files they need to roll the product out and onboard databases, without emailing files around:</p>
+<ul><li><strong>Deployment</strong> — the installer scripts (<code>install.sh</code>, <code>install.ps1</code>), the production <code>docker-compose.prod.yml</code>, the Nginx TLS config, and a one-click <strong>deployment kit (.zip)</strong> that bundles them with the guides.</li><li><strong>Database monitoring users</strong> — the read-only monitoring-user script for each engine (PostgreSQL, MySQL/MariaDB, MongoDB, Redis, SQL Server, Oracle, CockroachDB, ClickHouse). A DBA runs the script for their engine to create the least-privilege account the hub connects with.</li><li><strong>Guides</strong> — this admin guide, the install guide, and the deployment guide.</li></ul>
+<p>The page also shows your <strong>licence edition and seat usage</strong> (allowed / used / available). Admins get a link straight to <strong>Settings → Licences</strong> to add capacity.</p>
+<hr>
+<h2>7. Oversight (audit)</h2>
+<p>The <strong>Users &amp; sign-ins</strong> page also shows the <strong>sign-in and audit events</strong>: who signed in, when, from where, and account changes (created, role changed, disabled, deleted). This is your record of who has access and what happened.</p>
+<p>For <strong>automation</strong> (scheduled reports, scripts), ops can set <code>DBPULSE_API_TOKEN</code>; it authenticates as admin via <code>Authorization: Bearer …</code> so you never share a person&#x27;s login with a script.</p>
+<hr>
+<h2>8. Quick reference</h2>
+<table><thead><tr><th>Task</th><th>Where</th><th>Who</th></tr></thead><tbody><tr><td>First admin</td><td>&quot;Finish setting up&quot; screen (setup token)</td><td>First manager</td></tr><tr><td>Activate / add licence</td><td>Settings → Licences</td><td>Admin</td></tr><tr><td>Create / edit / disable users</td><td>Settings → Users &amp; sign-ins</td><td>Admin</td></tr><tr><td>Change own password</td><td>Username menu → Change password</td><td>Everyone</td></tr><tr><td>Download installer / SQL scripts / guides</td><td>Settings → Downloads</td><td>Everyone (signed in)</td></tr><tr><td>View sign-in &amp; audit events</td><td>Settings → Users &amp; sign-ins</td><td>Admin</td></tr><tr><td>See licence seat usage</td><td>Settings → Downloads (or Licences)</td><td>Everyone (signed in)</td></tr></tbody></table>
+  </main>
+</div>
+<footer><div class="wrap">© <span id="yr"></span> DB Pulse Hub · <a href="/">dbpulsehub.com</a></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
