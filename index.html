@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DB Pulse Hub — Agentless database monitoring for 8 engines</title>
+<meta name="description" content="DB Pulse Hub is an agentless, read-only monitoring hub for PostgreSQL, MySQL, MongoDB, Redis, CockroachDB, SQL Server, Oracle and ClickHouse. Self-hosted, Docker-ready, offline-licensed." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#0e1530; --panel:#121a35; --panel2:#0f1730;
+    --ink:#e7ecf7; --muted:#9aa6c4; --line:#223059;
+    --brand:#4f8cff; --brand2:#38d6b0; --warn:#ffcf5c;
+    --radius:14px; --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:linear-gradient(180deg,#0b1020,#0a0f1e 40%,#0b1020);line-height:1.55}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),#3b6ddb);color:#fff}
+  .btn-primary:hover{text-decoration:none;filter:brightness(1.07)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{text-decoration:none;border-color:var(--brand)}
+
+  /* header */
+  header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+    background:rgba(11,16,32,.72);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff}
+  .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--brand2);box-shadow:0 0 12px var(--brand2)}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:var(--muted);font-weight:500}
+  .nav-links a:hover{color:var(--ink);text-decoration:none}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+
+  /* hero */
+  .hero{padding:84px 0 56px;text-align:center}
+  .badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+    color:var(--brand2);font-size:13px;font-weight:600;margin-bottom:22px}
+  .hero h1{font-size:clamp(32px,5vw,56px);line-height:1.08;margin:0 0 18px;color:#fff;letter-spacing:-.5px}
+  .hero h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:720px;margin:0 auto 30px}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .subtle{color:var(--muted);font-size:14px;margin-top:16px}
+
+  section{padding:64px 0}
+  .eyebrow{color:var(--brand2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;text-align:center}
+  h2.sec{font-size:clamp(26px,3.4vw,38px);text-align:center;margin:8px 0 10px;color:#fff}
+  .sec-sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 42px}
+
+  /* engines */
+  .engines{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:820px){.engines{grid-template-columns:repeat(2,1fr)}}
+  .engine{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;font-weight:600}
+  .engine span{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:4px}
+
+  /* features */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px}
+  .card h3{margin:0 0 8px;color:#fff;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:rgba(79,140,255,.14);margin-bottom:14px;font-size:20px}
+
+  /* how */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  @media(max-width:900px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:22px;
+    width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .step code{display:block;background:#070b16;border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+    margin-top:12px;color:#8fd6c4;font-size:13px;overflow-x:auto}
+
+  /* pricing */
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:980px){.tiers{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.tiers{grid-template-columns:1fr}}
+  .tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+  .tier.pop{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 18px 40px -20px var(--brand)}
+  .tier h3{margin:0 0 4px;color:#fff}
+  .tier .price{font-size:30px;font-weight:800;color:#fff;margin:8px 0}
+  .tier .price small{font-size:14px;color:var(--muted);font-weight:500}
+  .tier ul{list-style:none;padding:0;margin:14px 0 20px;flex:1}
+  .tier li{padding:7px 0;color:var(--muted);font-size:14px;border-bottom:1px dashed var(--line)}
+  .tier li b{color:var(--ink)}
+  .tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--brand2);margin-bottom:8px}
+
+  /* cta band */
+  .band{background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(56,214,176,.12));
+    border:1px solid var(--line);border-radius:18px;padding:44px;text-align:center}
+  .band h2{color:#fff;margin:0 0 10px;font-size:28px}
+  .band p{color:var(--muted);margin:0 0 22px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px;margin-top:30px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+  .foot a{color:var(--muted);margin-right:18px}
+  .note{background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.3);color:var(--warn);
+    border-radius:10px;padding:10px 14px;font-size:13px;display:inline-block}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="logo"><span class="dot"></span> DB&nbsp;Pulse&nbsp;Hub</div>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#databases">Databases</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#docs">Docs</a>
+      <a class="btn btn-primary" href="#download">Download free</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">● Agentless · Read-only · Self-hosted</span>
+    <h1>One hub to watch <span class="grad">every database</span> you run</h1>
+    <p class="lead">DB Pulse Hub connects over the network with a read-only user — no agents to install on your servers — and gives you dashboards, query performance, schema-change tracking, alerts, security scans, HA/DR and backup monitoring across eight database engines.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#download">Download free</a>
+      <a class="btn btn-ghost" href="#demo">See the live demo</a>
+    </div>
+    <div class="subtle">Free tier monitors up to 2 instances · runs in Docker · your data never leaves your network</div>
+  </div>
+</section>
+
+<!-- DATABASES -->
+<section id="databases">
+  <div class="wrap">
+    <div class="eyebrow">Supported engines</div>
+    <h2 class="sec">Eight databases, one pane of glass</h2>
+    <p class="sec-sub">Relational, distributed, NoSQL, and in-memory — monitored the same way, with engine-aware checks.</p>
+    <div class="engines">
+      <div class="engine">PostgreSQL<span>+ managed (RDS, Aurora)</span></div>
+      <div class="engine">MySQL / MariaDB<span>+ managed</span></div>
+      <div class="engine">MongoDB<span>+ Atlas</span></div>
+      <div class="engine">Redis<span>+ managed</span></div>
+      <div class="engine">CockroachDB<span>distributed SQL</span></div>
+      <div class="engine">SQL Server<span>on-prem & cloud</span></div>
+      <div class="engine">Oracle<span>enterprise</span></div>
+      <div class="engine">ClickHouse<span>analytics</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">What you get</div>
+    <h2 class="sec">Everything a DBA checks — automated</h2>
+    <p class="sec-sub">Continuous, read-only collection turns scattered checks into live dashboards and an audit trail.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📊</div><h3>Live dashboards</h3><p>Health, connections, throughput and resource use per instance, grouped by estate — with history and a time picker.</p></div>
+      <div class="card"><div class="ic">🐢</div><h3>Query performance</h3><p>Top statements, plans and EXPLAIN capture, with per-interval and hourly rollups to find the regressions that matter.</p></div>
+      <div class="card"><div class="ic">🧬</div><h3>Schema-change tracking</h3><p>An object catalog captured after each assessment surfaces tables, indexes and schema-change events over time.</p></div>
+      <div class="card"><div class="ic">🔔</div><h3>Alerts & integrations</h3><p>Rule-based alerting on the metrics you care about, routed to the channels your team already uses.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>Security & compliance</h3><p>Scheduled security scans and inactivity checks per engine, with findings you can act on.</p></div>
+      <div class="card"><div class="ic">🔁</div><h3>HA / DR & backups</h3><p>Topology and replication-lag monitoring, DR-drill tracking, and backup detection with RPO targets.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2 class="sec">Running in three steps</h2>
+    <p class="sec-sub">No agents on your database servers. Create a read-only monitoring user, start the hub, and add your instances.</p>
+    <div class="steps">
+      <div class="step"><h3>Create a monitoring user</h3><p>Run the provided read-only script against each engine. The hub only ever reads.</p><code>psql -f postgresql_monitoring_user.sql</code></div>
+      <div class="step"><h3>Start the hub</h3><p>One container, your data on a local volume.</p><code>docker run -p 8080:8080 \
+  -v dbpulse-data:/data dbpulse-hub</code></div>
+      <div class="step"><h3>Add your databases</h3><p>Sign in, add each instance's host and the read-only credentials, and watch the dashboards fill in.</p><code>https://your-host/ → Add server</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2 class="sec">Start free. Pay by the number of instances.</h2>
+    <p class="sec-sub">Licences are verified offline — no phone-home. Figures below are placeholders to finalise before launch.</p>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tag">Get started</div>
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>Up to <b>2 instances</b></li>
+          <li>All 8 engines</li>
+          <li>Core monitoring</li>
+          <li>Community support</li>
+        </ul>
+        <a class="btn btn-ghost" href="#download">Download</a>
+      </div>
+      <div class="tier pop">
+        <div class="tag">Most popular</div>
+        <h3>Startup</h3>
+        <div class="price">$—<small>/mo</small></div>
+        <ul>
+          <li>Up to <b>5 instances</b></li>
+          <li>All features</li>
+          <li>Alerts & integrations</li>
+          <li>Email support</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Buy a licence</a>
+      </div>
+      <div class="tier">
+        <div class="tag">Scale</div>
+        <h3>Growth</h3>
+        <div class="price">$—<small>/mo</small></div>
+        <ul>
+          <li>Up to <b>20 instances</b></li>
+          <li>All features</li>
+          <li>Priority support</li>
+          <li>Onboarding help</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Buy a licence</a>
+      </div>
+      <div class="tier">
+        <div class="tag">Enterprise</div>
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <ul>
+          <li><b>Unlimited</b> instances</li>
+          <li>All features</li>
+          <li>SLA & dedicated support</li>
+          <li>Invoicing</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD / DEMO -->
+<section id="download">
+  <div class="wrap">
+    <div class="band">
+      <h2>Download DB Pulse Hub free</h2>
+      <p>Pull the image, start the container, and you're monitoring in minutes. The free tier covers up to two instances with no time limit.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Get the download</a>
+        <a class="btn btn-ghost" id="demo" href="#contact">Try the live demo</a>
+      </div>
+      <div style="margin-top:18px"><span class="note">Download &amp; demo links go live once the public registry and demo instance are set up.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="docs">
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px"><span class="dot"></span> DB Pulse Hub</div>
+      <div>Agentless, read-only database monitoring.<br/>Self-hosted. Your data stays in your network.</div>
+    </div>
+    <div>
+      <div style="color:var(--ink);font-weight:600;margin-bottom:10px">Resources</div>
+      <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><br/>
+      <a href="#docs">Install guide</a><a href="#docs">Admin guide</a>
+    </div>
+    <div id="contact">
+      <div style="color:var(--ink);font-weight:600;margin-bottom:10px">Contact</div>
+      <div>Questions & licence enquiries:<br/><a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:24px;color:var(--muted)">© <span id="yr"></span> DB Pulse Hub. All rights reserved.</div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
