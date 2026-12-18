@@ -245,22 +245,115 @@
 </section>
 
 <!-- DOWNLOAD / DEMO -->
+<style>
+  .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;
+    background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(56,214,176,.12));
+    border:1px solid var(--line);border-radius:18px;padding:40px}
+  @media(max-width:860px){.dl-grid{grid-template-columns:1fr;gap:26px}}
+  .dl-left .eyebrow{text-align:left;margin-bottom:10px}
+  .dl-left h2{text-align:left;margin:0 0 12px}
+  .dl-left p{color:var(--muted);margin:0 0 18px}
+  .dl-left .points{list-style:none;padding:0;margin:0 0 20px}
+  .dl-left .points li{color:#cfd6ea;padding:5px 0;font-size:15px}
+  .dl-left .points li b{color:#fff}
+  .dl-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .dl-card h3{margin:0 0 4px;color:#fff;font-size:20px}
+  .dl-card .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .dl-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.dl-row{grid-template-columns:1fr}}
+  .dl-field{margin-bottom:14px;text-align:left}
+  .dl-field label{display:block;color:#dfe6f5;font-size:13px;font-weight:600;margin-bottom:6px}
+  .dl-field label .req{color:#ff8080}
+  .dl-field input{width:100%;background:#0a1124;border:1px solid var(--line);border-radius:8px;
+    padding:11px 12px;color:var(--ink);font-size:14px;font-family:inherit}
+  .dl-field input:focus{outline:none;border-color:var(--brand)}
+  .dl-field input::placeholder{color:#5e6b8c}
+  .dl-reason{margin-bottom:18px;text-align:left}
+  .dl-reason .lab{color:#dfe6f5;font-size:13px;font-weight:600;margin-bottom:8px}
+  .dl-reason label{display:flex;align-items:center;gap:9px;color:#cfd6ea;font-size:14px;padding:4px 0;cursor:pointer}
+  .dl-reason input{accent-color:var(--brand)}
+  .dl-btn{width:100%;background:linear-gradient(135deg,var(--brand),#3b6ddb);color:#fff;border:none;
+    border-radius:9px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .dl-btn:hover{filter:brightness(1.08)}
+  .dl-thanks{display:none;background:rgba(56,214,176,.1);border:1px solid rgba(56,214,176,.4);
+    color:#8fd6c4;border-radius:10px;padding:18px;text-align:left}
+  .dl-privacy{color:var(--muted);font-size:12px;margin:12px 0 0;text-align:center}
+  .dl-privacy a{color:var(--muted)}
+</style>
 <section id="download">
   <div class="wrap">
-    <div class="band">
-      <h2>Download DB Pulse Hub — free</h2>
-      <p>Pull the image and run one container. The free tier monitors up to two instances, with no time limit.</p>
-      <pre style="text-align:left;background:#070b16;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;color:#8fd6c4;font-size:14px;max-width:760px;margin:0 auto 16px"><code>docker run -d --name dbpulse-hub \
-  -p 8080:8080 -v dbpulse-data:/data \
-  ghcr.io/amitpandey2709/dbpulse-hub:6.7.8</code></pre>
-      <p style="font-size:14px">Then open <b style="color:#fff">http://localhost:8080</b>, create your admin account, and add your databases. For production (HTTPS behind a reverse proxy) see the <a href="docs/install.html">install guide</a>.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/users/amitpandey2709/packages/container/package/dbpulse-hub">View on GHCR</a>
-        <a class="btn btn-ghost" id="demo" href="#contact">Live demo — coming soon</a>
+    <div class="dl-grid">
+      <div class="dl-left">
+        <div class="eyebrow">Free download</div>
+        <h2 class="sec">Get DB Pulse Hub</h2>
+        <p>Ready to get started? Tell us where to send your download link and you'll be monitoring in minutes.</p>
+        <ul class="points">
+          <li>✓ <b>Free tier</b> — monitor up to 2 instances, no time limit</li>
+          <li>✓ Runs in <b>Docker</b> on Linux or Windows</li>
+          <li>✓ Your data <b>never leaves your network</b></li>
+        </ul>
+        <a class="btn btn-ghost" href="#databases">Check supported databases</a>
+        <div id="demo" style="margin-top:14px;color:var(--muted);font-size:13px">Live demo — coming soon</div>
+      </div>
+
+      <div class="dl-card">
+        <form id="dlForm" novalidate>
+          <h3>Download DB Pulse Hub</h3>
+          <p class="sub">Enter your details to get your download link.</p>
+          <div class="dl-row">
+            <div class="dl-field">
+              <label for="dlFn">First name <span class="req">*</span></label>
+              <input id="dlFn" name="firstName" type="text" required autocomplete="given-name" />
+            </div>
+            <div class="dl-field">
+              <label for="dlLn">Last name <span class="req">*</span></label>
+              <input id="dlLn" name="lastName" type="text" required autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="dl-field">
+            <label for="dlEm">Work email <span class="req">*</span></label>
+            <input id="dlEm" name="email" type="email" required autocomplete="email" />
+          </div>
+          <div class="dl-field">
+            <label for="dlCo">Company</label>
+            <input id="dlCo" name="company" type="text" placeholder="Optional" autocomplete="organization" />
+          </div>
+          <div class="dl-reason">
+            <div class="lab">Reason for download</div>
+            <label><input type="radio" name="reason" value="New installation" /> New installation</label>
+            <label><input type="radio" name="reason" value="Upgrading existing installation" /> Upgrading existing installation</label>
+          </div>
+          <button class="dl-btn" type="submit">Get download link</button>
+          <p class="dl-privacy">We'll only use your details to send your download and occasional product updates. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        </form>
+        <div id="dlThanks" class="dl-thanks">
+          <strong>Thanks!</strong> <span id="dlThanksMsg">We'll email your download link shortly.</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var f=document.getElementById('dlForm');
+  if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return;}
+    var fn=f.firstName.value.trim(),ln=f.lastName.value.trim(),em=f.email.value.trim(),
+        co=f.company.value.trim(),rsEl=f.querySelector('input[name=reason]:checked'),
+        rs=rsEl?rsEl.value:'Not specified';
+    var subject='DB Pulse Hub \u2014 download request';
+    var body='Download request for DB Pulse Hub.\n\nName: '+fn+' '+ln+'\nWork email: '+em+'\nCompany: '+(co||'-')+'\nReason: '+rs+'\n';
+    /* MVP: opens the visitor's mail client to send us the request; we reply with the link.
+       To auto-deliver, replace this with a POST to your form/CRM endpoint (e.g. Formspree/Hostinger). */
+    window.location.href='mailto:hello@dbpulsehub.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    document.getElementById('dlThanksMsg').textContent='We\u2019ll email your download link to '+em+' shortly.';
+    f.style.display='none';
+    document.getElementById('dlThanks').style.display='block';
+  });
+})();
+</script>
 
 <footer id="docs">
   <div class="wrap foot">
