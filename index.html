@@ -30,12 +30,27 @@
   header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
     background:rgba(11,16,32,.72);border-bottom:1px solid var(--line)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav-left{display:flex;align-items:center;gap:22px}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff}
   .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--brand2);box-shadow:0 0 12px var(--brand2)}
-  .nav-links{display:flex;gap:26px;align-items:center}
-  .nav-links a{color:var(--muted);font-weight:500}
-  .nav-links a:hover{color:var(--ink);text-decoration:none}
-  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+  .nav-links{display:flex;gap:2px;align-items:center}
+  .nav-links>a,.nav-item>button{color:var(--muted);font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px;
+    background:none;border:none;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .nav-links>a:hover,.nav-item>button:hover,.nav-item:hover>button,.nav-item:focus-within>button{color:var(--ink);text-decoration:none}
+  .nav-item{position:relative}
+  .caret{font-size:9px;opacity:.75;transition:transform .15s}
+  .nav-item:hover .caret,.nav-item:focus-within .caret{transform:rotate(180deg)}
+  .drop{position:absolute;top:calc(100% + 6px);left:0;min-width:244px;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:8px;display:none;
+    box-shadow:0 14px 34px rgba(0,0,0,.45);z-index:30}
+  .nav-item:hover>.drop,.nav-item:focus-within>.drop{display:block}
+  .drop a{display:block;color:var(--ink);padding:9px 11px;border-radius:8px;font-weight:600;font-size:14px}
+  .drop a:hover{background:var(--panel2);text-decoration:none}
+  .drop a small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:1px}
+  .nav-right{display:flex;gap:18px;align-items:center}
+  .nav-right>a:not(.btn){color:var(--muted);font-weight:500;font-size:15px}
+  .nav-right>a:not(.btn):hover{color:var(--ink);text-decoration:none}
+  @media(max-width:900px){.nav-links,.nav-right>a:not(.btn){display:none}}
 
   /* hero */
   .hero{padding:84px 0 56px;text-align:center}
@@ -108,15 +123,36 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <div class="logo"><span class="dot"></span> DB&nbsp;Pulse&nbsp;Hub</div>
-    <nav class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#databases">Databases</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="docs/">Docs</a>
-      <a class="btn btn-primary" href="#download">Download free</a>
-    </nav>
+    <div class="nav-left">
+      <div class="logo"><span class="dot"></span> DB&nbsp;Pulse&nbsp;Hub</div>
+      <nav class="nav-links">
+        <div class="nav-item">
+          <button type="button">Solutions <span class="caret">&#9660;</span></button>
+          <div class="drop">
+            <a href="#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+            <a href="#features">Query performance<small>Slow queries, plans, advisories</small></a>
+            <a href="#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+            <a href="#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+          </div>
+        </div>
+        <a href="#databases">Databases</a>
+        <a href="#pricing">Pricing</a>
+        <div class="nav-item">
+          <button type="button">Resources <span class="caret">&#9660;</span></button>
+          <div class="drop">
+            <a href="docs/">Documentation<small>Guides and reference</small></a>
+            <a href="docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+            <a href="#download">Downloads<small>Get the latest release</small></a>
+            <a href="docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <a href="#demo">Demo</a>
+      <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+      <a class="btn btn-primary" href="#download">Get Started</a>
+    </div>
   </div>
 </header>
 
