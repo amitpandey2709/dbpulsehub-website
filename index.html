@@ -118,6 +118,7 @@
   .rcard h3{margin:0 0 6px;color:#fff;font-size:18px}
   .rcard p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
   .rcard .arw{color:var(--brand);font-weight:600;margin-top:14px;font-size:14px}
+  .seccard .ic{background:rgba(56,214,176,.14)}
 
   /* feature highlights (alternating) */
   .feat{padding:34px 0}
@@ -500,6 +501,23 @@
       <div class="step"><h3>Start the hub</h3><p>One container, your data on a local volume.</p><code>docker run -p 8080:8080 \
   -v dbpulse-data:/data dbpulse-hub</code></div>
       <div class="step"><h3>Add your databases</h3><p>Sign in, add each instance's host and the read-only credentials, and watch the dashboards fill in.</p><code>https://your-host/ &rarr; Add server</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security">
+  <div class="wrap">
+    <div class="eyebrow">Security &amp; privacy</div>
+    <h2 class="sec">Built to sit safely next to your databases</h2>
+    <p class="sec-sub">DB Pulse Hub is designed so that adding monitoring never widens your attack surface or sends your data anywhere.</p>
+    <div class="grid">
+      <div class="card seccard"><div class="ic">&#128274;</div><h3>Read-only by design</h3><p>The monitoring user you create has read-only grants. The hub reads metrics and metadata — it never writes to or changes your data.</p></div>
+      <div class="card seccard"><div class="ic">&#129513;</div><h3>Agentless</h3><p>No agent runs on your database servers. One hub connects over the network, so there's far less to install, patch and secure.</p></div>
+      <div class="card seccard"><div class="ic">&#127968;</div><h3>Self-hosted</h3><p>The hub runs entirely inside your own infrastructure and stores its data on a local volume. Your monitoring data never leaves your network.</p></div>
+      <div class="card seccard"><div class="ic">&#128225;</div><h3>No phone-home</h3><p>Licences are verified offline with Ed25519 signatures. The product makes no outbound calls to us and runs fully air-gapped.</p></div>
+      <div class="card seccard"><div class="ic">&#128101;</div><h3>Roles &amp; access control</h3><p>Sign in with admin and viewer roles — viewers get read-only access to every screen — and administrative actions are kept in an audit trail.</p></div>
+      <div class="card seccard"><div class="ic">&#128272;</div><h3>Encrypted in transit</h3><p>Serve the console over HTTPS/TLS and connect to each database over its encrypted protocol where supported.</p></div>
     </div>
   </div>
 </section>
