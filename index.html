@@ -248,13 +248,16 @@
 <section id="download">
   <div class="wrap">
     <div class="band">
-      <h2>Download DB Pulse Hub free</h2>
-      <p>Pull the image, start the container, and you're monitoring in minutes. The free tier covers up to two instances with no time limit.</p>
+      <h2>Download DB Pulse Hub — free</h2>
+      <p>Pull the image and run one container. The free tier monitors up to two instances, with no time limit.</p>
+      <pre style="text-align:left;background:#070b16;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;color:#8fd6c4;font-size:14px;max-width:760px;margin:0 auto 16px"><code>docker run -d --name dbpulse-hub \
+  -p 8080:8080 -v dbpulse-data:/data \
+  ghcr.io/amitpandey2709/dbpulse-hub:6.7.8</code></pre>
+      <p style="font-size:14px">Then open <b style="color:#fff">http://localhost:8080</b>, create your admin account, and add your databases. For production (HTTPS behind a reverse proxy) see the install guide.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#contact">Get the download</a>
-        <a class="btn btn-ghost" id="demo" href="#contact">Try the live demo</a>
+        <a class="btn btn-primary" href="https://github.com/users/amitpandey2709/packages/container/package/dbpulse-hub">View on GHCR</a>
+        <a class="btn btn-ghost" id="demo" href="#contact">Live demo — coming soon</a>
       </div>
-      <div style="margin-top:18px"><span class="note">Download &amp; demo links go live once the public registry and demo instance are set up.</span></div>
     </div>
   </div>
 </section>
