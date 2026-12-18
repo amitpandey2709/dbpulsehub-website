@@ -26,6 +26,15 @@
   .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
   .btn-ghost:hover{text-decoration:none;border-color:var(--brand)}
 
+  /* announcement bar */
+  .announce{background:linear-gradient(90deg,#141d3e,#123047);border-bottom:1px solid var(--line);font-size:13.5px}
+  .announce .wrap{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 44px 9px 20px;position:relative}
+  .announce span.lbl{color:#cfd6ea}
+  .announce a{color:#8fd6c4;font-weight:600}
+  .announce .x{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:17px;line-height:1}
+  .announce.hide{display:none}
+  @media(max-width:640px){.announce .wrap{font-size:12.5px;text-align:center}}
+
   /* header */
   header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
     background:rgba(11,16,32,.72);border-bottom:1px solid var(--line)}
@@ -52,17 +61,26 @@
   .nav-right>a:not(.btn):hover{color:var(--ink);text-decoration:none}
   @media(max-width:900px){.nav-links,.nav-right>a:not(.btn){display:none}}
 
-  /* hero */
-  .hero{padding:84px 0 56px;text-align:center}
-  .badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;
-    color:var(--brand2);font-size:13px;font-weight:600;margin-bottom:22px}
-  .hero h1{font-size:clamp(32px,5vw,56px);line-height:1.08;margin:0 0 18px;color:#fff;letter-spacing:-.5px}
-  .hero h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:720px;margin:0 auto 30px}
-  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .subtle{color:var(--muted);font-size:14px;margin-top:16px}
+  /* hero (two column) */
+  .hero2{padding:62px 0 50px;background:
+    radial-gradient(900px 420px at 15% 0%,rgba(79,140,255,.16),transparent 60%),
+    radial-gradient(760px 420px at 100% 20%,rgba(56,214,176,.12),transparent 55%)}
+  .hero2 .cols{display:grid;grid-template-columns:1.04fr 1fr;gap:46px;align-items:center}
+  @media(max-width:940px){.hero2 .cols{grid-template-columns:1fr;gap:34px;text-align:center}}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);
+    border-radius:999px;color:var(--brand2);font-size:13px;font-weight:600;margin-bottom:18px;background:rgba(56,214,176,.06)}
+  .hero2 h1{font-size:clamp(32px,4.7vw,54px);line-height:1.06;margin:0 0 18px;color:#fff;letter-spacing:-.6px}
+  .hero2 h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero2 p.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);margin:0 0 26px;max-width:560px}
+  @media(max-width:940px){.hero2 p.lead{margin-left:auto;margin-right:auto}}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  @media(max-width:940px){.hero-cta{justify-content:center}}
+  .trust{color:var(--muted);font-size:13.5px;margin-top:18px}
+  .trust b{color:#cfd6ea;font-weight:600}
+  .mockwrap svg{width:100%;height:auto;display:block;border-radius:14px;
+    box-shadow:0 34px 80px -34px rgba(0,0,0,.85)}
 
-  section{padding:64px 0}
+  section{padding:62px 0}
   .eyebrow{color:var(--brand2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;text-align:center}
   h2.sec{font-size:clamp(26px,3.4vw,38px);text-align:center;margin:8px 0 10px;color:#fff}
   .sec-sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 42px}
@@ -73,7 +91,7 @@
   .engine{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;font-weight:600}
   .engine span{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:4px}
 
-  /* features */
+  /* features grid */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   @media(max-width:900px){.grid{grid-template-columns:1fr}}
   .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
@@ -82,6 +100,23 @@
   .card p{margin:0;color:var(--muted);font-size:15px}
   .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
     background:rgba(79,140,255,.14);margin-bottom:14px;font-size:20px}
+
+  /* feature highlights (alternating) */
+  .feat{padding:34px 0}
+  .feat .row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  @media(max-width:860px){.feat .row{grid-template-columns:1fr;gap:26px}}
+  .feat .pill{display:inline-block;color:var(--brand2);font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;font-size:12px;margin-bottom:8px}
+  .feat h3{font-size:clamp(22px,2.7vw,30px);color:#fff;margin:0 0 12px;letter-spacing:-.3px}
+  .feat p{color:var(--muted);margin:0 0 16px;font-size:16px}
+  .feat ul{list-style:none;padding:0;margin:0 0 18px}
+  .feat li{color:#cfd6ea;padding:5px 0;font-size:15px}
+  .feat li:before{content:"\2713";color:var(--brand2);font-weight:700;margin-right:10px}
+  .feat .more{color:var(--brand);font-weight:600}
+  .feat .shot svg{width:100%;height:auto;display:block;border-radius:14px;
+    box-shadow:0 26px 60px -34px rgba(0,0,0,.8)}
+  .feat.alt .txt{order:2}
+  @media(max-width:860px){.feat.alt .txt{order:0}}
 
   /* how */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
@@ -111,15 +146,61 @@
     border:1px solid var(--line);border-radius:18px;padding:44px;text-align:center}
   .band h2{color:#fff;margin:0 0 10px;font-size:28px}
   .band p{color:var(--muted);margin:0 0 22px}
+  .chips{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:14px}
+  .chips span:before{content:"\2714";color:var(--brand2);margin-right:8px}
 
   footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px;margin-top:30px}
-  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
-  .foot a{color:var(--muted);margin-right:18px}
-  .note{background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.3);color:var(--warn);
-    border-radius:10px;padding:10px 14px;font-size:13px;display:inline-block}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+  @media(max-width:760px){.foot{grid-template-columns:1fr 1fr}}
+  .foot h4{color:var(--ink);font-weight:600;margin:0 0 10px;font-size:14px}
+  .foot a{color:var(--muted);display:block;margin-bottom:7px}
+
+  /* download */
+  .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;
+    background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(56,214,176,.12));
+    border:1px solid var(--line);border-radius:18px;padding:40px}
+  @media(max-width:860px){.dl-grid{grid-template-columns:1fr;gap:26px}}
+  .dl-left .eyebrow{text-align:left;margin-bottom:10px}
+  .dl-left h2{text-align:left;margin:0 0 12px}
+  .dl-left p{color:var(--muted);margin:0 0 18px}
+  .dl-left .points{list-style:none;padding:0;margin:0 0 20px}
+  .dl-left .points li{color:#cfd6ea;padding:5px 0;font-size:15px}
+  .dl-left .points li b{color:#fff}
+  .dl-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .dl-card h3{margin:0 0 4px;color:#fff;font-size:20px}
+  .dl-card .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .dl-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.dl-row{grid-template-columns:1fr}}
+  .dl-field{margin-bottom:14px;text-align:left}
+  .dl-field label{display:block;color:#dfe6f5;font-size:13px;font-weight:600;margin-bottom:6px}
+  .dl-field label .req{color:#ff8080}
+  .dl-field input{width:100%;background:#0a1124;border:1px solid var(--line);border-radius:8px;
+    padding:11px 12px;color:var(--ink);font-size:14px;font-family:inherit}
+  .dl-field input:focus{outline:none;border-color:var(--brand)}
+  .dl-field input::placeholder{color:#5e6b8c}
+  .dl-reason{margin-bottom:18px;text-align:left}
+  .dl-reason .lab{color:#dfe6f5;font-size:13px;font-weight:600;margin-bottom:8px}
+  .dl-reason label{display:flex;align-items:center;gap:9px;color:#cfd6ea;font-size:14px;padding:4px 0;cursor:pointer}
+  .dl-reason input{accent-color:var(--brand)}
+  .dl-btn{width:100%;background:linear-gradient(135deg,var(--brand),#3b6ddb);color:#fff;border:none;
+    border-radius:9px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .dl-btn:hover{filter:brightness(1.08)}
+  .dl-thanks{display:none;background:rgba(56,214,176,.1);border:1px solid rgba(56,214,176,.4);
+    color:#8fd6c4;border-radius:10px;padding:18px;text-align:left}
+  .dl-privacy{color:var(--muted);font-size:12px;margin:12px 0 0;text-align:center}
+  .dl-privacy a{color:var(--muted)}
 </style>
 </head>
 <body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="lbl">New: DB Pulse Hub <b style="color:#fff">6.7.8</b> is on Docker Hub — one-line install for 8 engines.</span>
+    <a href="#download">Get started &rarr;</a>
+    <button class="x" id="annX" aria-label="Dismiss announcement">&times;</button>
+  </div>
+</div>
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -157,16 +238,65 @@
 </header>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero2">
   <div class="wrap">
-    <span class="badge">● Agentless · Read-only · Self-hosted</span>
-    <h1>One hub to watch <span class="grad">every database</span> you run</h1>
-    <p class="lead">DB Pulse Hub connects over the network with a read-only user — no agents to install on your servers — and gives you dashboards, query performance, schema-change tracking, alerts, security scans, HA/DR and backup monitoring across eight database engines.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#download">Download free</a>
-      <a class="btn btn-ghost" href="#demo">See the live demo</a>
+    <div class="cols">
+      <div>
+        <span class="badge">&#9679; Agentless &middot; Read-only &middot; Self-hosted</span>
+        <h1>Watch <span class="grad">every database</span> you run — from one hub</h1>
+        <p class="lead">DB Pulse Hub connects over the network with a read-only user — no agents on your servers — and turns scattered checks into live dashboards, query performance, change tracking, alerts, security scans and HA/DR monitoring across eight engines.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#download">Download free</a>
+          <a class="btn btn-ghost" href="#demo">See the live demo</a>
+        </div>
+        <div class="trust">Free tier includes <b>2 instances</b> &middot; <b>no agents</b> &middot; your data <b>never leaves your network</b></div>
+      </div>
+      <div class="mockwrap">
+        <svg viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DB Pulse Hub dashboard preview">
+          <defs>
+            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4f8cff" stop-opacity=".55"/><stop offset="1" stop-color="#4f8cff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="680" height="440" rx="14" fill="#0e1530"/>
+          <rect x="0" y="0" width="680" height="38" rx="14" fill="#121a35"/>
+          <rect x="0" y="24" width="680" height="14" fill="#121a35"/>
+          <circle cx="22" cy="19" r="5" fill="#ff5f57"/><circle cx="40" cy="19" r="5" fill="#febc2e"/><circle cx="58" cy="19" r="5" fill="#28c840"/>
+          <rect x="250" y="11" width="180" height="15" rx="7" fill="#0b1020"/>
+          <rect x="0" y="38" width="62" height="402" fill="#0b1020"/>
+          <circle cx="31" cy="68" r="6" fill="#38d6b0"/>
+          <rect x="19" y="96" width="24" height="6" rx="3" fill="#2a3a63"/><rect x="19" y="118" width="24" height="6" rx="3" fill="#223059"/>
+          <rect x="19" y="140" width="24" height="6" rx="3" fill="#223059"/><rect x="19" y="162" width="24" height="6" rx="3" fill="#223059"/>
+          <rect x="82" y="56" width="176" height="64" rx="10" fill="#121a35" stroke="#223059"/>
+          <rect x="96" y="70" width="64" height="7" rx="3" fill="#2a3a63"/>
+          <text x="96" y="105" fill="#ffffff" font-family="Segoe UI,sans-serif" font-size="22" font-weight="700">42 ms</text>
+          <rect x="274" y="56" width="176" height="64" rx="10" fill="#121a35" stroke="#223059"/>
+          <rect x="288" y="70" width="58" height="7" rx="3" fill="#2a3a63"/>
+          <text x="288" y="105" fill="#38d6b0" font-family="Segoe UI,sans-serif" font-size="22" font-weight="700">1.2k/s</text>
+          <rect x="466" y="56" width="190" height="64" rx="10" fill="#121a35" stroke="#223059"/>
+          <rect x="480" y="70" width="70" height="7" rx="3" fill="#2a3a63"/>
+          <text x="480" y="105" fill="#4f8cff" font-family="Segoe UI,sans-serif" font-size="22" font-weight="700">12 up</text>
+          <rect x="82" y="136" width="368" height="180" rx="10" fill="#121a35" stroke="#223059"/>
+          <line x1="98" y1="196" x2="434" y2="196" stroke="#1b2847" stroke-dasharray="3 5"/>
+          <line x1="98" y1="240" x2="434" y2="240" stroke="#1b2847" stroke-dasharray="3 5"/>
+          <line x1="98" y1="284" x2="434" y2="284" stroke="#1b2847" stroke-dasharray="3 5"/>
+          <path d="M100,285 L132,255 L164,268 L196,232 L228,250 L260,210 L292,238 L324,196 L356,224 L388,186 L420,208 L440,192 L440,302 L100,302 Z" fill="url(#area)"/>
+          <polyline points="100,285 132,255 164,268 196,232 228,250 260,210 292,238 324,196 356,224 388,186 420,208 440,192" fill="none" stroke="#4f8cff" stroke-width="2.5"/>
+          <polyline points="100,296 132,286 164,291 196,274 228,284 260,266 292,279 324,260 356,271 388,252 420,263 440,254" fill="none" stroke="#38d6b0" stroke-width="2"/>
+          <rect x="466" y="136" width="190" height="180" rx="10" fill="#121a35" stroke="#223059"/>
+          <rect x="486" y="236" width="20" height="64" rx="3" fill="#4f8cff"/>
+          <rect x="516" y="206" width="20" height="94" rx="3" fill="#38d6b0"/>
+          <rect x="546" y="222" width="20" height="78" rx="3" fill="#4f8cff"/>
+          <rect x="576" y="182" width="20" height="118" rx="3" fill="#38d6b0"/>
+          <rect x="606" y="214" width="20" height="86" rx="3" fill="#4f8cff"/>
+          <rect x="636" y="166" width="20" height="134" rx="3" fill="#38d6b0"/>
+          <rect x="82" y="332" width="574" height="92" rx="10" fill="#121a35" stroke="#223059"/>
+          <circle cx="104" cy="356" r="4" fill="#28c840"/><rect x="118" y="352" width="190" height="7" rx="3" fill="#2a3a63"/><rect x="330" y="352" width="90" height="7" rx="3" fill="#1e2b4d"/><rect x="568" y="349" width="72" height="12" rx="6" fill="#4f8cff"/>
+          <circle cx="104" cy="380" r="4" fill="#febc2e"/><rect x="118" y="376" width="150" height="7" rx="3" fill="#2a3a63"/><rect x="330" y="376" width="120" height="7" rx="3" fill="#1e2b4d"/><rect x="568" y="373" width="52" height="12" rx="6" fill="#38d6b0"/>
+          <circle cx="104" cy="404" r="4" fill="#28c840"/><rect x="118" y="400" width="210" height="7" rx="3" fill="#2a3a63"/><rect x="330" y="400" width="70" height="7" rx="3" fill="#1e2b4d"/><rect x="568" y="397" width="62" height="12" rx="6" fill="#4f8cff"/>
+        </svg>
+      </div>
     </div>
-    <div class="subtle">Free tier monitors up to 2 instances · runs in Docker · your data never leaves your network</div>
   </div>
 </section>
 
@@ -175,33 +305,156 @@
   <div class="wrap">
     <div class="eyebrow">Supported engines</div>
     <h2 class="sec">Eight databases, one pane of glass</h2>
-    <p class="sec-sub">Relational, distributed, NoSQL, and in-memory — monitored the same way, with engine-aware checks.</p>
+    <p class="sec-sub">Relational, distributed, NoSQL, and in-memory — monitored the same way, with engine-aware checks, self-hosted or managed in the cloud.</p>
     <div class="engines">
       <div class="engine">PostgreSQL<span>+ managed (RDS, Aurora)</span></div>
       <div class="engine">MySQL / MariaDB<span>+ managed</span></div>
       <div class="engine">MongoDB<span>+ Atlas</span></div>
       <div class="engine">Redis<span>+ managed</span></div>
       <div class="engine">CockroachDB<span>distributed SQL</span></div>
-      <div class="engine">SQL Server<span>on-prem & cloud</span></div>
+      <div class="engine">SQL Server<span>on-prem &amp; cloud</span></div>
       <div class="engine">Oracle<span>enterprise</span></div>
       <div class="engine">ClickHouse<span>analytics</span></div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
+<!-- FEATURES GRID -->
 <section id="features">
   <div class="wrap">
     <div class="eyebrow">What you get</div>
     <h2 class="sec">Everything a DBA checks — automated</h2>
     <p class="sec-sub">Continuous, read-only collection turns scattered checks into live dashboards and an audit trail.</p>
     <div class="grid">
-      <div class="card"><div class="ic">📊</div><h3>Live dashboards</h3><p>Health, connections, throughput and resource use per instance, grouped by estate — with history and a time picker.</p></div>
-      <div class="card"><div class="ic">🐢</div><h3>Query performance</h3><p>Top statements, plans and EXPLAIN capture, with per-interval and hourly rollups to find the regressions that matter.</p></div>
-      <div class="card"><div class="ic">🧬</div><h3>Schema-change tracking</h3><p>An object catalog captured after each assessment surfaces tables, indexes and schema-change events over time.</p></div>
-      <div class="card"><div class="ic">🔔</div><h3>Alerts & integrations</h3><p>Rule-based alerting on the metrics you care about, routed to the channels your team already uses.</p></div>
-      <div class="card"><div class="ic">🛡️</div><h3>Security & compliance</h3><p>Scheduled security scans and inactivity checks per engine, with findings you can act on.</p></div>
-      <div class="card"><div class="ic">🔁</div><h3>HA / DR & backups</h3><p>Topology and replication-lag monitoring, DR-drill tracking, and backup detection with RPO targets.</p></div>
+      <div class="card"><div class="ic">&#128202;</div><h3>Live dashboards</h3><p>Health, connections, throughput and resource use per instance, grouped by estate — with history and a time picker.</p></div>
+      <div class="card"><div class="ic">&#128034;</div><h3>Query performance</h3><p>Top statements, plans and EXPLAIN capture, with per-interval and hourly rollups to find the regressions that matter.</p></div>
+      <div class="card"><div class="ic">&#129516;</div><h3>Schema-change tracking</h3><p>An object catalog captured after each assessment surfaces tables, indexes and schema-change events over time.</p></div>
+      <div class="card"><div class="ic">&#128276;</div><h3>Alerts &amp; integrations</h3><p>Rule-based alerting on the metrics you care about, routed to the channels your team already uses.</p></div>
+      <div class="card"><div class="ic">&#128737;&#65039;</div><h3>Security &amp; compliance</h3><p>Scheduled security scans and inactivity checks per engine, with findings you can act on.</p></div>
+      <div class="card"><div class="ic">&#128257;</div><h3>HA / DR &amp; backups</h3><p>Topology and replication-lag monitoring, DR-drill tracking, and backup detection with RPO targets.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT 1 -->
+<section class="feat">
+  <div class="wrap">
+    <div class="row">
+      <div class="txt">
+        <span class="pill">Real-time monitoring</span>
+        <h3>See your whole estate at a glance</h3>
+        <p>Every instance reports health, connections, throughput and resource use into one dashboard, grouped the way your team thinks about them. Scrub back through history with the time picker to see exactly when something changed.</p>
+        <ul>
+          <li>Per-instance and per-estate views</li>
+          <li>Live metrics with 7+ days of history</li>
+          <li>Status at a glance — up, degraded, down</li>
+        </ul>
+        <a class="more" href="#download">Start monitoring &rarr;</a>
+      </div>
+      <div class="shot">
+        <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estate overview">
+          <rect x="0" y="0" width="560" height="360" rx="14" fill="#0e1530"/>
+          <rect x="0" y="0" width="560" height="34" rx="14" fill="#121a35"/><rect x="0" y="22" width="560" height="12" fill="#121a35"/>
+          <circle cx="20" cy="17" r="4.5" fill="#ff5f57"/><circle cx="36" cy="17" r="4.5" fill="#febc2e"/><circle cx="52" cy="17" r="4.5" fill="#28c840"/>
+          <g font-family="Segoe UI,sans-serif">
+            <!-- card template x3 cols x2 rows -->
+            <g>
+              <rect x="22" y="52" width="162" height="130" rx="10" fill="#121a35" stroke="#223059"/>
+              <circle cx="42" cy="76" r="5" fill="#28c840"/><rect x="56" y="72" width="78" height="7" rx="3" fill="#2a3a63"/>
+              <text x="40" y="118" fill="#fff" font-size="15" font-weight="700">pg-prod-01</text>
+              <polyline points="40,160 60,150 80,156 100,142 120,150 140,134 160,146" fill="none" stroke="#4f8cff" stroke-width="2"/>
+            </g>
+            <g>
+              <rect x="199" y="52" width="162" height="130" rx="10" fill="#121a35" stroke="#223059"/>
+              <circle cx="219" cy="76" r="5" fill="#28c840"/><rect x="233" y="72" width="78" height="7" rx="3" fill="#2a3a63"/>
+              <text x="217" y="118" fill="#fff" font-size="15" font-weight="700">mysql-eu-02</text>
+              <polyline points="217,158 237,148 257,152 277,160 297,146 317,152 337,140" fill="none" stroke="#38d6b0" stroke-width="2"/>
+            </g>
+            <g>
+              <rect x="376" y="52" width="162" height="130" rx="10" fill="#121a35" stroke="#223059"/>
+              <circle cx="396" cy="76" r="5" fill="#febc2e"/><rect x="410" y="72" width="78" height="7" rx="3" fill="#2a3a63"/>
+              <text x="394" y="118" fill="#fff" font-size="15" font-weight="700">mongo-01</text>
+              <polyline points="394,150 414,158 434,146 454,156 474,140 494,150 514,136" fill="none" stroke="#4f8cff" stroke-width="2"/>
+            </g>
+            <g>
+              <rect x="22" y="196" width="162" height="130" rx="10" fill="#121a35" stroke="#223059"/>
+              <circle cx="42" cy="220" r="5" fill="#28c840"/><rect x="56" y="216" width="78" height="7" rx="3" fill="#2a3a63"/>
+              <text x="40" y="262" fill="#fff" font-size="15" font-weight="700">redis-cache</text>
+              <polyline points="40,302 60,294 80,300 100,288 120,296 140,284 160,292" fill="none" stroke="#38d6b0" stroke-width="2"/>
+            </g>
+            <g>
+              <rect x="199" y="196" width="162" height="130" rx="10" fill="#121a35" stroke="#223059"/>
+              <circle cx="219" cy="220" r="5" fill="#28c840"/><rect x="233" y="216" width="78" height="7" rx="3" fill="#2a3a63"/>
+              <text x="217" y="262" fill="#fff" font-size="15" font-weight="700">crdb-core</text>
+              <polyline points="217,300 237,290 257,296 277,284 297,292 317,280 337,290" fill="none" stroke="#4f8cff" stroke-width="2"/>
+            </g>
+            <g>
+              <rect x="376" y="196" width="162" height="130" rx="10" fill="#121a35" stroke="#223059"/>
+              <circle cx="396" cy="220" r="5" fill="#28c840"/><rect x="410" y="216" width="78" height="7" rx="3" fill="#2a3a63"/>
+              <text x="394" y="262" fill="#fff" font-size="15" font-weight="700">mssql-rpt</text>
+              <polyline points="394,298 414,304 434,292 454,300 474,288 494,296 514,284" fill="none" stroke="#38d6b0" stroke-width="2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT 2 -->
+<section class="feat alt">
+  <div class="wrap">
+    <div class="row">
+      <div class="txt">
+        <span class="pill">Query performance</span>
+        <h3>Find the slow query, fast</h3>
+        <p>DB Pulse Hub ranks the statements costing you the most time, captures their execution plans, and tracks how each one trends — so a regression after a deploy is obvious, not a mystery. No guesswork, no expert tuning knowledge required.</p>
+        <ul>
+          <li>Top SQL by total and average time</li>
+          <li>Captured EXPLAIN plans per statement</li>
+          <li>Per-interval and hourly rollups</li>
+        </ul>
+        <a class="more" href="docs/">Read the docs &rarr;</a>
+      </div>
+      <div class="shot">
+        <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top SQL statements">
+          <rect x="0" y="0" width="560" height="360" rx="14" fill="#0e1530"/>
+          <rect x="0" y="0" width="560" height="34" rx="14" fill="#121a35"/><rect x="0" y="22" width="560" height="12" fill="#121a35"/>
+          <circle cx="20" cy="17" r="4.5" fill="#ff5f57"/><circle cx="36" cy="17" r="4.5" fill="#febc2e"/><circle cx="52" cy="17" r="4.5" fill="#28c840"/>
+          <g font-family="Segoe UI,sans-serif" font-size="12">
+            <text x="24" y="62" fill="#9aa6c4" font-weight="700" letter-spacing="1">TOP SQL &middot; LAST 1H</text>
+            <!-- rows -->
+            <g>
+              <rect x="24" y="78" width="512" height="40" rx="8" fill="#121a35" stroke="#223059"/>
+              <text x="38" y="103" fill="#8fd6c4" font-family="Consolas,monospace">SELECT * FROM orders WHERE &hellip;</text>
+              <rect x="320" y="92" width="150" height="12" rx="6" fill="#1e2b4d"/><rect x="320" y="92" width="140" height="12" rx="6" fill="#4f8cff"/>
+              <text x="482" y="102" fill="#fff" font-weight="700">1.8s</text>
+            </g>
+            <g>
+              <rect x="24" y="126" width="512" height="40" rx="8" fill="#121a35" stroke="#223059"/>
+              <text x="38" y="151" fill="#8fd6c4" font-family="Consolas,monospace">UPDATE inventory SET qty &hellip;</text>
+              <rect x="320" y="140" width="150" height="12" rx="6" fill="#1e2b4d"/><rect x="320" y="140" width="96" height="12" rx="6" fill="#38d6b0"/>
+              <text x="482" y="150" fill="#fff" font-weight="700">1.1s</text>
+            </g>
+            <g>
+              <rect x="24" y="174" width="512" height="40" rx="8" fill="#121a35" stroke="#223059"/>
+              <text x="38" y="199" fill="#8fd6c4" font-family="Consolas,monospace">SELECT count(*) FROM events &hellip;</text>
+              <rect x="320" y="188" width="150" height="12" rx="6" fill="#1e2b4d"/><rect x="320" y="188" width="70" height="12" rx="6" fill="#4f8cff"/>
+              <text x="482" y="198" fill="#fff" font-weight="700">720ms</text>
+            </g>
+            <g>
+              <rect x="24" y="222" width="512" height="40" rx="8" fill="#121a35" stroke="#223059"/>
+              <text x="38" y="247" fill="#8fd6c4" font-family="Consolas,monospace">INSERT INTO audit_log &hellip;</text>
+              <rect x="320" y="236" width="150" height="12" rx="6" fill="#1e2b4d"/><rect x="320" y="236" width="48" height="12" rx="6" fill="#38d6b0"/>
+              <text x="482" y="246" fill="#fff" font-weight="700">410ms</text>
+            </g>
+            <!-- plan chip -->
+            <rect x="24" y="278" width="512" height="56" rx="8" fill="#070b16" stroke="#223059"/>
+            <text x="40" y="300" fill="#9aa6c4" font-family="Consolas,monospace">EXPLAIN  Seq Scan on orders  (cost=0.00..18.3)</text>
+            <text x="40" y="320" fill="#ffcf5c" font-family="Consolas,monospace">&rarr; suggest index on (customer_id, created_at)</text>
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
 </section>
@@ -216,7 +469,7 @@
       <div class="step"><h3>Create a monitoring user</h3><p>Run the provided read-only script against each engine. The hub only ever reads.</p><code>psql -f postgresql_monitoring_user.sql</code></div>
       <div class="step"><h3>Start the hub</h3><p>One container, your data on a local volume.</p><code>docker run -p 8080:8080 \
   -v dbpulse-data:/data dbpulse-hub</code></div>
-      <div class="step"><h3>Add your databases</h3><p>Sign in, add each instance's host and the read-only credentials, and watch the dashboards fill in.</p><code>https://your-host/ → Add server</code></div>
+      <div class="step"><h3>Add your databases</h3><p>Sign in, add each instance's host and the read-only credentials, and watch the dashboards fill in.</p><code>https://your-host/ &rarr; Add server</code></div>
     </div>
   </div>
 </section>
@@ -243,11 +496,11 @@
       <div class="tier pop">
         <div class="tag">Most popular</div>
         <h3>Professional</h3>
-        <div class="price">$—<small>/year</small></div>
+        <div class="price">$&mdash;<small>/year</small></div>
         <ul>
           <li><b>+7 instances</b> (2 free + 7)</li>
           <li>All features</li>
-          <li>Alerts & integrations</li>
+          <li>Alerts &amp; integrations</li>
           <li>Email support</li>
         </ul>
         <a class="btn btn-primary" href="buy.html">Buy a licence</a>
@@ -255,7 +508,7 @@
       <div class="tier">
         <div class="tag">Scale</div>
         <h3>Business</h3>
-        <div class="price">$—<small>/year</small></div>
+        <div class="price">$&mdash;<small>/year</small></div>
         <ul>
           <li><b>+25 instances</b></li>
           <li>All features</li>
@@ -271,7 +524,7 @@
         <ul>
           <li><b>Unlimited</b> instances</li>
           <li>All features</li>
-          <li>SLA & dedicated support</li>
+          <li>SLA &amp; dedicated support</li>
           <li>Invoicing</li>
         </ul>
         <a class="btn btn-ghost" href="buy.html">Contact us</a>
@@ -280,42 +533,26 @@
   </div>
 </section>
 
+<!-- CTA BAND -->
+<section>
+  <div class="wrap">
+    <div class="band">
+      <h2>Ready to get started?</h2>
+      <p>Start for free — no credit card. Monitor 2 instances forever on the Community tier.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn btn-primary" href="#download">Download free</a>
+        <a class="btn btn-ghost" href="buy.html">See pricing</a>
+      </div>
+      <div class="chips">
+        <span>Simple one-line install</span>
+        <span>Agentless &amp; read-only</span>
+        <span>Your data stays on-prem</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- DOWNLOAD / DEMO -->
-<style>
-  .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;
-    background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(56,214,176,.12));
-    border:1px solid var(--line);border-radius:18px;padding:40px}
-  @media(max-width:860px){.dl-grid{grid-template-columns:1fr;gap:26px}}
-  .dl-left .eyebrow{text-align:left;margin-bottom:10px}
-  .dl-left h2{text-align:left;margin:0 0 12px}
-  .dl-left p{color:var(--muted);margin:0 0 18px}
-  .dl-left .points{list-style:none;padding:0;margin:0 0 20px}
-  .dl-left .points li{color:#cfd6ea;padding:5px 0;font-size:15px}
-  .dl-left .points li b{color:#fff}
-  .dl-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
-  .dl-card h3{margin:0 0 4px;color:#fff;font-size:20px}
-  .dl-card .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
-  .dl-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media(max-width:520px){.dl-row{grid-template-columns:1fr}}
-  .dl-field{margin-bottom:14px;text-align:left}
-  .dl-field label{display:block;color:#dfe6f5;font-size:13px;font-weight:600;margin-bottom:6px}
-  .dl-field label .req{color:#ff8080}
-  .dl-field input{width:100%;background:#0a1124;border:1px solid var(--line);border-radius:8px;
-    padding:11px 12px;color:var(--ink);font-size:14px;font-family:inherit}
-  .dl-field input:focus{outline:none;border-color:var(--brand)}
-  .dl-field input::placeholder{color:#5e6b8c}
-  .dl-reason{margin-bottom:18px;text-align:left}
-  .dl-reason .lab{color:#dfe6f5;font-size:13px;font-weight:600;margin-bottom:8px}
-  .dl-reason label{display:flex;align-items:center;gap:9px;color:#cfd6ea;font-size:14px;padding:4px 0;cursor:pointer}
-  .dl-reason input{accent-color:var(--brand)}
-  .dl-btn{width:100%;background:linear-gradient(135deg,var(--brand),#3b6ddb);color:#fff;border:none;
-    border-radius:9px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-  .dl-btn:hover{filter:brightness(1.08)}
-  .dl-thanks{display:none;background:rgba(56,214,176,.1);border:1px solid rgba(56,214,176,.4);
-    color:#8fd6c4;border-radius:10px;padding:18px;text-align:left}
-  .dl-privacy{color:var(--muted);font-size:12px;margin:12px 0 0;text-align:center}
-  .dl-privacy a{color:var(--muted)}
-</style>
 <section id="download">
   <div class="wrap">
     <div class="dl-grid">
@@ -324,9 +561,9 @@
         <h2 class="sec">Get DB Pulse Hub</h2>
         <p>Ready to get started? Tell us where to send your download link and you'll be monitoring in minutes.</p>
         <ul class="points">
-          <li>✓ <b>Free tier</b> — monitor up to 2 instances, no time limit</li>
-          <li>✓ Runs in <b>Docker</b> on Linux or Windows</li>
-          <li>✓ Your data <b>never leaves your network</b></li>
+          <li>&#10003; <b>Free tier</b> — monitor up to 2 instances, no time limit</li>
+          <li>&#10003; Runs in <b>Docker</b> on Linux or Windows</li>
+          <li>&#10003; Your data <b>never leaves your network</b></li>
         </ul>
         <a class="btn btn-ghost" href="#databases">Check supported databases</a>
         <div id="demo" style="margin-top:14px;color:var(--muted);font-size:13px">Live demo — coming soon</div>
@@ -415,20 +652,38 @@
       <div>Agentless, read-only database monitoring.<br/>Self-hosted. Your data stays in your network.</div>
     </div>
     <div>
-      <div style="color:var(--ink);font-weight:600;margin-bottom:10px">Resources</div>
-      <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><br/>
-      <a href="docs/install.html">Install guide</a><a href="docs/admin.html">Admin guide</a><a href="docs/deployment.html">Deployment guide</a>
+      <h4>Product</h4>
+      <a href="#features">Features</a>
+      <a href="#databases">Databases</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#download">Download</a>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <a href="docs/">Documentation</a>
+      <a href="docs/install.html">Install guide</a>
+      <a href="docs/admin.html">Admin guide</a>
+      <a href="docs/deployment.html">Deployment guide</a>
     </div>
     <div id="contact">
-      <div style="color:var(--ink);font-weight:600;margin-bottom:10px">Contact</div>
-      <div>Questions & licence enquiries:<br/><a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div>
+      <h4>Company</h4>
+      <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="eula.html">EULA</a>
     </div>
   </div>
-  <div class="wrap" style="margin-top:24px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
-    <span>© <span id="yr"></span> DB Pulse Hub. All rights reserved.</span>
-    <span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="eula.html">EULA</a></span>
+  <div class="wrap" style="margin-top:24px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px">
+    <span>&copy; <span id="yr"></span> DB Pulse Hub. All rights reserved.</span>
   </div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+(function(){var a=document.getElementById('announce');if(!a)return;
+  try{if(localStorage.getItem('dbp_ann_dismiss')==='1')a.classList.add('hide');}catch(e){}
+  var x=document.getElementById('annX');
+  if(x)x.addEventListener('click',function(){a.classList.add('hide');try{localStorage.setItem('dbp_ann_dismiss','1');}catch(e){}});
+})();
+</script>
 </body>
 </html>
