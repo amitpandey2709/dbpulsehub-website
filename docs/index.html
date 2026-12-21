@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Documentation — DB Pulse Hub docs</title>
-<meta name="description" content="Documentation — DB Pulse Hub documentation." />
+<title>Documentation — DB Pulse Hub</title>
+<meta name="description" content="Complete documentation for DB Pulse Hub — the agentless, read-only database monitoring hub for PostgreSQL, MySQL, MongoDB, Redis, CockroachDB, SQL Server, Oracle and ClickHouse." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
 <link rel="stylesheet" href="docs.css" />
 <link rel="stylesheet" href="/nav.css" />
@@ -42,28 +42,329 @@
     <a class="sn-btn" href="/#download">Get Started</a>
   </div>
 </div></header>
+
 <div class="wrap layout">
-  <aside class="side">
+  <aside class="side grouped">
     <div class="side-t">Documentation</div>
-    <a href="index.html" class="on">Overview</a>
-    <a href="install.html">Install</a>
-    <a href="admin.html">Admin &amp; manager guide</a>
-    <a href="deployment.html">Production deployment</a>
+
+    <div class="grp">Getting started</div>
+    <a href="#introduction">Introduction</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#quickstart">Quickstart</a>
+
+    <div class="grp">Installation</div>
+    <a href="#install-script">Installer script</a>
+    <a href="#install-airgap">Air-gapped bundle</a>
+    <a href="#install-helm">Helm / Kubernetes</a>
+    <a href="#install-compose">Docker Compose (production)</a>
+
+    <div class="grp">Databases</div>
+    <a href="#databases">Supported engines</a>
+    <a href="#monitoring-users">Monitoring users</a>
+    <a href="#adding-instances">Adding instances &amp; discovery</a>
+
+    <div class="grp">Configuration</div>
+    <a href="#config-env">Environment variables</a>
+    <a href="#data-volume">Data &amp; backups</a>
+
+    <div class="grp">Using DB Pulse Hub</div>
+    <a href="#using-dashboards">Dashboards &amp; health</a>
+    <a href="#using-queries">Query performance</a>
+    <a href="#using-schema">Schema-change tracking</a>
+    <a href="#using-security">Security scans</a>
+    <a href="#using-hadr">HA/DR &amp; replication</a>
+    <a href="#using-backups">Backups</a>
+    <a href="#using-alerts">Alerts &amp; notifications</a>
+
+    <div class="grp">Administration</div>
+    <a href="#users-roles">Users &amp; roles</a>
+    <a href="#licensing">Licensing</a>
+    <a href="#audit">Audit &amp; oversight</a>
+    <a href="#api">API &amp; automation</a>
+
+    <div class="grp">Deployment</div>
+    <a href="#deploy-prod">Production checklist</a>
+    <a href="#hardening">Hardening</a>
+    <a href="#day2">Day-2 operations</a>
+
+    <div class="grp">Add-ons</div>
+    <a href="#addon-vdba">Virtual DBA</a>
+    <a href="#addon-ai">Agentic AI</a>
+
+    <div class="grp">More</div>
+    <a href="#demo-mode">Demo mode</a>
+    <a href="#faq">FAQ</a>
+    <a href="#releases">Releases &amp; versions</a>
   </aside>
+
   <main class="doc">
 <h1>DB Pulse Hub documentation</h1>
-<p>Everything you need to install, run and administer DB Pulse Hub &mdash; the agentless,
-read-only monitoring hub for eight database engines.</p>
-<div class="cards">
-  <a class="dcard" href="install.html"><h3>Install &rarr;</h3><p>Installer script, air-gapped bundle, Helm or Docker Compose.</p></a>
-  <a class="dcard" href="admin.html"><h3>Admin &amp; manager guide &rarr;</h3><p>Sign-in, licence activation, users &amp; roles, downloads, audit.</p></a>
-  <a class="dcard" href="deployment.html"><h3>Production deployment &rarr;</h3><p>The full production stack behind Nginx TLS, hardening and day-2 ops.</p></a>
+<p class="lede">Everything you need to install, configure, operate and administer DB Pulse Hub — the agentless, read-only monitoring hub for eight database engines.</p>
+<div class="badge-row">
+  <span class="b">Agentless</span><span class="b">Read-only</span><span class="b">Self-hosted</span><span class="b">Offline-licensed</span>
 </div>
-<h2>Quickstart</h2>
-<p>Request your download on the <a href="/#download">home page</a> &mdash; you'll receive your download link and the exact <code>docker run</code> command. Start the container, then open <strong>http://localhost:8080</strong> and create your admin account.</p>
+
+<h2 id="introduction">Introduction</h2>
+<p><strong>DB Pulse Hub</strong> is one small web application your company runs on its own server. It connects <em>out</em> to each database with a read-only login and never installs anything on the database servers. It turns the scattered checks a DBA runs by hand — health, connections, slow queries, schema changes, security posture, replication and backups — into live dashboards and an audit trail, across all your engines, in one place.</p>
+<p><strong>What it does</strong></p>
+<ul>
+  <li><strong>Live dashboards</strong> — health, connections, throughput and resource use per instance, with history and a time picker.</li>
+  <li><strong>Query performance</strong> — top statements, execution plans and advisories, with per-interval and hourly rollups.</li>
+  <li><strong>Schema-change tracking</strong> — an object catalog captured after each assessment, so you can see what changed and when.</li>
+  <li><strong>Security scans</strong> — scheduled, read-only security and inactivity checks per engine.</li>
+  <li><strong>HA/DR &amp; backups</strong> — replication-lag and topology monitoring, DR-drill tracking and backup detection.</li>
+  <li><strong>Alerts &amp; integrations</strong> — rule-based alerting to Email, Slack, PagerDuty, ServiceNow or a webhook.</li>
+</ul>
+<p><strong>Who it is for.</strong> DBAs, platform/SRE teams and the managers who oversee them. One admin runs the hub for the company; team members get read-only viewer access to watch dashboards.</p>
+
+<h2 id="architecture">Architecture</h2>
+<p>DB Pulse Hub is a single container. There are no agents and no components on your database servers.</p>
+<ul>
+  <li><strong>The hub</strong> — a FastAPI application serving a browser UI and a JSON API on internal port <code>8080</code>.</li>
+  <li><strong>Storage</strong> — everything the hub keeps lives in one data volume mounted at <code>/data</code>: a SQLite store (configuration, metrics history, audit) and the encryption key used to protect stored database passwords.</li>
+  <li><strong>Connections</strong> — the hub reaches each database over its normal port (5432, 3306, 1433, …) using a least-privilege, read-only monitoring login. Databases never connect back to the hub.</li>
+</ul>
+<div class="note"><strong>Back up the data volume.</strong> It holds both the SQLite store and the encryption key. Lose the key and stored database passwords can no longer be decrypted.</div>
+
+<h2 id="quickstart">Quickstart</h2>
+<p>Pull the public image, start one container, and open the UI.</p>
+<pre><code class="lang-bash">docker run -d --name dbpulse \
+  -p 8080:8080 \
+  -v dbpulse-data:/data \
+  dbpulsehub/dbpulse-hub:6.7.8</code></pre>
+<p>On first start the hub writes a one-time <strong>setup token</strong> to the data volume. Read it:</p>
+<pre><code class="lang-bash">docker exec dbpulse cat /data/first-admin-token.txt</code></pre>
+<p>Open <strong>http://localhost:8080</strong>, paste the token, and create your first <strong>admin</strong> account. Then activate your licence under <strong>Settings → Licences</strong> and add your first database. For anything beyond a local trial, put the hub behind a TLS reverse proxy — see <a href="#install-compose">Docker Compose (production)</a>.</p>
+
+<h2 id="install-script">Installer script</h2>
+<p>The scripts in <code>install/</code> install the DB Pulse Hub image and start it. They need Docker (Docker Engine on Linux, Docker Desktop on Windows). All install methods run the same hub image.</p>
+<h3>Linux</h3>
+<pre><code class="lang-bash">cd install
+./install.sh install
+# private registry:   ./install.sh install --registry registry.company.com
+# custom port:        ./install.sh install --port 9000</code></pre>
+<h3>Windows (PowerShell)</h3>
+<pre><code class="lang-powershell">cd install
+.\install.ps1 install
+# private registry:   .\install.ps1 install -Registry registry.company.com
+# custom port:        .\install.ps1 install -Port 9000</code></pre>
+<p>When it finishes it prints the URL and the one-time setup token. To stop and remove the container while keeping your data:</p>
+<pre><code class="lang-bash">./install.sh uninstall     # keeps the data volume</code></pre>
+<p>See the full <a href="install.html">install guide</a> for every option.</p>
+
+<h2 id="install-airgap">Air-gapped (offline) bundle</h2>
+<p>For servers with no internet access, build a <strong>bundle</strong> on a connected machine and carry it across. The bundle is a tarball holding the hub's Docker image (<code>docker save</code>) plus the run files.</p>
+<pre><code class="lang-bash"># on a machine with internet:
+cd install
+./install.sh bundle                      # writes dbpulse-bundle-6.7.8.tgz
+
+# copy the .tgz to the air-gapped server, then:
+./install.sh install --offline dbpulse-bundle-6.7.8.tgz</code></pre>
+<p>The script runs <code>docker load</code> from the bundle instead of pulling, then starts the hub exactly as the online install does. To refresh later, build a new bundle from the new tag and run <code>install --offline</code> again — the data volume is kept.</p>
+
+<h2 id="install-helm">Helm / Kubernetes</h2>
+<p>The chart is in <code>deploy/helm/dbpulse-hub</code>.</p>
+<pre><code class="lang-bash">helm install dbpulse ./deploy/helm/dbpulse-hub \
+  --set image.repository=&lt;your-registry&gt;/dbpulse-hub \
+  --set image.tag=6.7.8 \
+  --set ingress.enabled=true \
+  --set ingress.host=dbpulse.company.com \
+  --set ingress.className=nginx \
+  --set ingress.tls.enabled=true \
+  --set ingress.tls.secretName=dbpulse-tls</code></pre>
+<p>Put sensitive settings (<code>DBPULSE_SECRET_KEY</code>, <code>DBPULSE_API_TOKEN</code>) in a Secret and pass <code>--set envFromSecret=&lt;secret-name&gt;</code>. The chart keeps <code>/data</code> on a PersistentVolumeClaim — include it in your backups. Keep <code>replicaCount: 1</code>; the hub uses a single SQLite store.</p>
+
+<h2 id="install-compose">Docker Compose (production)</h2>
+<p>The production stack runs the hub behind an Nginx TLS reverse proxy using <code>docker-compose.prod.yml</code> and <code>deploy/nginx/dbpulse.conf</code>.</p>
+<pre><code class="lang-bash">docker compose -f docker-compose.prod.yml up -d
+docker compose -f docker-compose.prod.yml ps        # check both containers are healthy</code></pre>
+<p>Only Nginx is published to the host (ports 80 and 443). Plain HTTP is redirected to HTTPS; Nginx forwards to the hub on internal port 8080, passing <code>X-Forwarded-Proto</code> so the hub issues a Secure cookie. Sign-in is on (<code>DBPULSE_AUTH=1</code>) by default in this stack. The full walk-through — TLS certs, <code>.env</code>, first admin, hardening — is in the <a href="deployment.html">production deployment guide</a>.</p>
+
+<h2 id="databases">Supported engines</h2>
+<p>DB Pulse Hub monitors eight engines, self-hosted or managed in the cloud:</p>
+<ul>
+  <li><strong>PostgreSQL</strong> (incl. RDS, Aurora)</li>
+  <li><strong>MySQL / MariaDB</strong> (incl. managed)</li>
+  <li><strong>MongoDB</strong> (incl. Atlas)</li>
+  <li><strong>Redis</strong></li>
+  <li><strong>CockroachDB</strong> (distributed SQL)</li>
+  <li><strong>SQL Server</strong></li>
+  <li><strong>Oracle</strong></li>
+  <li><strong>ClickHouse</strong></li>
+</ul>
+
+<h2 id="monitoring-users">Monitoring users</h2>
+<p>The only step that touches your databases: for each one, a DBA runs the matching script from <code>sql/</code> once to create a least-privilege, read-only login the hub connects with.</p>
+<table>
+  <thead><tr><th>Engine</th><th>Script</th></tr></thead>
+  <tbody>
+    <tr><td>PostgreSQL</td><td><code>sql/postgresql_monitoring_user.sql</code></td></tr>
+    <tr><td>MySQL / MariaDB</td><td><code>sql/mysql_monitoring_user.sql</code></td></tr>
+    <tr><td>MongoDB</td><td><code>sql/mongodb_monitoring_user.js</code> (run against the primary or mongos)</td></tr>
+    <tr><td>SQL Server</td><td><code>sql/mssql_monitoring_user.sql</code></td></tr>
+    <tr><td>Oracle</td><td><code>sql/oracle_monitoring_user.sql</code></td></tr>
+    <tr><td>ClickHouse</td><td><code>sql/clickhouse_monitoring_user.sql</code></td></tr>
+    <tr><td>CockroachDB</td><td><code>sql/cockroachdb_monitoring_user.sql</code></td></tr>
+    <tr><td>Redis</td><td><code>sql/redis_monitoring_user.acl</code></td></tr>
+  </tbody>
+</table>
+<p>Managed-cloud variants (RDS, Azure, Cloud SQL) are under <code>sql/cloud/</code>. Any signed-in user can download these scripts from <strong>Settings → Downloads</strong> inside the hub.</p>
+
+<h2 id="adding-instances">Adding instances &amp; discovery</h2>
+<ul>
+  <li><strong>Add instance</strong> (one at a time): choose engine / vendor / version, enter host, port and the monitoring login, click <strong>Test connection</strong>, then <strong>Add &amp; assess</strong>.</li>
+  <li><strong>Discovery</strong> (bulk): scan an IP range you are authorised to scan and register what it finds.</li>
+</ul>
+<p>The hub then assesses health, security, performance and backups on a schedule you can set per instance.</p>
+
+<h2 id="config-env">Environment variables</h2>
+<p>Every setting has a sensible default. The ones you are most likely to set:</p>
+<table>
+  <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>DBPULSE_AUTH</code></td><td>Require sign-in (<code>1</code>). On by default in the production stack.</td></tr>
+    <tr><td><code>DBPULSE_SECRET_KEY</code></td><td>Encrypts stored database passwords. If empty, one is generated into <code>/data/secret.key</code> on first start — back it up.</td></tr>
+    <tr><td><code>DBPULSE_API_TOKEN</code></td><td>Admin-level bearer token for scripts / automation. Set only if needed; guard like a password.</td></tr>
+    <tr><td><code>DBPULSE_COOKIE_SECURE</code></td><td>Secure cookie over HTTPS (<code>auto</code> in the production stack).</td></tr>
+    <tr><td><code>DBPULSE_ADMIN_USER</code> / <code>DBPULSE_ADMIN_PASSWORD</code></td><td>Create the first admin unattended, instead of using the setup token.</td></tr>
+    <tr><td><code>DBPULSE_PORT</code></td><td>Host port to publish (default 8080).</td></tr>
+    <tr><td><code>DBPULSE_VOLUME</code></td><td>Name of the data volume (default <code>dbpulse-data</code>).</td></tr>
+    <tr><td><code>DBPULSE_IMAGE</code> / <code>DBPULSE_TAG</code> / <code>DBPULSE_REGISTRY</code> / <code>DBPULSE_NAME</code></td><td>Override the image, tag, registry and container name used by the installer.</td></tr>
+    <tr><td><code>DBPULSE_DEMO</code> / <code>DBPULSE_DEMO_DAYS</code></td><td>Enable the built-in demo fleet — see <a href="#demo-mode">Demo mode</a>.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="data-volume">Data &amp; backups</h2>
+<p>All state lives in the <code>/data</code> volume: the SQLite store and the encryption key. Back this volume up on a schedule. When you restore, restore the whole volume — the key must match the encrypted passwords in the store. The hub migrates its own store on upgrade, so your history carries forward across versions.</p>
+
+<h2 id="using-dashboards">Dashboards &amp; health</h2>
+<p>Each instance reports health, connections, throughput and resource use into one dashboard, grouped the way your team thinks about the estate. A time picker lets you scrub back through history to see exactly when something changed. Status shows at a glance — up, degraded or down.</p>
+
+<h2 id="using-queries">Query performance</h2>
+<p>DB Pulse Hub ranks the statements costing the most time, captures their execution plans, and tracks how each one trends — so a regression after a deploy is obvious. Samples are rolled up per interval and per hour for longer-term trend analysis, with advisories that point at the likely fix (such as a missing index).</p>
+
+<h2 id="using-schema">Schema-change tracking</h2>
+<p>After each assessment the hub captures an object catalog — tables, indexes and other objects — so you can see schema-change events over time and correlate a performance change with the change that caused it.</p>
+
+<h2 id="using-security">Security scans</h2>
+<p>Scheduled, read-only security and inactivity checks run per engine and surface findings you can act on — weak configuration, stale accounts and similar. Exported evidence reports contain account names and security configuration; treat them like audit evidence.</p>
+
+<h2 id="using-hadr">HA/DR &amp; replication</h2>
+<p>The hub monitors replication topology and lag, tracks DR drills, and flags when a standby falls behind — so you know your failover path is healthy before you need it.</p>
+
+<h2 id="using-backups">Backups</h2>
+<p>Backup detection per instance checks that backups are actually happening and lets you track them against your RPO targets, so a silently-failing backup job doesn't go unnoticed.</p>
+
+<h2 id="using-alerts">Alerts &amp; notifications</h2>
+<p>Under <strong>Settings</strong>, create <strong>Alert rules</strong> on the metrics you care about and <strong>Notification</strong> channels to route them. Supported channels: <strong>Email, Slack, PagerDuty, ServiceNow</strong> and generic <strong>webhooks</strong>.</p>
+
+<h2 id="users-roles">Users &amp; roles</h2>
+<p>DB Pulse Hub has two roles:</p>
+<ul>
+  <li><strong>Admin</strong> — full control: manage users, activate/manage licences, change settings, add databases.</li>
+  <li><strong>Viewer</strong> — read-only: can see every dashboard, health score and alert, but cannot change anything (they can still change their own password).</li>
+</ul>
+<p>Admins manage accounts under <strong>Settings → Users &amp; sign-ins</strong>: create users, change roles, reset passwords, disable or delete accounts.</p>
+<div class="note"><strong>Safety rail.</strong> The hub will not let you delete, disable or demote the <strong>last</strong> active admin, so management can never lock itself out.</div>
+
+<h2 id="licensing">Licensing</h2>
+<p>Licences are verified <strong>offline</strong> with Ed25519 signatures — there is no phone-home. The hub runs with a free allowance of <strong>2 instances</strong> out of the box; a paid key raises the number of instances you may register.</p>
+<ol>
+  <li>You receive a <strong>licence key</strong> (a signed string beginning <code>DBP1-…</code>).</li>
+  <li>Sign in as an admin → <strong>Settings → Licences → Register key</strong>, paste the key, save.</li>
+  <li>The <strong>Covers</strong> column shows what the key unlocks (e.g. <em>DB Pulse Hub</em>, or <em>DB Pulse Hub + Virtual DBA</em> for a bundle) and your allowed instance count goes up.</li>
+</ol>
+<p>The hub <strong>enforces</strong> the instance count — when all slots are in use, adding another database is blocked until you register more. If a key is bound to a specific hub, copy the <strong>Hub ID</strong> shown on the Licences page and send it when requesting the key. You can view a key, export the key list to CSV, or delete a key you no longer use. Seat usage (allowed / used / available) also appears on <strong>Settings → Downloads</strong>.</p>
+
+<h2 id="audit">Audit &amp; oversight</h2>
+<p>The <strong>Users &amp; sign-ins</strong> page records sign-in and audit events: who signed in, when, from where, and account changes (created, role changed, disabled, deleted). This is your record of who has access and what happened.</p>
+
+<h2 id="api">API &amp; automation</h2>
+<p>For scheduled reports or scripts, set <code>DBPULSE_API_TOKEN</code>. It authenticates as admin via <code>Authorization: Bearer &lt;token&gt;</code>, so you never share a person's login with a script. It has full admin rights — treat it like a password and set it only when automation needs it.</p>
+
+<h2 id="deploy-prod">Production checklist</h2>
+<ol>
+  <li><strong>One hub for the company</strong> on a small Linux VM (2 vCPU / 4 GB RAM handles dozens of instances; allow a few GB of disk for history).</li>
+  <li>Reach each database's port from the hub; databases do not need to reach the hub.</li>
+  <li>Put the hub behind <strong>TLS</strong> (Nginx reverse proxy) and your VPN/SSO.</li>
+  <li>Set <code>DBPULSE_SECRET_KEY</code>; keep <code>DBPULSE_AUTH=1</code>.</li>
+  <li>Create the first admin from the setup token (<code>/data/first-admin-token.txt</code>), then add colleagues as viewers.</li>
+  <li>Activate the licence; create monitoring users; add databases; set up alerting.</li>
+</ol>
+<p>Full steps: <a href="deployment.html">production deployment guide</a>.</p>
+
+<h2 id="hardening">Hardening</h2>
+<ul>
+  <li>Keep sign-in <strong>on</strong>; set <code>DBPULSE_SECRET_KEY</code>; terminate TLS at Nginx.</li>
+  <li>Give each person their own account; use <strong>viewer</strong> unless they must change things.</li>
+  <li>Set <code>DBPULSE_API_TOKEN</code> only if scripts need it, and guard it like a password.</li>
+  <li>Restrict Discovery scans to ranges you are <strong>authorised</strong> to scan.</li>
+  <li>Treat exported evidence reports like audit evidence — they contain account names and security config.</li>
+</ul>
+
+<h2 id="day2">Day-2 operations</h2>
+<ul>
+  <li><strong>Back up the data volume</strong> (SQLite store + encryption key).</li>
+  <li><strong>Upgrade:</strong> change the image tag, then <code>docker compose -f docker-compose.prod.yml up -d</code>. The store migrates itself.</li>
+  <li><strong>Certificate renewal:</strong> drop the new cert into <code>deploy/nginx/certs/</code> and <code>docker compose -f docker-compose.prod.yml restart nginx</code>.</li>
+</ul>
+
+<h2 id="addon-vdba">Virtual DBA (the suite)</h2>
+<p>To add the automation side, deploy <strong>Virtual DBA</strong> next to the hub with <code>suite/docker-compose.suite.yml</code>. It links Virtual DBA to the hub, and a single <strong>bundle licence key</strong> unlocks both. Virtual DBA has the same first-run and licence steps as the hub.</p>
+
+<h2 id="addon-ai">Agentic AI (add-on)</h2>
+<p>The optional <strong>Agentic AI</strong> add-on brings an in-product assistant for investigation and tuning help. It is enabled by a licence feature and an admin toggle, supports multiple model providers through an in-app model picker, and stores any API key you enter in the UI <strong>encrypted at rest</strong>. If the feature is not licensed or an admin has turned it off, it is simply hidden.</p>
+
+<h2 id="demo-mode">Demo mode</h2>
+<p>Set <code>DBPULSE_DEMO=1</code> to run the hub against a built-in, simulated fleet — about a dozen instances across PostgreSQL, MySQL, MongoDB and Redis, seeded with history, and <strong>no real databases</strong>. Use <code>DBPULSE_DEMO_DAYS</code> (1–14, default 7) to choose how much history to seed. In demo mode the API is read-only and sign-in is off by default, so it is safe to show.</p>
+<pre><code class="lang-bash">docker run -d --name dbpulse-demo \
+  -p 8080:8080 \
+  -e DBPULSE_DEMO=1 -e DBPULSE_DEMO_DAYS=7 \
+  dbpulsehub/dbpulse-hub:6.7.8</code></pre>
+
+<h2 id="faq">FAQ</h2>
+<h3>Does the hub write to my databases?</h3>
+<p>No. The monitoring user you create has read-only grants; the hub reads metrics and metadata and never writes to your data.</p>
+<h3>Do I need to install agents?</h3>
+<p>No. The hub connects over the network with a read-only login. Nothing is installed on your database servers.</p>
+<h3>Does any data leave my network?</h3>
+<p>No. The hub is self-hosted and stores data on a local volume. Licences are verified offline, so there is no phone-home.</p>
+<h3>How many databases can I monitor for free?</h3>
+<p>Two instances, with no time limit. Paid tiers add more — see <a href="/#pricing">Pricing</a>.</p>
+
+<h2 id="releases">Releases &amp; versions</h2>
+<p>The current release is <strong>6.7.8</strong>, published publicly as <code>dbpulsehub/dbpulse-hub:6.7.8</code> (and <code>:latest</code>) on Docker Hub. Upgrades are in-place: change the image tag and restart; the store migrates itself and the data volume carries your history forward. Review your monitored vendors' release cadence periodically so your coverage stays current.</p>
+
+<hr>
+<p style="color:var(--muted);font-size:14px">Need something not covered here? Email <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a>, or see the focused guides: <a href="install.html">Install</a> · <a href="admin.html">Admin &amp; manager</a> · <a href="deployment.html">Production deployment</a>.</p>
   </main>
 </div>
 <footer><div class="wrap">© <span id="yr"></span> DB Pulse Hub · <a href="/">dbpulsehub.com</a></div></footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+/* scrollspy: highlight the sidebar link for the section in view */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side.grouped a[href^="#"]'));
+  if(!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function(a){ var id=a.getAttribute('href').slice(1); var s=document.getElementById(id); if(s) map[id]=a; });
+  var current=null;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        if(current) current.classList.remove('active');
+        current = map[e.target.id];
+        if(current){ current.classList.add('active');
+          /* keep active link visible in the scrolling sidebar */
+          var side=document.querySelector('.side.grouped');
+          var top=current.offsetTop - side.offsetTop;
+          if(top < side.scrollTop || top > side.scrollTop + side.clientHeight - 40){ side.scrollTop = top - 80; }
+        }
+      }
+    });
+  }, { rootMargin: '-70px 0px -75% 0px', threshold: 0 });
+  Object.keys(map).forEach(function(id){ obs.observe(document.getElementById(id)); });
+})();
+</script>
 </body>
 </html>
