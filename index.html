@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>DB Pulse Hub — Agentless database monitoring for 8 engines</title>
+<title>DB Pulse Hub — Agentless database monitoring for 9 engines</title>
 <meta name="description" content="DB Pulse Hub is an agentless, read-only monitoring hub for PostgreSQL, MySQL, MongoDB, Redis, CockroachDB, SQL Server, Oracle and ClickHouse. Self-hosted, Docker-ready, offline-licensed." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
 <style>
@@ -226,7 +226,7 @@
 <!-- ANNOUNCEMENT -->
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="lbl">New: DB Pulse Hub <b style="color:#fff">6.7.9</b> is on Docker Hub — one-line install for 8 engines.</span>
+    <span class="lbl">New: DB Pulse Hub <b style="color:#fff">6.7.9</b> is on Docker Hub — one-line install for 9 engines.</span>
     <a href="#download">Get started &rarr;</a>
     <button class="x" id="annX" aria-label="Dismiss announcement">&times;</button>
   </div>
@@ -274,7 +274,7 @@
       <div>
         <span class="badge">&#9679; Agentless &middot; Read-only &middot; Self-hosted</span>
         <h1>Watch <span class="grad">every database</span> you run — from one hub</h1>
-        <p class="lead">DB Pulse Hub connects over the network with a read-only user — no agents on your servers — and turns scattered checks into live dashboards, query performance, change tracking, alerts, security scans and HA/DR monitoring across eight engines.</p>
+        <p class="lead">DB Pulse Hub connects over the network with a read-only user — no agents on your servers — and turns scattered checks into live dashboards, query performance, change tracking, alerts, security scans and HA/DR monitoring across nine engines.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#download">Download free</a>
           <a class="btn btn-ghost" href="#demo">See the live demo</a>
@@ -498,9 +498,8 @@
     <p class="sec-sub">No agents on your database servers. Create a read-only monitoring user, start the hub, and add your instances.</p>
     <div class="steps">
       <div class="step"><h3>Create a monitoring user</h3><p>Run the provided read-only script against each engine. The hub only ever reads.</p><code>psql -f postgresql_monitoring_user.sql</code></div>
-      <div class="step"><h3>Start the hub</h3><p>One container, your data on a local volume.</p><code>docker run -p 8080:8080 \
-  -v dbpulse-data:/data dbpulse-hub</code></div>
-      <div class="step"><h3>Add your databases</h3><p>Sign in, add each instance's host and the read-only credentials, and watch the dashboards fill in.</p><code>https://your-host/ &rarr; Add server</code></div>
+      <div class="step"><h3>Start the hub</h3><p>One container, your data on a local volume.</p><code>docker run -p 8080:8080 -v dbpulse-data:/data dbpulsehub/dbpulse-hub:6.7.9</code></div>
+      <div class="step"><h3>Add your databases</h3><p>Sign in, add each instance's host and the read-only credentials, and watch the dashboards fill in.</p><code>https://your-host/ &rarr; Add instance</code></div>
     </div>
   </div>
 </section>
@@ -535,7 +534,7 @@
         <div class="price">$0</div>
         <ul>
           <li>Up to <b>2 instances</b></li>
-          <li>All 8 engines</li>
+          <li>All 9 engines</li>
           <li>Core monitoring</li>
           <li>Community support</li>
         </ul>
