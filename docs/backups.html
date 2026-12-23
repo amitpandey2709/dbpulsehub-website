@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backups | DB Pulse Hub docs</title>
+<meta name="description" content="Track backup coverage and recovery point risk with DB Pulse Hub, and report runs from pgBackRest, XtraBackup or mongodump.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/backups.html">
+<meta property="og:title" content="Backups | DB Pulse Hub docs">
+<meta property="og:description" content="Track backup coverage and recovery point risk with DB Pulse Hub, and report runs from pgBackRest, XtraBackup or mongodump.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/backups.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details open><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html" class=on aria-current=page>Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Using DB Pulse Hub</div>
+<h1>Backups</h1>
+<p><strong>Backups</strong> shows the latest full, differential and log backup for each database, and the <strong>worst RPO</strong>: the longest period without a restore point.</p>
+<figure><a href="img/backups.webp"><img src="img/backups.webp" alt="Backup coverage" loading="lazy" width="1212" height="816" ></a><figcaption>Backup coverage</figcaption></figure>
+<p>The hub does not take, restore or test backups. It reads what the database records, and accepts reports from your backup jobs.</p>
+<h2 id="what-is-detected">What is detected</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Found automatically</th>
+<th>Report it yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td>WAL archiving</td>
+<td>Base backups</td>
+</tr>
+<tr>
+<td>MySQL, MariaDB</td>
+<td>XtraBackup history, MySQL Enterprise Backup, binary logs</td>
+<td><code>mysqldump</code> and others</td>
+</tr>
+<tr>
+<td>MongoDB</td>
+<td>Oplog window</td>
+<td><code>mongodump</code> and snapshots</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>RDB and AOF</td>
+<td>Copies stored elsewhere</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>Everything in <code>msdb</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>RMAN jobs</td>
+<td></td>
+</tr>
+<tr>
+<td>CockroachDB</td>
+<td>Backup jobs and schedules</td>
+<td></td>
+</tr>
+<tr>
+<td>ClickHouse</td>
+<td><code>BACKUP</code> history</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cloud provider snapshots cannot be seen from inside the database.</p>
+<h2 id="when-a-database-needs-attention">When a database needs attention</h2>
+<ul>
+<li>It has no full backup, or the latest is more than 8 days old.</li>
+<li>Its newest restore point is more than 26 hours old.</li>
+<li>Its worst RPO is over 24 hours.</li>
+<li>The latest run failed, or WAL archiving is failing.</li>
+<li>Its only copies are on the database server itself.</li>
+</ul>
+<p>You can change these limits in <a href="configuration.html#backup-monitoring">Configuration</a>.</p>
+<h2 id="report-runs-from-your-backup-tool">Report runs from your backup tool</h2>
+<p>Post each run to the API at the end of your backup job:</p>
+<pre><code class="language-bash">curl -X POST $HUB/api/backups \
+  -H &quot;Authorization: Bearer $DBPULSE_API_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+        &quot;server&quot;: &quot;orders-pg-01&quot;,
+        &quot;backup_id&quot;: &quot;orders-2026-12-24&quot;,
+        &quot;type&quot;: &quot;full&quot;,
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;started_at&quot;: &quot;2026-12-24T01:00:00Z&quot;,
+        &quot;finished_at&quot;: &quot;2026-12-24T01:25:00Z&quot;,
+        &quot;size_bytes&quot;: 48318382080,
+        &quot;tool&quot;: &quot;pgbackrest&quot;,
+        &quot;location&quot;: &quot;s3://company-backups/orders&quot;
+      }'
+</code></pre>
+<p><code>type</code> is <code>full</code>, <code>differential</code>, <code>incremental</code>, <code>log</code> or <code>snapshot</code>. <code>status</code> is <code>ok</code>, <code>failed</code> or <code>running</code>. If you leave out <code>database</code>, the run covers the whole instance. A run with the same <code>backup_id</code> is updated, not added twice. To try a single report by hand, select <strong>Record backup</strong> on the page.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="ha-dr.html"><small>Previous</small>High availability and DR</a><a class="nx" href="admin.html"><small>Next</small>Users and sign-in</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-is-detected">What is detected</a><a href="#when-a-database-needs-attention">When a database needs attention</a><a href="#report-runs-from-your-backup-tool">Report runs from your backup tool</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

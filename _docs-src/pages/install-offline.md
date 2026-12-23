@@ -1,0 +1,32 @@
+title: Offline install
+desc: Install DB Pulse Hub on an air-gapped server with a bundle built on a connected machine.
+
+To install on a server without internet access, build a bundle on a connected machine and carry it across. The bundle holds the container image and the installer. Both machines need Docker.
+
+## 1. Build the bundle
+
+On the connected machine, [download the installer](install-linux.html#use-the-installer-script), then run:
+
+```bash
+./install.sh bundle
+# Windows: .\install.ps1 bundle
+```
+
+This writes `dbpulse-bundle-6.7.8.tgz`.
+
+## 2. Copy it across
+
+Copy the bundle and the installer script to the offline server.
+
+## 3. Install from the bundle
+
+```bash
+./install.sh install --offline dbpulse-bundle-6.7.8.tgz
+# Windows: .\install.ps1 install -Offline dbpulse-bundle-6.7.8.tgz
+```
+
+The script loads the image from the file and starts the hub. From there, everything works as it does online, including licence keys, which are checked on the hub itself.
+
+## Upgrade an offline hub
+
+Build a new bundle from the newer version and run the same install command. The container is replaced and the data volume is kept.

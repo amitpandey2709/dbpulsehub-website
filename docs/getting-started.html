@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart | DB Pulse Hub docs</title>
+<meta name="description" content="Run DB Pulse Hub in Docker, create the first admin and add your first database.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/getting-started.html">
+<meta property="og:title" content="Quickstart | DB Pulse Hub docs">
+<meta property="og:description" content="Run DB Pulse Hub in Docker, create the first admin and add your first database.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/getting-started.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details open><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html" class=on aria-current=page>Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Getting started</div>
+<h1>Quickstart</h1>
+<p>This guide gets you from nothing to one monitored database. It suits a trial on your own machine or a small VM. For a company-wide set-up behind HTTPS, follow <a href="deployment.html">Production deployment</a>.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Docker Engine on Linux, or Docker Desktop on Windows or macOS.</li>
+<li>A machine that can reach the database's port.</li>
+<li>Someone who can create a login on the database.</li>
+</ul>
+<h2 id="1-run-the-hub">1. Run the hub</h2>
+<pre><code class="language-bash">docker run -d --name dbpulse \
+  -p 8080:8080 \
+  -v dbpulse-data:/data \
+  --restart unless-stopped \
+  dbpulsehub/dbpulse-hub:6.7.8
+</code></pre>
+<p>In Windows PowerShell, put the command on one line without the backslashes.</p>
+<h2 id="2-read-the-setup-token">2. Read the setup token</h2>
+<p>On first start the hub writes a one-time token to its data volume. It stops anyone who merely reaches the page from claiming the hub.</p>
+<pre><code class="language-bash">docker exec dbpulse cat /data/first-admin-token.txt
+</code></pre>
+<h2 id="3-create-the-first-admin">3. Create the first admin</h2>
+<ol>
+<li>Open <code>http://localhost:8080</code>.</li>
+<li>Paste the setup token.</li>
+<li>Choose a username and a password of at least 12 characters.</li>
+</ol>
+<p>The token file is deleted once the admin exists.</p>
+<h2 id="4-create-a-monitoring-login-on-the-database">4. Create a monitoring login on the database</h2>
+<p>Each engine has a ready-made script that creates a read-only login. For PostgreSQL, a superuser runs:</p>
+<pre><code class="language-sql">CREATE ROLE dbpulse WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
+GRANT pg_monitor TO dbpulse;
+</code></pre>
+<p>For other engines, open the matching page under <a href="databases.html">Monitored databases</a>.</p>
+<h2 id="5-add-the-database">5. Add the database</h2>
+<ol>
+<li>On the <strong>Dashboard</strong>, select <strong>Add instance</strong>.</li>
+<li>Choose the database, vendor and version.</li>
+<li>Enter the host, port and the monitoring login.</li>
+<li>Select <strong>Test connection</strong>, then <strong>Add &amp; assess</strong>.</li>
+</ol>
+<p>The first health assessment runs straight away. Charts fill in over the next few minutes.</p>
+<div class="admonition note">
+<p class="admonition-title">Connecting to a database on the same machine</p>
+<p>Inside the container, <code>localhost</code> means the container itself. With Docker Desktop, use <code>host.docker.internal</code> as the host name.</p>
+</div>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="query-performance.html#what-each-engine-needs">Turn on statement statistics</a> so you can see your slowest queries.</li>
+<li><a href="alerts.html">Set up notifications</a> so problems reach your team.</li>
+<li><a href="licensing.html">Add a licence key</a> if you want to monitor more than two instances.</li>
+</ul>
+<nav class="pager" aria-label="Pages"><a class="pv" href="./"><small>Previous</small>Introduction</a><a class="nx" href="architecture.html"><small>Next</small>Architecture</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#before-you-start">Before you start</a><a href="#1-run-the-hub">1. Run the hub</a><a href="#2-read-the-setup-token">2. Read the setup token</a><a href="#3-create-the-first-admin">3. Create the first admin</a><a href="#4-create-a-monitoring-login-on-the-database">4. Create a monitoring login on the database</a><a href="#5-add-the-database">5. Add the database</a><a href="#next-steps">Next steps</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

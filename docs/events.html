@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events and schema changes | DB Pulse Hub docs</title>
+<meta name="description" content="Track parameter, version, schema, topology and plan changes, plus your own deployments, on one timeline.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/events.html">
+<meta property="og:title" content="Events and schema changes | DB Pulse Hub docs">
+<meta property="og:description" content="Track parameter, version, schema, topology and plan changes, plus your own deployments, on one timeline.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/events.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details open><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html" class=on aria-current=page>Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Using DB Pulse Hub</div>
+<h1>Events and schema changes</h1>
+<p><strong>Event history</strong> puts everything that happened on one timeline, so you can match a slowdown with its cause.</p>
+<figure><a href="img/events.webp"><img src="img/events.webp" alt="Event history" loading="lazy" width="1212" height="816" ></a><figcaption>Event history</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Examples</th>
+<th>Created by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Changes</strong></td>
+<td>Parameter, version, schema, topology and plan changes</td>
+<td>The hub, when it notices them</td>
+</tr>
+<tr>
+<td><strong>Custom events</strong></td>
+<td>Deployments, maintenance, incidents</td>
+<td>You, or your CI/CD pipeline</td>
+</tr>
+<tr>
+<td><strong>Alerts</strong></td>
+<td>Lock waits, replication lag, alert rules</td>
+<td>The hub</td>
+</tr>
+</tbody>
+</table></div>
+<p>Select <strong>Analyse</strong> on an event to open the activity around it. You can also assign an event, set its status and add notes.</p>
+<h2 id="add-your-own-events">Add your own events</h2>
+<p>Select <strong>Add event</strong>, or <a href="api.html#record-a-deployment">post one from your pipeline</a>. Define your own types under <strong>Settings → Event types</strong>.</p>
+<h2 id="schema-history">Schema history</h2>
+<p>After each assessment the hub records the structure of each database and compares it with the previous one. The <strong>Objects</strong> tab shows the result: tables, indexes, columns, views and routines, plus a <strong>Schema history</strong> of what was created, changed or dropped.</p>
+<figure><a href="img/objects.webp"><img src="img/objects.webp" alt="The object browser" loading="lazy" width="1212" height="816" ></a><figcaption>The object browser</figcaption></figure>
+<ul>
+<li>Changes are found at the next assessment, so the time shown is when the hub noticed.</li>
+<li>View and routine definitions are stored as fingerprints. You can see that one changed, but not its text.</li>
+<li>Per instance, the hub covers up to 25 databases, 2,000 tables, 4,000 indexes and 30,000 columns.</li>
+</ul>
+<p><strong>Reports → Schema comparison</strong> compares two databases, for example staging and production. <strong>Reports → Parameter comparison</strong> does the same for settings.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="query-performance.html"><small>Previous</small>Query performance</a><a class="nx" href="health.html"><small>Next</small>Health and recommendations</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#add-your-own-events">Add your own events</a><a href="#schema-history">Schema history</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

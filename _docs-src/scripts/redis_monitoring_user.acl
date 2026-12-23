@@ -1,0 +1,26 @@
+# Least-privilege Redis 6+ / Valkey ACL user for DB Pulse Hub (no access to any key data).
+# Apply with redis-cli (replace the password), then CONFIG REWRITE or ACL SAVE to persist:
+#
+#   ACL SETUSER dbpulse on >change-me resetkeys resetchannels -@all +ping +info +config|get +slowlog|len +slowlog|get +latency|latest +acl|list +acl|log +acl|dryrun +client|list +cluster|info +cluster|nodes +client|setname +hello +auth +subscribe &__sentinel__:hello
+#
+# On Redis Sentinel instances (HA & DR: masters, replicas, peer Sentinels and quorum):
+#
+#   ACL SETUSER dbpulse on >change-me -@all +ping +info +hello +auth +sentinel|masters +sentinel|replicas +sentinel|sentinels +sentinel|ckquorum
+#
+# Notes
+#  * +config|get  - configuration checks (maxmemory, persistence, bind, TLS...). Secrets are never stored.
+#  * +acl|list    - authentication / least-privilege checks.
+#  * +acl|dryrun  - Security & Compliance: tests whether each ACL user could run dangerous commands (nothing is executed).
+#  * +acl|log     - recent authentication failures / denied commands (audit view).
+#  * +slowlog|get - Query performance: SLOWLOG command shapes. Only the command name and the key pattern
+#                   (digits / ids replaced) are kept - argument values are never stored.
+#  * +info        - INFO commandstats: calls and time per command.
+#  * +cluster|nodes - HA & DR: Redis Cluster topology.
+#  * +subscribe &__sentinel__:hello - HA & DR: discovers Sentinels watching a primary (listens ~2.5 s every 10 min).
+#  * +client|list - connected users, for last-seen tracking (inactive accounts) and TLS session checks.
+#  * Managed services (ElastiCache, Azure Cache, Memorystore) often block CONFIG and ACL; those checks are
+#    then skipped and listed under "probes skipped".
+#  * Redis < 6 has no ACLs: register the server with the requirepass password only.
+
+# Redis: backups (v5.3) use INFO persistence (already allowed). CONFIG GET save is optional; without it the
+# recovery mode is inferred from INFO.

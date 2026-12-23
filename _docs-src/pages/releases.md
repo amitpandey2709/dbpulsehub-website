@@ -1,0 +1,66 @@
+title: Release notes
+desc: What changed in recent versions of DB Pulse Hub, and how to upgrade.
+
+The current version is **6.7.8**. See [Upgrade](operations.html#upgrade) for the steps, and back up the data volume first.
+
+```bash
+docker pull dbpulsehub/dbpulse-hub:6.7.8
+```
+
+Pin a version number in production. The `latest` tag moves with each release.
+
+## 6.7.8
+
+- New **Settings → Downloads** page with installers, production files, monitoring-user scripts and guides.
+- New administrator guide.
+
+**Known issue:** the password reset script fails in the container when run the usual way. Use the [longer command](admin.html#reset-a-lost-password).
+
+## 6.7.7
+
+- A licence key can cover DB Pulse Hub, Virtual DBA or both. The Licences page shows what each key covers.
+
+## 6.7.6
+
+- The free allowance is now two instances. Hubs that relied on the earlier allowance of five keep monitoring them, but need a key to add more.
+
+## 6.7.5
+
+- The Licences page is split into licence, keys and usage. Keys can be tied to one hub.
+
+## 6.7.4
+
+- Licence keys, checked on the hub without internet access.
+
+## 6.7.3
+
+- Notifications by email, PagerDuty, ServiceNow, Slack and webhook.
+
+## 6.7.2
+
+- Alert rules with warning and critical thresholds and a live preview.
+
+## 6.7.1
+
+- Choose which statistics and statement counters are stored for each engine.
+
+## 6.7.0
+
+- Help section with a cookbook, release notes and self monitoring.
+- New time picker with calendar periods and a chart interval.
+
+## 6.6
+
+- Sign-in with Admin and Viewer roles, account lockout and a sign-in audit.
+- Redesigned **Add instance** form with vendor and version.
+- Dashboard grouping and sorting by tags and events.
+
+## 6.5
+
+- Support for CockroachDB, SQL Server, Oracle and ClickHouse.
+- Several databases or services on one address can be registered separately.
+
+## 6.4
+
+- Managed cloud databases, with checks that account for what the provider controls.
+- Certificate checks and client certificates for every engine.

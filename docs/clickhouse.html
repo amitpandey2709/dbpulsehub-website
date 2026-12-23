@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClickHouse | DB Pulse Hub docs</title>
+<meta name="description" content="Monitor ClickHouse with DB Pulse Hub: read-only settings profile and what is collected.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/clickhouse.html">
+<meta property="og:title" content="ClickHouse | DB Pulse Hub docs">
+<meta property="og:description" content="Monitor ClickHouse with DB Pulse Hub: read-only settings profile and what is collected.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/clickhouse.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details open><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html" class=on aria-current=page>ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Monitored databases</div>
+<h1>ClickHouse</h1>
+<p>Works with ClickHouse 23.3 and later, ClickHouse Cloud, Altinity.Cloud and Aiven for ClickHouse.</p>
+<h2 id="create-the-monitoring-user">Create the monitoring user</h2>
+<p>Run with <code>clickhouse-client</code> as a user that may manage access. On a cluster, add <code>ON CLUSTER '&lt;name&gt;'</code> to each statement.</p>
+<div class="script">
+<div class="script-n">clickhouse_monitoring_user.sql</div>
+<pre><code class="language-sql">-- Least-privilege ClickHouse account for DB Pulse Hub (ClickHouse 23.3+, ClickHouse Cloud, Altinity, Aiven).
+-- Run with clickhouse-client as a user with ACCESS MANAGEMENT (SQL-driven access control must be enabled:
+-- &lt;access_management&gt;1&lt;/access_management&gt; for that admin user, or use users.xml equivalents below).
+-- On a cluster, add ON CLUSTER '&lt;cluster&gt;' to every statement, or use replicated access storage.
+-- Replace the password.
+
+-- readonly = 2: no INSERT / DDL / ALTER, but per-query settings are allowed. DB Pulse Hub sets
+-- max_execution_time and query_id on its own queries, which readonly = 1 would reject.
+CREATE SETTINGS PROFILE IF NOT EXISTS dbpulse_readonly SETTINGS
+    readonly = 2,
+    max_execution_time = 30,
+    max_memory_usage = 2000000000,
+    log_queries = 1;
+
+CREATE USER IF NOT EXISTS dbpulse
+    IDENTIFIED WITH sha256_password BY 'change-me'
+    -- HOST IP '10.0.0.0/8'          -- restrict to the DB Pulse Hub host / network
+    SETTINGS PROFILE 'dbpulse_readonly';
+
+-- Monitoring: system tables (metrics, events, parts, merges, mutations, replicas, clusters, Keeper connection,
+-- disks, query_log, backups / backup_log, dictionaries, errors, server_settings, ...).
+GRANT SELECT ON system.* TO dbpulse;
+
+-- Object inventory and schema-change history: names of databases, tables, columns and dictionaries
+-- (system.tables / system.columns only list objects the user may SHOW). No data access.
+GRANT SHOW DATABASES, SHOW TABLES, SHOW COLUMNS, SHOW DICTIONARIES ON *.* TO dbpulse;
+
+-- Security &amp; Compliance: users, roles, grants, quotas, row policies and settings profiles
+-- (system.users / system.grants / system.role_grants / system.quotas / ...). Password hashes are never readable.
+GRANT SHOW USERS, SHOW ROLES, SHOW QUOTAS, SHOW ROW POLICIES, SHOW SETTINGS PROFILES ON *.* TO dbpulse;
+
+-- Query performance (v6.5.3)
+--  * Statement statistics come from system.query_log (enabled by default; log_queries = 1), grouped by
+--    normalized_query_hash. No extra privilege beyond SELECT ON system.*.
+--  * EXPLAIN / EXPLAIN ESTIMATE / &quot;measure&quot; need SELECT on the tables of the statement. Grant it per database you
+--    want plans for:
+-- GRANT SELECT ON &lt;db&gt;.* TO dbpulse;
+--    &quot;Measure&quot; runs only a single SELECT with FORMAT Null and max_execution_time = 30 - never INSERT, DDL,
+--    table functions (url, s3, file, remote ...) or INTO OUTFILE.
+
+-- Backups: BACKUP / RESTORE history is read from system.backup_log when &lt;backup_log&gt; is configured in
+-- config.xml, otherwise from system.backups (since the last server start only).
+
+-- users.xml alternative (no SQL access control):
+--   &lt;users&gt;&lt;dbpulse&gt;
+--     &lt;password_sha256_hex&gt;...&lt;/password_sha256_hex&gt;
+--     &lt;profile&gt;dbpulse_readonly&lt;/profile&gt;          &lt;!-- profile with &lt;readonly&gt;2&lt;/readonly&gt; --&gt;
+--     &lt;networks&gt;&lt;ip&gt;10.0.0.0/8&lt;/ip&gt;&lt;/networks&gt;
+--     &lt;grants&gt;&lt;query&gt;GRANT SELECT ON system.*&lt;/query&gt;&lt;query&gt;GRANT SHOW ON *.*&lt;/query&gt;
+--             &lt;query&gt;GRANT SHOW ACCESS ON *.*&lt;/query&gt;&lt;/grants&gt;
+--   &lt;/dbpulse&gt;&lt;/users&gt;
+</code></pre>
+</div>
+<h2 id="optional-allow-execution-plans">Optional: allow execution plans</h2>
+<pre><code class="language-sql">GRANT SELECT ON shop.* TO dbpulse;
+</code></pre>
+<p>The hub needs this to run <code>EXPLAIN</code> on queries against those tables. It lets the account read them.</p>
+<h2 id="add-it-to-the-hub">Add it to the hub</h2>
+<p>Use the HTTP interface: port 8123, or 8443 for HTTPS. The native protocol on port 9000 is not used. Register each replica you want to see.</p>
+<h2 id="what-is-collected">What is collected</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity</td>
+<td><code>system.processes</code>, merges and mutations</td>
+</tr>
+<tr>
+<td>Statements</td>
+<td><code>system.query_log</code>, which is on by default</td>
+</tr>
+<tr>
+<td>Storage health</td>
+<td>Parts per partition, detached parts, disk space, stuck mutations</td>
+</tr>
+<tr>
+<td>Replication</td>
+<td><code>system.replicas</code>, queue, delay and the Keeper session</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td><code>system.backup_log</code> or <code>system.backups</code></td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager" aria-label="Pages"><a class="pv" href="cockroachdb.html"><small>Previous</small>CockroachDB</a><a class="nx" href="cloud.html"><small>Next</small>Cloud databases</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#create-the-monitoring-user">Create the monitoring user</a><a href="#optional-allow-execution-plans">Optional: allow execution plans</a><a href="#add-it-to-the-hub">Add it to the hub</a><a href="#what-is-collected">What is collected</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

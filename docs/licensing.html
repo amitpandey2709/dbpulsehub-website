@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licences | DB Pulse Hub docs</title>
+<meta name="description" content="How DB Pulse Hub licences work: free allowance, registering a key, expiry, hub binding and what counts as an instance.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/licensing.html">
+<meta property="og:title" content="Licences | DB Pulse Hub docs">
+<meta property="og:description" content="How DB Pulse Hub licences work: free allowance, registering a key, expiry, hub binding and what counts as an instance.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/licensing.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details open><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html" class=on aria-current=page>Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Administration</div>
+<h1>Licences</h1>
+<p>The hub monitors <strong>two instances for free</strong>, with every feature and no time limit. A licence key raises that number. Plans and prices are on the <a href="/#pricing">Pricing</a> page.</p>
+<h2 id="register-a-key">Register a key</h2>
+<ol>
+<li>Sign in as an admin and open <strong>Settings → Licences</strong>.</li>
+<li>Select <strong>Register key</strong> and paste the key, which begins with <code>DBP1-</code>.</li>
+</ol>
+<p>The new allowance applies at once. Keys add up, so you can register another one later. The <strong>Covers</strong> column shows which products a key unlocks.</p>
+<p>Keys are checked on the hub itself. It never contacts a licence server, so keys also work offline.</p>
+<h2 id="what-counts-as-an-instance">What counts as an instance</h2>
+<p>Every registered instance counts once. Each replica, cluster member and RAC instance that you register counts as one.</p>
+<h2 id="if-a-key-is-tied-to-one-hub">If a key is tied to one hub</h2>
+<p>Some keys work on a single hub only. The <strong>Licences</strong> page shows this hub's ID. Include it when you order such a key. The ID is kept in the data volume, so it survives upgrades and new containers.</p>
+<h2 id="when-you-reach-the-limit">When you reach the limit</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All licences are in use</td>
+<td>Existing instances stay monitored. Adding another is refused.</td>
+</tr>
+<tr>
+<td>A key is about to expire</td>
+<td>A banner appears.</td>
+</tr>
+<tr>
+<td>A key has expired</td>
+<td>It keeps counting for 14 more days, then stops.</td>
+</tr>
+<tr>
+<td>You have more instances than licences</td>
+<td>All of them stay monitored, but you cannot add more.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="downloads-page">Downloads page</h2>
+<p><strong>Settings → Downloads</strong> shows how many licences are in use. Anyone who is signed in can also get the monitoring-user scripts, the production files and the guides there.</p>
+<figure><a href="img/downloads.webp"><img src="img/downloads.webp" alt="The Downloads page" loading="lazy" width="1212" height="816" ></a><figcaption>The Downloads page</figcaption></figure>
+<div class="admonition note">
+<p class="admonition-title">Installer from the Downloads page</p>
+<p>In 6.7.8, the installer on this page has no default registry. Add <code>--registry dbpulsehub</code> on Linux or <code>-Registry dbpulsehub</code> on Windows, or use the copy on <a href="/downloads.html">dbpulsehub.com</a>.</p>
+</div>
+<nav class="pager" aria-label="Pages"><a class="pv" href="admin.html"><small>Previous</small>Users and sign-in</a><a class="nx" href="api.html"><small>Next</small>API and automation</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#register-a-key">Register a key</a><a href="#what-counts-as-an-instance">What counts as an instance</a><a href="#if-a-key-is-tied-to-one-hub">If a key is tied to one hub</a><a href="#when-you-reach-the-limit">When you reach the limit</a><a href="#downloads-page">Downloads page</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

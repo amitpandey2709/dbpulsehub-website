@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="Segoe UI, system-ui, Arial, sans-serif" font-size="15">
+<rect width="860" height="330" rx="12" fill="#0f1730"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa6c4"/></marker></defs>
+<g fill="#121a35" stroke="#33457a"><rect x="30" y="62" width="170" height="62" rx="9"/><rect x="30" y="206" width="170" height="62" rx="9"/>
+<rect x="640" y="36" width="190" height="42" rx="9"/><rect x="640" y="88" width="190" height="42" rx="9"/><rect x="640" y="140" width="190" height="42" rx="9"/><rect x="640" y="248" width="190" height="50" rx="9"/></g>
+<rect x="305" y="36" width="230" height="262" rx="12" fill="#121a35" stroke="#4f8cff" stroke-width="2"/>
+<rect x="315" y="220" width="210" height="58" rx="8" fill="#0b1020" stroke="#38d6b0"/>
+<g fill="#e7ecf7" text-anchor="middle"><text x="115" y="98">Browsers</text><text x="115" y="234">Scripts and CI/CD</text><text x="115" y="254" fill="#9aa6c4" font-size="13">API token</text>
+<text x="420" y="66" font-weight="700" font-size="17">DB Pulse Hub</text><text x="420" y="104">Web app and API</text><text x="420" y="134">Collectors</text><text x="420" y="164">Background loops</text>
+<text x="420" y="245">Data volume /data</text><text x="420" y="265" fill="#9aa6c4" font-size="13">SQLite store and encryption key</text>
+<text x="735" y="62">Your databases</text><text x="735" y="114">Replicas</text><text x="735" y="166">Cloud databases</text><text x="735" y="270">Notifications</text><text x="735" y="288" fill="#9aa6c4" font-size="13">if you set them up</text></g>
+<g stroke="#9aa6c4" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M200 93H301"/><path d="M200 237H262V130H301"/><path d="M535 109H636"/><path d="M535 109H585V57H636"/><path d="M535 109H585V161H636"/><path d="M535 273H636" stroke-dasharray="5 4"/></g>
+<g fill="#9aa6c4" font-size="13" text-anchor="middle"><text x="250" y="84">HTTPS</text><text x="585" y="205">read-only</text></g>
+</svg>

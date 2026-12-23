@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install on Linux | DB Pulse Hub docs</title>
+<meta name="description" content="Install DB Pulse Hub on a Linux server with the installer script or plain Docker commands.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/install-linux.html">
+<meta property="og:title" content="Install on Linux | DB Pulse Hub docs">
+<meta property="og:description" content="Install DB Pulse Hub on a Linux server with the installer script or plain Docker commands.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/install-linux.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details open><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html" class=on aria-current=page>Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Installation</div>
+<h1>Install on Linux</h1>
+<p>You need <a href="https://docs.docker.com/engine/install/">Docker Engine</a> and an account that can run <code>docker</code>.</p>
+<h2 id="use-the-installer-script">Use the installer script</h2>
+<pre><code class="language-bash">curl -fsSLO https://dbpulsehub.com/dl/install.sh
+less install.sh        # read it before you run it
+chmod +x install.sh
+./install.sh install
+</code></pre>
+<p>The script pulls the image, starts the hub, waits until it is healthy, then prints the address and the setup token.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--port N</code></td>
+<td>Port on the host</td>
+<td>8080</td>
+</tr>
+<tr>
+<td><code>--tag T</code></td>
+<td>Image version</td>
+<td>6.7.8</td>
+</tr>
+<tr>
+<td><code>--name N</code></td>
+<td>Container name</td>
+<td><code>dbpulse-hub</code></td>
+</tr>
+<tr>
+<td><code>--registry R</code></td>
+<td>Pull from your own registry</td>
+<td><code>dbpulsehub</code> on Docker Hub</td>
+</tr>
+<tr>
+<td><code>--offline FILE</code></td>
+<td>Load the image from a <a href="install-offline.html">bundle</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>You can also set <code>DBPULSE_PORT</code>, <code>DBPULSE_TAG</code>, <code>DBPULSE_NAME</code>, <code>DBPULSE_REGISTRY</code>, <code>DBPULSE_IMAGE</code> and <code>DBPULSE_VOLUME</code> in the environment.</p>
+<h2 id="use-docker-directly">Use Docker directly</h2>
+<pre><code class="language-bash">docker run -d --name dbpulse-hub \
+  -p 8080:8080 \
+  -v dbpulse-data:/data \
+  --restart unless-stopped \
+  dbpulsehub/dbpulse-hub:6.7.8
+
+docker exec dbpulse-hub cat /data/first-admin-token.txt
+</code></pre>
+<p>Add settings with <code>-e</code>, for example <code>-e DBPULSE_DEFAULT_SCHEDULE=15</code>. They are listed in <a href="configuration.html">Configuration</a>.</p>
+<h2 id="remove-the-hub">Remove the hub</h2>
+<pre><code class="language-bash">./install.sh uninstall
+</code></pre>
+<p>This removes the container and keeps the data volume. To delete all history and stored settings as well, run <code>docker volume rm dbpulse-data</code>. That cannot be undone.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="install.html"><small>Previous</small>Overview</a><a class="nx" href="install-windows.html"><small>Next</small>Windows</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#use-the-installer-script">Use the installer script</a><a href="#use-docker-directly">Use Docker directly</a><a href="#remove-the-hub">Remove the hub</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

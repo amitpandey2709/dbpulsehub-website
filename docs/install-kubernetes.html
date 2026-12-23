@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install on Kubernetes | DB Pulse Hub docs</title>
+<meta name="description" content="Install DB Pulse Hub on Kubernetes with its Helm chart, including ingress, TLS and secrets.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/install-kubernetes.html">
+<meta property="og:title" content="Install on Kubernetes | DB Pulse Hub docs">
+<meta property="og:description" content="Install DB Pulse Hub on Kubernetes with its Helm chart, including ingress, TLS and secrets.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/install-kubernetes.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details open><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html" class=on aria-current=page>Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Installation</div>
+<h1>Install on Kubernetes</h1>
+<p>The Helm chart ships inside the image. Copy it out first:</p>
+<pre><code class="language-bash">docker create --name dbpulse-chart dbpulsehub/dbpulse-hub:6.7.8
+docker cp dbpulse-chart:/opt/dbpulse/deploy/helm/dbpulse-hub ./dbpulse-hub
+docker rm dbpulse-chart
+</code></pre>
+<h2 id="install">Install</h2>
+<pre><code class="language-bash">helm install dbpulse ./dbpulse-hub \
+  --namespace dbpulse --create-namespace \
+  --set image.repository=dbpulsehub/dbpulse-hub \
+  --set image.tag=6.7.8
+</code></pre>
+<p>Set both image values, because the chart's defaults expect an image in your own registry. When the install finishes, Helm prints the commands for reading the setup token and opening the hub.</p>
+<h2 id="publish-it-with-an-ingress">Publish it with an ingress</h2>
+<pre><code class="language-bash">helm upgrade --install dbpulse ./dbpulse-hub \
+  --namespace dbpulse \
+  --set image.repository=dbpulsehub/dbpulse-hub \
+  --set image.tag=6.7.8 \
+  --set ingress.enabled=true \
+  --set ingress.className=nginx \
+  --set ingress.host=dbpulse.company.com \
+  --set ingress.tls.enabled=true \
+  --set ingress.tls.secretName=dbpulse-tls
+</code></pre>
+<p><code>dbpulse-tls</code> is a <code>kubernetes.io/tls</code> secret that you create, or that cert-manager creates for you.</p>
+<h2 id="chart-values">Chart values</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image.repository</code>, <code>image.tag</code></td>
+<td><code>dbpulse-hub</code>, <code>6.7.7</code></td>
+<td>Set both, as shown above.</td>
+</tr>
+<tr>
+<td><code>imagePullSecret</code></td>
+<td>empty</td>
+<td>Name of a pull secret for a private registry.</td>
+</tr>
+<tr>
+<td><code>replicaCount</code></td>
+<td><code>1</code></td>
+<td>Keep it at 1. The hub uses a single SQLite store.</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>sign-in on</td>
+<td>Any setting from <a href="configuration.html">Configuration</a>.</td>
+</tr>
+<tr>
+<td><code>envFromSecret</code></td>
+<td>empty</td>
+<td>Existing secret holding <code>DBPULSE_SECRET_KEY</code> and <code>DBPULSE_API_TOKEN</code>.</td>
+</tr>
+<tr>
+<td><code>persistence.size</code></td>
+<td><code>5Gi</code></td>
+<td>Volume for <code>/data</code>.</td>
+</tr>
+<tr>
+<td><code>persistence.storageClass</code></td>
+<td>cluster default</td>
+<td></td>
+</tr>
+<tr>
+<td><code>service.type</code>, <code>service.port</code></td>
+<td><code>ClusterIP</code>, <code>80</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ingress.*</code></td>
+<td>disabled</td>
+<td>Class, host, annotations and TLS.</td>
+</tr>
+<tr>
+<td><code>resources</code></td>
+<td>250m CPU and 512Mi requested; 1 CPU and 1Gi limit</td>
+<td>Raise these for larger estates.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="keep-secrets-out-of-values-files">Keep secrets out of values files</h2>
+<pre><code class="language-bash">kubectl -n dbpulse create secret generic dbpulse-env \
+  --from-literal=DBPULSE_SECRET_KEY='&lt;your key&gt;'
+</code></pre>
+<p>Then add <code>--set envFromSecret=dbpulse-env</code>. <a href="configuration.html#generate-an-encryption-key">Generate a key</a> first.</p>
+<h2 id="clusters-without-internet-access">Clusters without internet access</h2>
+<p>Push the image to your internal registry, then point <code>image.repository</code> at it.</p>
+<div class="admonition warning">
+<p class="admonition-title">Back up the volume</p>
+<p>The persistent volume claim holds the store and, unless you set <code>DBPULSE_SECRET_KEY</code>, the only copy of the encryption key.</p>
+</div>
+<nav class="pager" aria-label="Pages"><a class="pv" href="install-windows.html"><small>Previous</small>Windows</a><a class="nx" href="install-offline.html"><small>Next</small>Offline install</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#install">Install</a><a href="#publish-it-with-an-ingress">Publish it with an ingress</a><a href="#chart-values">Chart values</a><a href="#keep-secrets-out-of-values-files">Keep secrets out of values files</a><a href="#clusters-without-internet-access">Clusters without internet access</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

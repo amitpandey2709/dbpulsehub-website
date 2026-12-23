@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your way around | DB Pulse Hub docs</title>
+<meta name="description" content="A tour of the DB Pulse Hub interface: dashboard, time range, instance pages, saved views, preferences and help.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/using.html">
+<meta property="og:title" content="Find your way around | DB Pulse Hub docs">
+<meta property="og:description" content="A tour of the DB Pulse Hub interface: dashboard, time range, instance pages, saved views, preferences and help.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/using.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details open><summary>Using DB Pulse Hub</summary><a href="using.html" class=on aria-current=page>Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Using DB Pulse Hub</div>
+<h1>Find your way around</h1>
+<p>The menu on the left has five sections:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Analysis</strong></td>
+<td>Day-to-day work: dashboard, instances, events, recommendations, backups</td>
+</tr>
+<tr>
+<td><strong>Reports</strong></td>
+<td>Comparisons and exploration</td>
+</tr>
+<tr>
+<td><strong>Assurance</strong></td>
+<td>Health, security, query tuning and live metrics across all instances</td>
+</tr>
+<tr>
+<td><strong>Settings</strong></td>
+<td>Instances, alert rules, notifications, licences, tags</td>
+</tr>
+<tr>
+<td><strong>Help</strong></td>
+<td>Guide, cookbook, release notes and self monitoring</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dashboard">Dashboard</h2>
+<p>One tile per instance, with total time, executions, CPU, memory and disk for the selected period.</p>
+<figure><a href="img/dashboard.webp"><img src="img/dashboard.webp" alt="Dashboard with status tiles" loading="lazy" width="1212" height="816" ></a><figcaption>Dashboard with status tiles</figcaption></figure>
+<p>The colour shows the status:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Healthy</td>
+<td>No open alerts and a health grade of C or better</td>
+</tr>
+<tr>
+<td>Health grade D/F</td>
+<td>The latest assessment scored below 60</td>
+</tr>
+<tr>
+<td>Open alerts</td>
+<td>At least one incident is open</td>
+</tr>
+<tr>
+<td>Collection stale</td>
+<td>The hub has missed several samples</td>
+</tr>
+<tr>
+<td>Unreachable</td>
+<td>The hub cannot connect</td>
+</tr>
+<tr>
+<td>Monitoring off</td>
+<td>You paused monitoring</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <strong>Group by</strong>, <strong>Sort by</strong> and <strong>Filter by</strong> to arrange the tiles by environment, engine, tag, host or score.</p>
+<h2 id="time-range">Time range</h2>
+<p>The time range at the top right applies to every page. Choose a preset, a calendar period such as <em>Yesterday</em>, or your own dates. The arrows step backwards and forwards. Drag across an activity chart to zoom in.</p>
+<ul>
+<li><strong>Copy link</strong> gives a colleague the same page with the same time window.</li>
+<li><strong>Save view</strong> keeps it under <strong>Settings → Saved views</strong>.</li>
+</ul>
+<h2 id="instance-page">Instance page</h2>
+<p>Select a tile to open the instance:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Activity</strong></td>
+<td><a href="activity.html">Where time went</a>, by statement, wait, user, client and more</td>
+</tr>
+<tr>
+<td><strong>SQL statistics</strong></td>
+<td>Exact figures for each statement</td>
+</tr>
+<tr>
+<td><strong>Metrics</strong></td>
+<td>A chart for each statistic collected</td>
+</tr>
+<tr>
+<td><strong>Host metrics</strong></td>
+<td>CPU, memory and disk</td>
+</tr>
+<tr>
+<td><strong>Events</strong></td>
+<td>Alerts and <a href="events.html">changes</a> on this instance</td>
+</tr>
+<tr>
+<td><strong>Blocking</strong></td>
+<td>Who is waiting for whom</td>
+</tr>
+<tr>
+<td><strong>Parameters</strong></td>
+<td>Server settings</td>
+</tr>
+<tr>
+<td><strong>Objects</strong></td>
+<td>Tables, indexes, columns and schema history</td>
+</tr>
+<tr>
+<td><strong>Backups</strong></td>
+<td>The current backup chain</td>
+</tr>
+<tr>
+<td><strong>More</strong></td>
+<td>Health, security, HA/DR, query tuning and live metrics</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="hosts-and-versions">Hosts and versions</h2>
+<p><strong>Hosts</strong> ranks the machines behind your instances. CPU, memory and disk come from what the database reports or the size you entered, so some engines show less.</p>
+<p><strong>DB versions</strong> lists every version you run, when support ends and which update is available.</p>
+<figure><a href="img/dbversions.webp"><img src="img/dbversions.webp" alt="DB versions: support status for each instance" loading="lazy" width="1212" height="816" ></a><figcaption>DB versions: support status for each instance</figcaption></figure>
+<h2 id="preferences">Preferences</h2>
+<p><strong>Settings → Preferences</strong> has the light and dark themes, the time zone, and the collection intervals and thresholds. <strong>Settings → Statistics</strong> and <strong>SQL statistics</strong> let an admin choose what is stored for each engine.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="cloud.html"><small>Previous</small>Cloud databases</a><a class="nx" href="activity.html"><small>Next</small>Activity and blocking</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#dashboard">Dashboard</a><a href="#time-range">Time range</a><a href="#instance-page">Instance page</a><a href="#hosts-and-versions">Hosts and versions</a><a href="#preferences">Preferences</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operate and upgrade | DB Pulse Hub docs</title>
+<meta name="description" content="Start, stop, upgrade, back up, restore and self-monitor DB Pulse Hub.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/operations.html">
+<meta property="og:title" content="Operate and upgrade | DB Pulse Hub docs">
+<meta property="og:description" content="Start, stop, upgrade, back up, restore and self-monitor DB Pulse Hub.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/operations.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details open><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html" class=on aria-current=page>Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Installation</div>
+<h1>Operate and upgrade</h1>
+<p>The commands below assume a container called <code>dbpulse-hub</code>. If you followed the Quickstart, yours is called <code>dbpulse</code>. For the <a href="deployment.html">production stack</a>, use the Compose versions.</p>
+<h2 id="start-stop-and-view-logs">Start, stop and view logs</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Docker</th>
+<th>Compose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop</td>
+<td><code>docker stop dbpulse-hub</code></td>
+<td><code>docker compose -f docker-compose.prod.yml stop</code></td>
+</tr>
+<tr>
+<td>Start</td>
+<td><code>docker start dbpulse-hub</code></td>
+<td><code>docker compose -f docker-compose.prod.yml start</code></td>
+</tr>
+<tr>
+<td>Restart</td>
+<td><code>docker restart dbpulse-hub</code></td>
+<td><code>docker compose -f docker-compose.prod.yml restart</code></td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>docker logs -f dbpulse-hub</code></td>
+<td><code>docker compose -f docker-compose.prod.yml logs -f dbpulse</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>To check health from a script, call <code>GET /api/health</code>. It returns the version and the time each background loop last ran.</p>
+<h2 id="upgrade">Upgrade</h2>
+<p><a href="#back-up-the-hub">Back up the data volume</a> first. The store is migrated when the new version starts, so going back to the old version means restoring that backup.</p>
+<p><strong>Compose:</strong> change the version in the <code>image:</code> line, then run:</p>
+<pre><code class="language-bash">docker compose -f docker-compose.prod.yml pull
+docker compose -f docker-compose.prod.yml up -d
+</code></pre>
+<p><strong>Installer script:</strong> download the latest script and run <code>install</code> again, or pass the version with <code>--tag</code>. The container is replaced and the volume is kept.</p>
+<p><strong>Kubernetes:</strong> run <code>helm upgrade</code> with the new <code>image.tag</code>.</p>
+<p>Afterwards, reload open browser tabs and check the version under <strong>Help → Self monitoring</strong>.</p>
+<h2 id="back-up-the-hub">Back up the hub</h2>
+<p>The data volume holds the store and, unless you set <code>DBPULSE_SECRET_KEY</code>, the only copy of the encryption key. Stop the hub so the files are consistent:</p>
+<pre><code class="language-bash">docker stop dbpulse-hub
+docker run --rm -v dbpulse-data:/data:ro -v &quot;$PWD&quot;:/backup alpine \
+  tar czf /backup/dbpulse-data.tgz -C /data .
+docker start dbpulse-hub
+</code></pre>
+<p>Protect the archive as you would the hub itself. It can contain everything needed to decrypt the stored database passwords.</p>
+<div class="admonition note">
+<p class="admonition-title">Volume names under Compose</p>
+<p>Compose puts the project name in front of the volume, for example <code>dbpulse_dbpulse-data</code>. Run <code>docker volume ls</code> to see yours.</p>
+</div>
+<h2 id="restore-the-hub">Restore the hub</h2>
+<p>Restore into an empty volume, then start a hub that uses it:</p>
+<pre><code class="language-bash">docker volume create dbpulse-restored
+docker run --rm -v dbpulse-restored:/data -v &quot;$PWD&quot;:/backup alpine \
+  tar xzf /backup/dbpulse-data.tgz -C /data
+</code></pre>
+<p>If you set <code>DBPULSE_SECRET_KEY</code>, the restored hub must use the same value.</p>
+<h2 id="renew-the-https-certificate">Renew the HTTPS certificate</h2>
+<p>Replace the two files in <code>deploy/nginx/certs/</code>, then run <code>docker compose -f docker-compose.prod.yml restart nginx</code>.</p>
+<h2 id="watch-the-hub-itself">Watch the hub itself</h2>
+<p><strong>Help → Self monitoring</strong> shows the hub's memory, CPU, store size and largest tables, and whether each background loop is running. <em>Late</em> means a loop has not run for longer than expected.</p>
+<figure><a href="img/self.webp"><img src="img/self.webp" alt="Self monitoring: background work and store size" loading="lazy" width="1212" height="816" ></a><figcaption>Self monitoring: background work and store size</figcaption></figure>
+<nav class="pager" aria-label="Pages"><a class="pv" href="deployment.html"><small>Previous</small>Production deployment</a><a class="nx" href="configuration.html"><small>Next</small>Configuration</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#start-stop-and-view-logs">Start, stop and view logs</a><a href="#upgrade">Upgrade</a><a href="#back-up-the-hub">Back up the hub</a><a href="#restore-the-hub">Restore the hub</a><a href="#renew-the-https-certificate">Renew the HTTPS certificate</a><a href="#watch-the-hub-itself">Watch the hub itself</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

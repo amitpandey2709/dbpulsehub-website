@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitored databases | DB Pulse Hub docs</title>
+<meta name="description" content="Connect a database to DB Pulse Hub: create the read-only login, add an instance or run a discovery scan, and see what is collected.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/databases.html">
+<meta property="og:title" content="Monitored databases | DB Pulse Hub docs">
+<meta property="og:description" content="Connect a database to DB Pulse Hub: create the read-only login, add an instance or run a discovery scan, and see what is collected.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/databases.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details open><summary>Monitored databases</summary><a href="databases.html" class=on aria-current=page>Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Monitored databases</div>
+<h1>Monitored databases</h1>
+<p>Connecting a database takes two steps: create a read-only login on it, then add it to the hub.</p>
+<h2 id="1-create-the-read-only-login">1. Create the read-only login</h2>
+<p>Each engine has a script that creates a least-privilege account called <code>dbpulse</code>. A DBA runs it once. Open the page for your engine to see the script and the settings that go with it:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Default port</th>
+<th>Run the script as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="postgresql.html">PostgreSQL</a></td>
+<td>5432</td>
+<td>Superuser</td>
+</tr>
+<tr>
+<td><a href="mysql.html">MySQL and MariaDB</a></td>
+<td>3306</td>
+<td>An admin account such as <code>root</code></td>
+</tr>
+<tr>
+<td><a href="mongodb.html">MongoDB</a></td>
+<td>27017</td>
+<td>A user administrator, on the primary or mongos</td>
+</tr>
+<tr>
+<td><a href="redis.html">Redis and Valkey</a></td>
+<td>6379</td>
+<td>A user allowed to run <code>ACL SETUSER</code></td>
+</tr>
+<tr>
+<td><a href="sqlserver.html">SQL Server</a></td>
+<td>1433</td>
+<td>A sysadmin, on every instance</td>
+</tr>
+<tr>
+<td><a href="oracle.html">Oracle</a></td>
+<td>1521</td>
+<td><code>SYSDBA</code> or a DBA</td>
+</tr>
+<tr>
+<td><a href="cockroachdb.html">CockroachDB</a></td>
+<td>26257</td>
+<td><code>root</code> or a member of <code>admin</code></td>
+</tr>
+<tr>
+<td><a href="clickhouse.html">ClickHouse</a></td>
+<td>8123</td>
+<td>A user with access management</td>
+</tr>
+</tbody>
+</table></div>
+<p>The scripts are also in the hub under <strong>Settings → Downloads</strong>. For managed services, see <a href="cloud.html">Cloud databases</a>.</p>
+<h2 id="2-add-the-instance">2. Add the instance</h2>
+<ol>
+<li>On the <strong>Dashboard</strong>, select <strong>Add instance</strong>.</li>
+<li>Choose the database, vendor and version. The version is what you expect to find, and the hub always detects the real one.</li>
+<li>Enter the host, port, login and TLS mode.</li>
+<li>Set the environment, tags and assessment schedule.</li>
+<li>Select <strong>Test connection</strong>, then <strong>Add &amp; assess</strong>.</li>
+</ol>
+<p>Tags such as <code>team:payments</code> or <code>tier:1</code> let you group and filter instances later. If you enter the server's CPU, memory and disk size, the hub can also check that the database is sized for them.</p>
+<p>Register every replica and cluster member you want to see. Each one uses a licence. For CockroachDB, one node or the load balancer is enough.</p>
+<h3 id="tls-modes">TLS modes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Encrypted</th>
+<th>Checks the certificate</th>
+<th>Checks the host name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>disable</code></td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>prefer</code></td>
+<td>Only if the server offers it. MongoDB, Redis and Oracle connect without encryption, and ClickHouse uses HTTPS only on its usual HTTPS ports</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>require</code></td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>verify-ca</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>verify-full</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a private certificate authority, paste its certificate into the instance's CA field.</p>
+<h2 id="find-databases-on-your-network">Find databases on your network</h2>
+<p><strong>Settings → Discovery</strong> scans host names, addresses, ranges and CIDR blocks for database listeners, then lets you add them in bulk. It recognises each engine from its network greeting and needs no credentials.</p>
+<figure><a href="img/discovery.webp"><img src="img/discovery.webp" alt="Discovery: scan hosts and ranges" loading="lazy" width="1212" height="816" ></a><figcaption>Discovery: scan hosts and ranges</figcaption></figure>
+<div class="admonition warning">
+<p class="admonition-title">Scan only what you are authorised to scan</p>
+<p>A scan opens connections to many addresses and can trigger security alerts. A single scan is limited to 4,096 hosts by default.</p>
+</div>
+<h2 id="what-the-hub-checks">What the hub checks</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Health checks</th>
+<th>Security checks</th>
+<th>HA and DR checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td>46</td>
+<td>33</td>
+<td>19</td>
+</tr>
+<tr>
+<td>MySQL and MariaDB</td>
+<td>48</td>
+<td>30</td>
+<td>18</td>
+</tr>
+<tr>
+<td>MongoDB</td>
+<td>32</td>
+<td>27</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Redis and Valkey</td>
+<td>28</td>
+<td>24</td>
+<td>18</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>42</td>
+<td>36</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>44</td>
+<td>32</td>
+<td>20</td>
+</tr>
+<tr>
+<td>CockroachDB</td>
+<td>28</td>
+<td>24</td>
+<td>5</td>
+</tr>
+<tr>
+<td>ClickHouse</td>
+<td>33</td>
+<td>27</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Counts are for version 6.7.8 and include checks that several engines share. <strong>Settings → Check catalog</strong> lists every health check.</p>
+<p>If the login is not allowed to run a query, the hub skips that check and lists it under <strong>probes skipped</strong>. The rest of the assessment carries on.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="configuration.html"><small>Previous</small>Configuration</a><a class="nx" href="postgresql.html"><small>Next</small>PostgreSQL</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#1-create-the-read-only-login">1. Create the read-only login</a><a href="#2-add-the-instance">2. Add the instance</a><a href="#find-databases-on-your-network">Find databases on your network</a><a href="#what-the-hub-checks">What the hub checks</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

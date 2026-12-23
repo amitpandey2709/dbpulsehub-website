@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle | DB Pulse Hub docs</title>
+<meta name="description" content="Monitor Oracle Database with DB Pulse Hub without using the Diagnostics or Tuning Pack: common user and what is collected.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/oracle.html">
+<meta property="og:title" content="Oracle | DB Pulse Hub docs">
+<meta property="og:description" content="Monitor Oracle Database with DB Pulse Hub without using the Diagnostics or Tuning Pack: common user and what is collected.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/oracle.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details open><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html" class=on aria-current=page>Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Monitored databases</div>
+<h1>Oracle</h1>
+<p>Works with Oracle Database 12.2 and later, including 19c, 21c, 23ai and 26ai, on every edition. No Oracle client is needed.</p>
+<div class="admonition note">
+<p class="admonition-title">No Diagnostics or Tuning Pack needed</p>
+<p>The hub does not query <code>V$ACTIVE_SESSION_HISTORY</code>, <code>DBA_HIST_*</code>, AWR, ADDM, SQL Monitor or the SQL Tuning Advisor. It samples <code>V$SESSION</code> itself.</p>
+</div>
+<h2 id="create-the-monitoring-user">Create the monitoring user</h2>
+<p>Run as <code>SYSDBA</code>. <strong>Option A</strong> creates one common user in the root container that sees every pluggable database. <strong>Option B</strong>, commented out in the script, creates a local user that sees one pluggable database or a non-container database.</p>
+<div class="script">
+<div class="script-n">oracle_monitoring_user.sql</div>
+<pre><code class="language-sql">-- DBPulse Hub: least-privilege monitoring user for Oracle Database 12.2+ (19c, 21c, 23ai / 26ai) (v6.5.2)
+--
+-- Run in SQL*Plus / SQLcl as SYSDBA (or a DBA). Change the password first.
+--
+-- The hub only reads data-dictionary and V$ views. It never changes configuration, never runs RMAN, switchover or
+-- DDL, and needs no DBA role, no SYSDBA and no access to application data.
+--
+-- LICENSING: DB Pulse Hub never queries Diagnostics / Tuning Pack features (V$ACTIVE_SESSION_HISTORY, DBA_HIST_*,
+-- AWR / ADDM / ASH reports, SQL Tuning Advisor, SQL Monitor). Its own session sampler replaces ASH, so it is safe on
+-- every edition (EE without packs, SE2, Express, Free). The grants below do not enable any pack.
+
+-- =====================================================================================================================
+-- Option A (multitenant, recommended): one COMMON user in CDB$ROOT that sees every PDB.
+-- Register the server in DB Pulse Hub with the CDB service name (e.g. ORCLCDB / FREE) and user C##DBPULSE.
+-- =====================================================================================================================
+-- ALTER SESSION SET CONTAINER = CDB$ROOT;
+CREATE USER C##DBPULSE IDENTIFIED BY &quot;ChangeMe_Str0ng_Pass&quot; CONTAINER = ALL;
+GRANT CREATE SESSION TO C##DBPULSE CONTAINER = ALL;
+-- read access to the data dictionary and V$ / GV$ views (no table data, no password hashes)
+GRANT SELECT_CATALOG_ROLE TO C##DBPULSE CONTAINER = ALL;
+-- let the CDB-level V$ / CDB_* views return rows for every PDB, not only CDB$ROOT
+ALTER USER C##DBPULSE SET CONTAINER_DATA = ALL CONTAINER = CURRENT;
+ALTER USER C##DBPULSE PROFILE DEFAULT;
+-- Security scan: accounts still using Oracle's default passwords (the view shows names only, never hashes) and the
+-- unified-audit policy configuration (AUDIT_VIEWER also allows reading UNIFIED_AUDIT_TRAIL; the hub only reads the
+-- policy views). Both are optional - without them those two checks report &quot;not evaluated&quot;.
+GRANT SELECT ON SYS.DBA_USERS_WITH_DEFPWD TO C##DBPULSE CONTAINER = ALL;
+GRANT AUDIT_VIEWER TO C##DBPULSE CONTAINER = ALL;
+
+-- Optional: SELECT_CATALOG_ROLE is a role, and roles are not used by definer-rights code. If your security policy
+-- prefers a system privilege instead, use (it still excludes password hashes on 12c+):
+--   GRANT SELECT ANY DICTIONARY TO C##DBPULSE CONTAINER = ALL;
+
+-- =====================================================================================================================
+-- Option B: a LOCAL user in one PDB (or in a non-CDB). The hub then sees that PDB only.
+-- Register the server with the PDB service name (e.g. ORCLPDB1 / FREEPDB1).
+-- =====================================================================================================================
+-- ALTER SESSION SET CONTAINER = FREEPDB1;
+-- CREATE USER DBPULSE IDENTIFIED BY &quot;ChangeMe_Str0ng_Pass&quot;;
+-- GRANT CREATE SESSION TO DBPULSE;
+-- GRANT SELECT_CATALOG_ROLE TO DBPULSE;
+-- GRANT SELECT ON SYS.DBA_USERS_WITH_DEFPWD TO DBPULSE;
+-- GRANT AUDIT_VIEWER TO DBPULSE;
+
+-- =====================================================================================================================
+-- EXPLAIN of ad-hoc statements (Query tuning): EXPLAIN PLAN needs the privileges the statement needs (SELECT on the
+-- tables). Plans of statements that already ran are read from V$SQL_PLAN and need nothing extra. Only if you want
+-- EXPLAIN of ad-hoc statements, grant READ (not SELECT: no row locks) on the application tables you choose, e.g.:
+--   GRANT READ ON shop.orders TO C##DBPULSE;
+-- =====================================================================================================================
+
+-- Data Guard: a mounted (not open) physical standby only accepts SYSDG / SYSDBA logins, so the hub reads standby
+-- state from the primary (V$ARCHIVE_DEST_STATUS) and, with Active Data Guard (open read only), from the standby
+-- itself (V$DATAGUARD_STATS). Create the user on the primary; it reaches the standby with the redo.
+--
+-- Amazon RDS for Oracle: run as the master user; SELECT_CATALOG_ROLE and CREATE SESSION can be granted, CONTAINER
+-- clauses are not used (single-tenant). Oracle Autonomous Database: connect as ADMIN, create a regular user with
+-- CREATE SESSION and SELECT_CATALOG_ROLE; use the TLS (TCPS) connection string with verify-full.
+</code></pre>
+</div>
+<h2 id="optional-allow-plans-for-new-statements">Optional: allow plans for new statements</h2>
+<p>Plans of statements that have already run need nothing extra. To explain a statement you type in, the user needs <code>READ</code> on its tables:</p>
+<pre><code class="language-sql">GRANT READ ON shop.orders TO C##DBPULSE;
+</code></pre>
+<h2 id="add-it-to-the-hub">Add it to the hub</h2>
+<p>Enter the host, port 1521 and the <strong>service name</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>User</th>
+<th>You see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The root service, for example <code>ORCLCDB</code></td>
+<td><code>C##DBPULSE</code></td>
+<td>Every pluggable database</td>
+</tr>
+<tr>
+<td>A pluggable database, for example <code>ORCLPDB1</code></td>
+<td><code>DBPULSE</code></td>
+<td>That database only</td>
+</tr>
+</tbody>
+</table></div>
+<p>For encrypted connections, use a TCPS listener port with <code>require</code>, <code>verify-ca</code> or <code>verify-full</code>.</p>
+<h2 id="what-is-collected">What is collected</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity, waits and blocking</td>
+<td><code>V$SESSION</code>, <code>V$SYSTEM_EVENT</code></td>
+</tr>
+<tr>
+<td>Statements</td>
+<td><code>V$SQLSTATS</code>, <code>V$SQL_PLAN</code></td>
+</tr>
+<tr>
+<td>Replication</td>
+<td>Data Guard role, gaps, transport and apply lag, observer</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>RMAN jobs from the control file</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>Tablespaces, undo, redo, SGA and PGA, recovery area, statistics age</td>
+</tr>
+</tbody>
+</table></div>
+<p>A physical standby that is mounted but not open accepts only <code>SYSDG</code> and <code>SYSDBA</code> logins, so the hub reads its state from the primary.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="sqlserver.html"><small>Previous</small>SQL Server</a><a class="nx" href="cockroachdb.html"><small>Next</small>CockroachDB</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#create-the-monitoring-user">Create the monitoring user</a><a href="#optional-allow-plans-for-new-statements">Optional: allow plans for new statements</a><a href="#add-it-to-the-hub">Add it to the hub</a><a href="#what-is-collected">What is collected</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

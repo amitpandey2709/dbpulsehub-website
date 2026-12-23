@@ -1,0 +1,40 @@
+# DB Pulse Hub - production deployment: the hub behind an Nginx TLS reverse proxy.
+#
+#   1. Put your TLS certificate at   deploy/nginx/certs/fullchain.pem
+#      and the private key at         deploy/nginx/certs/privkey.pem
+#   2. Copy .env.example to .env and set DBPULSE_SECRET_KEY (see docs/DEPLOYMENT.md).
+#   3. docker compose -f docker-compose.prod.yml up -d
+#   4. Open https://<your-host>/ and create the first admin with the setup token:
+#        docker compose -f docker-compose.prod.yml exec dbpulse cat /data/first-admin-token.txt
+#
+# The hub is NOT published to the host - only Nginx is. The hub is reached through the proxy.
+
+services:
+  dbpulse:
+    image: dbpulsehub/dbpulse-hub:6.7.8
+    environment:
+      DBPULSE_AUTH: "1"                    # sign-in on
+      DBPULSE_COOKIE_SECURE: "auto"        # Secure cookie when the request arrives over HTTPS
+    env_file:
+      - path: .env
+        required: false                    # at least set DBPULSE_SECRET_KEY here
+    expose:
+      - "8080"                             # internal only; Nginx talks to this
+    volumes:
+      - dbpulse-data:/data                 # SQLite store + encryption key - back this up
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/dbpulse.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      - dbpulse
+    restart: unless-stopped
+
+volumes:
+  dbpulse-data:

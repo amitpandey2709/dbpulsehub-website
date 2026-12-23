@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture | DB Pulse Hub docs</title>
+<meta name="description" content="How DB Pulse Hub is built: one container, one data volume, outbound read-only connections and no agents.">
+<link rel="canonical" href="https://dbpulsehub.com/docs/architecture.html">
+<meta property="og:title" content="Architecture | DB Pulse Hub docs">
+<meta property="og:description" content="How DB Pulse Hub is built: one container, one data volume, outbound read-only connections and no agents.">
+<meta property="og:url" content="https://dbpulsehub.com/docs/architecture.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <nav class="sn-links">
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
+          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
+          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
+          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+        </div>
+      </div>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<details open><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html" class=on aria-current=page>Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
+<details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
+<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / Getting started</div>
+<h1>Architecture</h1>
+<p>DB Pulse Hub is a single container with a single data volume. There are no agents, no message queue and no separate database to run.</p>
+<figure><a href="img/architecture.svg"><img src="img/architecture.svg" alt="Browsers and scripts reach the hub over HTTPS, and the hub connects out to the databases" loading="lazy" ></a><figcaption>Browsers and scripts reach the hub over HTTPS, and the hub connects out to the databases</figcaption></figure>
+<h2 id="components">Components</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web app and API</td>
+<td>Serves the browser UI and a JSON API on port 8080 inside the container.</td>
+</tr>
+<tr>
+<td>Collectors</td>
+<td>One per engine. They open a connection to the database, read statistics and metadata, and close or reuse it.</td>
+</tr>
+<tr>
+<td>Background loops</td>
+<td>Run assessments, performance sampling, security scans, topology probes, statement statistics, backup detection, alert rules and notifications.</td>
+</tr>
+<tr>
+<td>Data volume (<code>/data</code>)</td>
+<td>Holds the SQLite store (configuration, history, audit) and the encryption key.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="network-connections">Network connections</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Port</th>
+<th>Needed for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Users' browsers</td>
+<td>Hub or its reverse proxy</td>
+<td>443, or 8080 without a proxy</td>
+<td>Using the hub</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>Each database</td>
+<td>The database's own port</td>
+<td>Monitoring</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>SMTP server, Slack, PagerDuty, ServiceNow or your webhook</td>
+<td>As configured</td>
+<td>Notifications, only if you set them up</td>
+</tr>
+</tbody>
+</table></div>
+<p>Databases never open a connection to the hub. Licence keys are checked on the hub itself, so it needs no internet access.</p>
+<h2 id="how-often-data-is-collected">How often data is collected</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Collector</th>
+<th>Default interval</th>
+<th>Where to change it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health assessment</td>
+<td>60 minutes</td>
+<td>Per instance: 15 minutes, hourly or manual</td>
+</tr>
+<tr>
+<td>Performance and session sampling</td>
+<td>15 seconds</td>
+<td><strong>Settings → Preferences</strong></td>
+</tr>
+<tr>
+<td>Statement statistics</td>
+<td>60 seconds</td>
+<td><strong>Settings → Preferences</strong></td>
+</tr>
+<tr>
+<td>Topology probe</td>
+<td>30 seconds, or 5 seconds during a DR drill</td>
+<td><strong>Settings → Preferences</strong></td>
+</tr>
+<tr>
+<td>Backup detection</td>
+<td>5 minutes</td>
+<td><code>DBPULSE_BACKUP_INTERVAL</code></td>
+</tr>
+<tr>
+<td>Security scan</td>
+<td>24 hours</td>
+<td><strong>Settings → Preferences</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-the-hub-never-does">What the hub never does</h2>
+<ul>
+<li>It never changes a database. It runs no DDL, no configuration changes, no backups and no failovers.</li>
+<li>It never ends sessions. The Blocking tab shows you which session to look at, and you decide.</li>
+<li>Plain <code>EXPLAIN</code> does not run the statement. <code>EXPLAIN ANALYZE</code> is limited to a single read-only <code>SELECT</code>, with a timeout, inside a transaction that is rolled back. An admin can switch it off.</li>
+<li>It never reads or stores password hashes, only their type.</li>
+</ul>
+<h2 id="how-stored-credentials-are-protected">How stored credentials are protected</h2>
+<p>Database passwords and notification secrets are encrypted with a Fernet key. The key comes from <code>DBPULSE_SECRET_KEY</code>, or from <code>/data/secret.key</code>, which the hub creates on first start. If you lose the key, the stored passwords cannot be recovered, so <a href="operations.html#back-up-the-hub">back it up</a>.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="getting-started.html"><small>Previous</small>Quickstart</a><a class="nx" href="cookbook.html"><small>Next</small>Cookbook</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#components">Components</a><a href="#network-connections">Network connections</a><a href="#how-often-data-is-collected">How often data is collected</a><a href="#what-the-hub-never-does">What the hub never does</a><a href="#how-stored-credentials-are-protected">How stored credentials are protected</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>
