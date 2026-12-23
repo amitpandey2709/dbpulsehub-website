@@ -1,20 +1,26 @@
 title: Release notes
 desc: What changed in recent versions of DB Pulse Hub, and how to upgrade.
 
-The current version is **6.7.8**. See [Upgrade](operations.html#upgrade) for the steps, and back up the data volume first.
+The current version is **6.7.9**. See [Upgrade](operations.html#upgrade) for the steps, and back up the data volume first.
 
 ```bash
-docker pull dbpulsehub/dbpulse-hub:6.7.8
+docker pull dbpulsehub/dbpulse-hub:6.7.9
 ```
 
 Pin a version number in production. The `latest` tag moves with each release.
+
+## 6.7.9
+
+- The password reset script and the other scripts run in the container with the documented commands.
+- The installers under **Settings → Downloads**, the production Compose file and the Helm chart use the published Docker Hub image by default.
+- Internal documents are no longer part of the image.
 
 ## 6.7.8
 
 - New **Settings → Downloads** page with installers, production files, monitoring-user scripts and guides.
 - New administrator guide.
 
-**Known issue:** the password reset script fails in the container when run the usual way. Use the [longer command](admin.html#reset-a-lost-password).
+**Known issue:** the password reset script fails in the container. Fixed in 6.7.9.
 
 ## 6.7.7
 

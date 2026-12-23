@@ -66,6 +66,6 @@ For a private certificate authority, paste its certificate into the instance's C
 | CockroachDB | 28 | 24 | 5 |
 | ClickHouse | 33 | 27 | 8 |
 
-Counts are for version 6.7.8 and include checks that several engines share. **Settings → Check catalog** lists every health check.
+Counts are for version 6.7.9 and include checks that several engines share. **Settings → Check catalog** lists every health check.
 
 If the login is not allowed to run a query, the hub skips that check and lists it under **probes skipped**. The rest of the assessment carries on.

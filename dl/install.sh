@@ -2,7 +2,7 @@
 # DB Pulse Hub installer for Linux (Docker-based).
 #
 #   Online install:     ./install.sh install
-#   Offline install:    ./install.sh install --offline dbpulse-bundle-6.7.7.tgz
+#   Offline install:    ./install.sh install --offline dbpulse-bundle-6.7.9.tgz
 #   Make an air-gapped bundle (run on an internet-connected machine):
 #                       ./install.sh bundle
 #
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 IMAGE="${DBPULSE_IMAGE:-dbpulse-hub}"
-TAG="${DBPULSE_TAG:-6.7.8}"
+TAG="${DBPULSE_TAG:-6.7.9}"
 PORT="${DBPULSE_PORT:-8080}"
 NAME="${DBPULSE_NAME:-dbpulse-hub}"
 VOLUME="${DBPULSE_VOLUME:-dbpulse-data}"
@@ -42,7 +42,7 @@ Options for 'install':
   --offline FILE     Load the image from an air-gapped bundle instead of pulling
   --port N           Host port to publish (default ${PORT})
   --tag  T           Image tag (default ${TAG})
-  --registry R       Private registry to pull from (default none)
+  --registry R       Registry to pull from (default ${REGISTRY})
   --name  N          Container name (default ${NAME})
 
 Environment overrides: DBPULSE_IMAGE, DBPULSE_TAG, DBPULSE_PORT, DBPULSE_NAME, DBPULSE_VOLUME, DBPULSE_REGISTRY

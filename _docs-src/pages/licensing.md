@@ -34,6 +34,3 @@ Some keys work on a single hub only. The **Licences** page shows this hub's ID. 
 **Settings → Downloads** shows how many licences are in use. Anyone who is signed in can also get the monitoring-user scripts, the production files and the guides there.
 
 ![The Downloads page](img/downloads.webp)
-
-!!! note "Installer from the Downloads page"
-    In 6.7.8, the installer on this page has no default registry. Add `--registry dbpulsehub` on Linux or `-Registry dbpulsehub` on Windows, or use the copy on [dbpulsehub.com](/downloads.html).

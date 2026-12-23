@@ -101,8 +101,8 @@
 <h2 id="review-sign-ins">Review sign-ins</h2>
 <p><strong>Users &amp; sign-ins</strong> also lists sign-ins, failures and account changes: who, when and from which address. Entries are kept for 180 days.</p>
 <h2 id="reset-a-lost-password">Reset a lost password</h2>
-<p>Another admin can reset it on <strong>Users &amp; sign-ins</strong>. If nobody can sign in, reset it on the server that runs the hub. On version 6.7.8 the reset script needs this longer form:</p>
-<pre><code class="language-bash">docker exec -it dbpulse-hub python -c 'import sys; sys.path[:0]=[&quot;scripts&quot;,&quot;.&quot;]; import dbpulse_reset_password as r; r.__doc__=&quot;reset&quot;; sys.exit(r.main())' --user admin
+<p>Another admin can reset it on <strong>Users &amp; sign-ins</strong>. If nobody can sign in, reset it on the server that runs the hub.</p>
+<pre><code class="language-bash">docker exec -it dbpulse-hub python scripts/dbpulse_reset_password.py --user admin
 </code></pre>
 <p>You are asked for the new password twice. The account is also unlocked and enabled again. In place of <code>--user admin</code> you can use:</p>
 <div class="tw"><table>
@@ -127,7 +127,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>Run the command from a Linux or macOS shell, or from Git Bash or WSL on Windows, because PowerShell handles the quotes differently. The reset is recorded in the sign-in activity.</p>
+<p>The reset is recorded in the sign-in activity.</p>
+<div class="admonition note">
+<p class="admonition-title">On version 6.7.8</p>
+<p>This command stops with an error on 6.7.8. <a href="operations.html#upgrade">Upgrade</a> to 6.7.9 first. Your data and accounts are kept.</p>
+</div>
 <h2 id="how-sign-in-is-protected">How sign-in is protected</h2>
 <ul>
 <li>Passwords are hashed with scrypt and must have at least 12 characters.</li>

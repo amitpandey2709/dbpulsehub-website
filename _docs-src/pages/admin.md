@@ -37,10 +37,10 @@ The hub will not let you delete, disable or demote the last active admin.
 
 ## Reset a lost password
 
-Another admin can reset it on **Users & sign-ins**. If nobody can sign in, reset it on the server that runs the hub. On version 6.7.8 the reset script needs this longer form:
+Another admin can reset it on **Users & sign-ins**. If nobody can sign in, reset it on the server that runs the hub.
 
 ```bash
-docker exec -it dbpulse-hub python -c 'import sys; sys.path[:0]=["scripts","."]; import dbpulse_reset_password as r; r.__doc__="reset"; sys.exit(r.main())' --user admin
+docker exec -it dbpulse-hub python scripts/dbpulse_reset_password.py --user admin
 ```
 
 You are asked for the new password twice. The account is also unlocked and enabled again. In place of `--user admin` you can use:
@@ -51,7 +51,10 @@ You are asked for the new password twice. The account is also unlocked and enabl
 | `--user admin --unlock-only` | Clear a lockout and keep the password |
 | `--create-admin rescue` | Create a new admin called `rescue` |
 
-Run the command from a Linux or macOS shell, or from Git Bash or WSL on Windows, because PowerShell handles the quotes differently. The reset is recorded in the sign-in activity.
+The reset is recorded in the sign-in activity.
+
+!!! note "On version 6.7.8"
+    This command stops with an error on 6.7.8. [Upgrade](operations.html#upgrade) to 6.7.9 first. Your data and accounts are kept.
 
 ## How sign-in is protected
 

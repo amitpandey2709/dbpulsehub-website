@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Online install:   .\install.ps1 install
-  Offline install:  .\install.ps1 install -Offline dbpulse-bundle-6.7.7.tgz
+  Offline install:  .\install.ps1 install -Offline dbpulse-bundle-6.7.9.tgz
   Make a bundle:    .\install.ps1 bundle          (run on an internet-connected machine)
 
   The bundle is the offline equivalent of a package repository: a tarball holding the hub's Docker
@@ -17,7 +17,7 @@ param(
   [Parameter(Position = 1)][string]$BundleOut,
   [string]$Offline,
   [int]$Port = $(if ($env:DBPULSE_PORT) { [int]$env:DBPULSE_PORT } else { 8080 }),
-  [string]$Tag = $(if ($env:DBPULSE_TAG) { $env:DBPULSE_TAG } else { '6.7.8' }),
+  [string]$Tag = $(if ($env:DBPULSE_TAG) { $env:DBPULSE_TAG } else { '6.7.9' }),
   [string]$Image = $(if ($env:DBPULSE_IMAGE) { $env:DBPULSE_IMAGE } else { 'dbpulse-hub' }),
   [string]$Name = $(if ($env:DBPULSE_NAME) { $env:DBPULSE_NAME } else { 'dbpulse-hub' }),
   [string]$Volume = $(if ($env:DBPULSE_VOLUME) { $env:DBPULSE_VOLUME } else { 'dbpulse-data' }),

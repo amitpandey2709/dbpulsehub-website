@@ -65,7 +65,7 @@
 <div class="bc"><a href="./">Docs</a> / Installation</div>
 <h1>Install on Kubernetes</h1>
 <p>The Helm chart ships inside the image. Copy it out first:</p>
-<pre><code class="language-bash">docker create --name dbpulse-chart dbpulsehub/dbpulse-hub:6.7.8
+<pre><code class="language-bash">docker create --name dbpulse-chart dbpulsehub/dbpulse-hub:6.7.9
 docker cp dbpulse-chart:/opt/dbpulse/deploy/helm/dbpulse-hub ./dbpulse-hub
 docker rm dbpulse-chart
 </code></pre>
@@ -73,14 +73,14 @@ docker rm dbpulse-chart
 <pre><code class="language-bash">helm install dbpulse ./dbpulse-hub \
   --namespace dbpulse --create-namespace \
   --set image.repository=dbpulsehub/dbpulse-hub \
-  --set image.tag=6.7.8
+  --set image.tag=6.7.9
 </code></pre>
 <p>Set both image values, because the chart's defaults expect an image in your own registry. When the install finishes, Helm prints the commands for reading the setup token and opening the hub.</p>
 <h2 id="publish-it-with-an-ingress">Publish it with an ingress</h2>
 <pre><code class="language-bash">helm upgrade --install dbpulse ./dbpulse-hub \
   --namespace dbpulse \
   --set image.repository=dbpulsehub/dbpulse-hub \
-  --set image.tag=6.7.8 \
+  --set image.tag=6.7.9 \
   --set ingress.enabled=true \
   --set ingress.className=nginx \
   --set ingress.host=dbpulse.company.com \
@@ -100,8 +100,8 @@ docker rm dbpulse-chart
 <tbody>
 <tr>
 <td><code>image.repository</code>, <code>image.tag</code></td>
-<td><code>dbpulse-hub</code>, <code>6.7.7</code></td>
-<td>Set both, as shown above.</td>
+<td><code>dbpulsehub/dbpulse-hub</code>, <code>6.7.9</code></td>
+<td>The published image. Change the repository for a private registry.</td>
 </tr>
 <tr>
 <td><code>imagePullSecret</code></td>
