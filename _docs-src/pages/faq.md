@@ -23,7 +23,7 @@ It keeps one connection per instance for sampling and runs a handful of catalog 
 
 ## How many databases can I monitor for free?
 
-Two instances, with every feature and no time limit. See [Licences](licensing.html).
+One instance, with every feature and no time limit. See [Licences](licensing.html).
 
 ## Does a replica need its own licence?
 

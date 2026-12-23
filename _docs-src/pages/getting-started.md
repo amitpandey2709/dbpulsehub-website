@@ -16,7 +16,7 @@ docker run -d --name dbpulse \
   -p 8080:8080 \
   -v dbpulse-data:/data \
   --restart unless-stopped \
-  dbpulsehub/dbpulse-hub:6.7.9
+  dbpulsehub/dbpulse-hub:6.7.10
 ```
 
 In Windows PowerShell, put the command on one line without the backslashes.
@@ -64,4 +64,4 @@ The first health assessment runs straight away. Charts fill in over the next few
 
 - [Turn on statement statistics](query-performance.html#what-each-engine-needs) so you can see your slowest queries.
 - [Set up notifications](alerts.html) so problems reach your team.
-- [Add a licence key](licensing.html) if you want to monitor more than two instances.
+- [Add a licence key](licensing.html) if you want to monitor more than one instance.

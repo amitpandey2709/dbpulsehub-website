@@ -76,7 +76,7 @@
   -p 8080:8080 \
   -v dbpulse-data:/data \
   --restart unless-stopped \
-  dbpulsehub/dbpulse-hub:6.7.9
+  dbpulsehub/dbpulse-hub:6.7.10
 </code></pre>
 <p>In Windows PowerShell, put the command on one line without the backslashes.</p>
 <h2 id="2-read-the-setup-token">2. Read the setup token</h2>
@@ -112,7 +112,7 @@ GRANT pg_monitor TO dbpulse;
 <ul>
 <li><a href="query-performance.html#what-each-engine-needs">Turn on statement statistics</a> so you can see your slowest queries.</li>
 <li><a href="alerts.html">Set up notifications</a> so problems reach your team.</li>
-<li><a href="licensing.html">Add a licence key</a> if you want to monitor more than two instances.</li>
+<li><a href="licensing.html">Add a licence key</a> if you want to monitor more than one instance.</li>
 </ul>
 <nav class="pager" aria-label="Pages"><a class="pv" href="./"><small>Previous</small>Introduction</a><a class="nx" href="architecture.html"><small>Next</small>Architecture</a></nav>
 </main>

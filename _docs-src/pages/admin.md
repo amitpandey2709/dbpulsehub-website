@@ -54,7 +54,7 @@ You are asked for the new password twice. The account is also unlocked and enabl
 The reset is recorded in the sign-in activity.
 
 !!! note "On version 6.7.8"
-    This command stops with an error on 6.7.8. [Upgrade](operations.html#upgrade) to 6.7.9 first. Your data and accounts are kept.
+    This command stops with an error on 6.7.8. [Upgrade](operations.html#upgrade) to the latest version first. Your data and accounts are kept.
 
 ## How sign-in is protected
 

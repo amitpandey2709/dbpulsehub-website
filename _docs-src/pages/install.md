@@ -30,5 +30,5 @@ One hub is enough for most companies. Run a single copy: the hub keeps its data 
 
 1. [Create the first admin](admin.html#create-the-first-admin) with the setup token.
 2. [Create a read-only login](databases.html) on each database and add it to the hub.
-3. [Register your licence key](licensing.html) if you need more than two instances.
+3. [Register your licence key](licensing.html) if you need more than one instance.
 4. [Set up notifications](alerts.html).

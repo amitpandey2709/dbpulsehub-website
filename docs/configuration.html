@@ -67,7 +67,7 @@
 <p>Everything has a working default, so set only what you need. Settings are environment variables: pass them with <code>docker run -e</code>, in the <code>.env</code> file of the production stack, or under <code>env</code> in the Helm chart. Restart the hub after a change.</p>
 <p>Many collection settings can also be changed in the hub under <strong>Settings → Preferences</strong>, without a restart.</p>
 <h2 id="generate-an-encryption-key">Generate an encryption key</h2>
-<pre><code class="language-bash">docker run --rm dbpulsehub/dbpulse-hub:6.7.9 \
+<pre><code class="language-bash">docker run --rm dbpulsehub/dbpulse-hub:6.7.10 \
   python -c &quot;from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())&quot;
 </code></pre>
 <p>Set it as <code>DBPULSE_SECRET_KEY</code> before you add databases. If you change the key later, passwords that are already stored can no longer be read.</p>
@@ -419,7 +419,7 @@
 <p>Set <code>DBPULSE_DEMO=1</code> to run the hub against 12 simulated instances with a week of history. The first start takes a few minutes. Most changes are refused. Always use a separate volume:</p>
 <pre><code class="language-bash">docker run -d --name dbpulse-demo -p 8090:8080 \
   -e DBPULSE_DEMO=1 -v dbpulse-demo:/data \
-  dbpulsehub/dbpulse-hub:6.7.9
+  dbpulsehub/dbpulse-hub:6.7.10
 </code></pre>
 <p>Open <code>http://localhost:8090</code>. <code>DBPULSE_DEMO_DAYS</code> sets how much history is created, from 1 to 14 days.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="operations.html"><small>Previous</small>Operate and upgrade</a><a class="nx" href="databases.html"><small>Next</small>Connect a database</a></nav>

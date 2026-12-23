@@ -17,7 +17,7 @@ The script pulls the image, starts the hub, waits until it is healthy, then prin
 | Option | Meaning | Default |
 |---|---|---|
 | `--port N` | Port on the host | 8080 |
-| `--tag T` | Image version | 6.7.9 |
+| `--tag T` | Image version | 6.7.10 |
 | `--name N` | Container name | `dbpulse-hub` |
 | `--registry R` | Pull from your own registry | `dbpulsehub` on Docker Hub |
 | `--offline FILE` | Load the image from a [bundle](install-offline.html) | |
@@ -31,7 +31,7 @@ docker run -d --name dbpulse-hub \
   -p 8080:8080 \
   -v dbpulse-data:/data \
   --restart unless-stopped \
-  dbpulsehub/dbpulse-hub:6.7.9
+  dbpulsehub/dbpulse-hub:6.7.10
 
 docker exec dbpulse-hub cat /data/first-admin-token.txt
 ```

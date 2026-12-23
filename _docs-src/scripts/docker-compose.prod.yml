@@ -11,8 +11,8 @@
 
 services:
   dbpulse:
-    # From a private registry: <your-registry>/dbpulse-hub:6.7.9
-    image: dbpulsehub/dbpulse-hub:6.7.9
+    # From a private registry: <your-registry>/dbpulse-hub:6.7.10
+    image: dbpulsehub/dbpulse-hub:6.7.10
     environment:
       DBPULSE_AUTH: "1"                    # sign-in on
       DBPULSE_COOKIE_SECURE: "auto"        # Secure cookie when the request arrives over HTTPS

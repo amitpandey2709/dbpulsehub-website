@@ -1,14 +1,26 @@
 title: Licences
 desc: How DB Pulse Hub licences work: free allowance, registering a key, expiry, hub binding and what counts as an instance.
 
-The hub monitors **two instances for free**, with every feature and no time limit. A licence key raises that number. Plans and prices are on the [Pricing](/#pricing) page.
+The hub monitors **one instance for free**, with every feature and no time limit. To monitor more, register a licence key.
+
+| Plan | Database instances |
+|---|---|
+| Free | 1 |
+| Startup | 3 |
+| Growth | 10 |
+| Business | 25 |
+| Enterprise | 50 or more |
+
+The number is the plan's total: with a Startup key the hub monitors three instances, not three more than the free one. Prices are on the [Pricing](/#pricing) page.
+
+Keys issued before version 6.7.10 still add to the two instances that were free at the time.
 
 ## Register a key
 
 1. Sign in as an admin and open **Settings → Licences**.
 2. Select **Register key** and paste the key, which begins with `DBP1-`.
 
-The new allowance applies at once. Keys add up, so you can register another one later. The **Covers** column shows which products a key unlocks.
+The new allowance applies at once. Keys add up, so you can register another one later. When a new key replaces an old one, delete the old key. The **Covers** column shows which products a key unlocks.
 
 Keys are checked on the hub itself. It never contacts a licence server, so keys also work offline.
 

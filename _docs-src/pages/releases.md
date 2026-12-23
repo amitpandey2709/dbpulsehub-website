@@ -1,13 +1,19 @@
 title: Release notes
 desc: What changed in recent versions of DB Pulse Hub, and how to upgrade.
 
-The current version is **6.7.9**. See [Upgrade](operations.html#upgrade) for the steps, and back up the data volume first.
+The current version is **6.7.10**. See [Upgrade](operations.html#upgrade) for the steps, and back up the data volume first.
 
 ```bash
-docker pull dbpulsehub/dbpulse-hub:6.7.9
+docker pull dbpulsehub/dbpulse-hub:6.7.10
 ```
 
 Pin a version number in production. The `latest` tag moves with each release.
+
+## 6.7.10
+
+- New plans: Free, Startup, Growth, Business and Enterprise. See [Pricing](/#pricing).
+- The free allowance is now one instance. Hubs that used two free instances keep monitoring both, but need a key to add more.
+- The number of instances in a plan is its total. Keys issued earlier allow exactly as many instances as before.
 
 ## 6.7.9
 

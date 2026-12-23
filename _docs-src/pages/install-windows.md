@@ -16,7 +16,7 @@ The script pulls the image, starts the hub, waits until it is healthy, then prin
 | Option | Meaning | Default |
 |---|---|---|
 | `-Port N` | Port on the host | 8080 |
-| `-Tag T` | Image version | 6.7.9 |
+| `-Tag T` | Image version | 6.7.10 |
 | `-Name N` | Container name | `dbpulse-hub` |
 | `-Registry R` | Pull from your own registry | `dbpulsehub` on Docker Hub |
 | `-Offline FILE` | Load the image from a [bundle](install-offline.html) | |
@@ -26,7 +26,7 @@ If port 8080 is taken, choose another: `.\install.ps1 install -Port 9000`.
 ## Use Docker directly
 
 ```powershell
-docker run -d --name dbpulse-hub -p 8080:8080 -v dbpulse-data:/data --restart unless-stopped dbpulsehub/dbpulse-hub:6.7.9
+docker run -d --name dbpulse-hub -p 8080:8080 -v dbpulse-data:/data --restart unless-stopped dbpulsehub/dbpulse-hub:6.7.10
 docker exec dbpulse-hub cat /data/first-admin-token.txt
 ```
 
