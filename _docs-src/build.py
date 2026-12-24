@@ -162,7 +162,7 @@ def check(built):
 
 def sitemap():
     path = SITE / "sitemap.xml"
-    text = re.sub(r"\s*<url>\s*<loc>https://dbpulsehub\.com/docs/.*?</url>", "", path.read_text(encoding="utf-8"), flags=re.S)
+    text = re.sub(r"\s*<url>\s*<loc>https://atyadb\.com/docs/.*?</url>", "", path.read_text(encoding="utf-8"), flags=re.S)
     rows = "".join(f"\n  <url>\n    <loc>https://atyadb.com/docs/{'' if s == 'index' else s + '.html'}</loc>\n"
                    f"    <lastmod>{date.today()}</lastmod>\n  </url>" for s, _, _ in ORDER)
     path.write_text(text.replace("\n</urlset>", rows + "\n</urlset>"), encoding="utf-8", newline="\n")

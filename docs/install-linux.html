@@ -89,7 +89,7 @@ chmod +x install.sh
 <tr>
 <td><code>--tag T</code></td>
 <td>Image version</td>
-<td>6.7.10</td>
+<td>6.8.0</td>
 </tr>
 <tr>
 <td><code>--name N</code></td>
@@ -99,7 +99,7 @@ chmod +x install.sh
 <tr>
 <td><code>--registry R</code></td>
 <td>Pull from your own registry</td>
-<td><code>dbpulsehub</code> on Docker Hub</td>
+<td><code>atyadb</code> on Docker Hub</td>
 </tr>
 <tr>
 <td><code>--offline FILE</code></td>
@@ -114,7 +114,7 @@ chmod +x install.sh
   -p 8080:8080 \
   -v dbpulse-data:/data \
   --restart unless-stopped \
-  dbpulsehub/dbpulse-hub:6.7.10
+  atyadb/atyadb-sight:6.8.0
 
 docker exec dbpulse-hub cat /data/first-admin-token.txt
 </code></pre>

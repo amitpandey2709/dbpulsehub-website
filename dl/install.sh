@@ -2,7 +2,7 @@
 # AtyaDB Sight installer for Linux (Docker-based).
 #
 #   Online install:     ./install.sh install
-#   Offline install:    ./install.sh install --offline dbpulse-bundle-6.7.10.tgz
+#   Offline install:    ./install.sh install --offline dbpulse-bundle-6.8.0.tgz
 #   Make an air-gapped bundle (run on an internet-connected machine):
 #                       ./install.sh bundle
 #
@@ -11,12 +11,12 @@
 # and import with "install --offline". No internet is needed on the target.
 set -euo pipefail
 
-IMAGE="${DBPULSE_IMAGE:-dbpulse-hub}"
-TAG="${DBPULSE_TAG:-6.7.10}"
+IMAGE="${DBPULSE_IMAGE:-atyadb-sight}"
+TAG="${DBPULSE_TAG:-6.8.0}"
 PORT="${DBPULSE_PORT:-8080}"
 NAME="${DBPULSE_NAME:-dbpulse-hub}"
 VOLUME="${DBPULSE_VOLUME:-dbpulse-data}"
-REGISTRY="${DBPULSE_REGISTRY:-dbpulsehub}"   # Docker Hub; override for a private/offline registry
+REGISTRY="${DBPULSE_REGISTRY:-atyadb}"   # Docker Hub; override for a private/offline registry
 OFFLINE=""
 
 say()  { printf '\033[1;36m==>\033[0m %s\n' "$*"; }

@@ -1,13 +1,18 @@
 title: Release notes
 desc: What changed in recent versions of AtyaDB Sight, and how to upgrade.
 
-The current version is **6.7.10**. See [Upgrade](operations.html#upgrade) for the steps, and back up the data volume first.
+The current version is **6.8.0**. See [Upgrade](operations.html#upgrade) for the steps, and back up the data volume first.
 
 ```bash
-docker pull dbpulsehub/dbpulse-hub:6.7.10
+docker pull atyadb/atyadb-sight:6.8.0
 ```
 
 Pin a version number in production. The `latest` tag moves with each release.
+
+## 6.8.0
+
+- **New name:** DB Pulse Hub is now AtyaDB Sight, and Virtual DBA is now AtyaDB Control. Features, prices and licence keys are the same.
+- **New image:** `atyadb/atyadb-sight`. Change the image name in your Compose file, Helm values or `docker run` command when you upgrade. Your data volume, `DBPULSE_*` settings and monitoring users stay as they are.
 
 ## 6.7.10
 

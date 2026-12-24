@@ -89,7 +89,7 @@
   <h2 class="h" id="docker">Get the container image</h2>
   <p class="muted">The hub runs as a single container. Pull the image, then follow the install guide to start it.</p>
   <div class="pull">
-    <code id="pullcmd">docker pull dbpulsehub/dbpulse-hub:6.7.10</code>
+    <code id="pullcmd">docker pull atyadb/atyadb-sight:6.8.0</code>
     <button onclick="(function(b){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('pullcmd').textContent);b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);})(this)">Copy</button>
   </div>
   <p class="muted">The Free plan monitors 1 instance. A licence key raises the limit — see <a href="buy.html">pricing</a>.</p>
@@ -98,11 +98,11 @@
   <table class="rel">
     <thead><tr><th>Date</th><th>Version</th><th>Component</th><th>Platform</th><th>Get</th><th>Guide</th></tr></thead>
     <tbody>
-      <tr><td>2026-12-24</td><td>6.7.10</td><td>Hub container image</td><td>Docker · Linux x86-64</td><td><a class="dlbtn" href="#docker">Pull command</a></td><td><a href="docs/install.html">Install</a></td></tr>
-      <tr><td>2026-12-24</td><td>6.7.10</td><td>Installer script</td><td>Linux</td><td><a class="dlbtn" href="dl/install.sh" download>Download</a></td><td><a href="docs/install.html">Install</a></td></tr>
-      <tr><td>2026-12-24</td><td>6.7.10</td><td>Installer script</td><td>Windows (PowerShell)</td><td><a class="dlbtn" href="dl/install.ps1" download>Download</a></td><td><a href="docs/install.html">Install</a></td></tr>
-      <tr><td>2026-12-24</td><td>6.7.10</td><td>Helm chart</td><td>Kubernetes</td><td><a class="dlbtn" href="docs/install.html">Instructions</a></td><td><a href="docs/install.html">Install</a></td></tr>
-      <tr><td>2026-12-24</td><td>6.7.10</td><td>Production stack (Compose + Nginx TLS)</td><td>Docker Compose</td><td><a class="dlbtn" href="docs/deployment.html">Guide</a></td><td><a href="docs/deployment.html">Deploy</a></td></tr>
+      <tr><td>2026-12-24</td><td>6.8.0</td><td>Hub container image</td><td>Docker · Linux x86-64</td><td><a class="dlbtn" href="#docker">Pull command</a></td><td><a href="docs/install.html">Install</a></td></tr>
+      <tr><td>2026-12-24</td><td>6.8.0</td><td>Installer script</td><td>Linux</td><td><a class="dlbtn" href="dl/install.sh" download>Download</a></td><td><a href="docs/install.html">Install</a></td></tr>
+      <tr><td>2026-12-24</td><td>6.8.0</td><td>Installer script</td><td>Windows (PowerShell)</td><td><a class="dlbtn" href="dl/install.ps1" download>Download</a></td><td><a href="docs/install.html">Install</a></td></tr>
+      <tr><td>2026-12-24</td><td>6.8.0</td><td>Helm chart</td><td>Kubernetes</td><td><a class="dlbtn" href="docs/install.html">Instructions</a></td><td><a href="docs/install.html">Install</a></td></tr>
+      <tr><td>2026-12-24</td><td>6.8.0</td><td>Production stack (Compose + Nginx TLS)</td><td>Docker Compose</td><td><a class="dlbtn" href="docs/deployment.html">Guide</a></td><td><a href="docs/deployment.html">Deploy</a></td></tr>
     </tbody>
   </table>
   <p class="muted">After starting the hub, open <strong style="color:#fff">http://localhost:8080</strong> and create your admin account. For production (HTTPS behind a reverse proxy) follow the <a href="docs/deployment.html">deployment guide</a>.</p>

@@ -8,7 +8,7 @@ Many collection settings can also be changed in the hub under **Settings → Pre
 ## Generate an encryption key
 
 ```bash
-docker run --rm dbpulsehub/dbpulse-hub:6.7.10 \
+docker run --rm atyadb/atyadb-sight:6.8.0 \
   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
@@ -108,7 +108,7 @@ Set `DBPULSE_DEMO=1` to run the hub against 12 simulated instances with a week o
 ```bash
 docker run -d --name dbpulse-demo -p 8090:8080 \
   -e DBPULSE_DEMO=1 -v dbpulse-demo:/data \
-  dbpulsehub/dbpulse-hub:6.7.10
+  atyadb/atyadb-sight:6.8.0
 ```
 
 Open `http://localhost:8090`. `DBPULSE_DEMO_DAYS` sets how much history is created, from 1 to 14 days.

@@ -16,7 +16,7 @@ docker run -d --name dbpulse \
   -p 8080:8080 \
   -v dbpulse-data:/data \
   --restart unless-stopped \
-  dbpulsehub/dbpulse-hub:6.7.10
+  atyadb/atyadb-sight:6.8.0
 ```
 
 In Windows PowerShell, put the command on one line without the backslashes.

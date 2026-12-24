@@ -12,7 +12,7 @@ On the connected machine, [download the installer](install-linux.html#use-the-in
 # Windows: .\install.ps1 bundle
 ```
 
-This writes `dbpulse-bundle-6.7.10.tgz`.
+This writes `dbpulse-bundle-6.8.0.tgz`.
 
 ## 2. Copy it across
 
@@ -21,8 +21,8 @@ Copy the bundle and the installer script to the offline server.
 ## 3. Install from the bundle
 
 ```bash
-./install.sh install --offline dbpulse-bundle-6.7.10.tgz
-# Windows: .\install.ps1 install -Offline dbpulse-bundle-6.7.10.tgz
+./install.sh install --offline dbpulse-bundle-6.8.0.tgz
+# Windows: .\install.ps1 install -Offline dbpulse-bundle-6.8.0.tgz
 ```
 
 The script loads the image from the file and starts the hub. From there, everything works as it does online, including licence keys, which are checked on the hub itself.
