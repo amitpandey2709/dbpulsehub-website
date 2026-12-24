@@ -24,7 +24,7 @@
           <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
           <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
           <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
-          <a href="/control.html#features">New databases on request<small>From written needs to running</small></a>
+          <a href="/control.html#features">Planning new databases<small>Design, cost and deployment files</small></a>
         </div>
       </div>
       <a href="/#pricing">Pricing</a>
@@ -92,11 +92,11 @@
     <div class="plat"><h3>AtyaDB Control</h3><div class="in">
       <div class="l">
         <div class="box"><h4>Databases</h4><ul><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>SQL Server</li><li>MongoDB</li></ul></div>
-        <div class="box"><h4>Where it can create databases</h4><ul><li>Docker</li><li>AWS</li><li>Google Cloud</li><li>Azure</li><li>Kubernetes</li><li>Your Linux servers</li></ul></div>
+        <div class="box"><h4>Where it can plan new databases</h4><ul><li>Docker</li><li>AWS</li><li>Google Cloud</li><li>Azure</li><li>Kubernetes</li><li>Your Linux servers</li></ul></div>
         <div class="box"><h4>How you use it</h4><ul><li>Web app</li><li>API</li><li>Slack</li><li>Microsoft Teams</li><li>Webhooks</li></ul></div>
         <div class="box"><h4>Who decides</h4><ul><li>People</li><li>Policies you write</li></ul></div>
       </div>
-      <div class="box ops"><h4>What it does</h4><ul><li>Scans and issues log</li><li>Root-cause analysis</li><li>Proposed fixes and approvals</li><li>Backups and restore drills</li><li>Scheduled maintenance</li><li>Accounts and passwords</li><li>Old-data clean-up</li><li>Switchover and replicas</li><li>New databases on request</li><li>Tamper-evident audit log</li></ul></div>
+      <div class="box ops"><h4>What it does</h4><ul><li>Scans and issues log</li><li>Root-cause analysis</li><li>Proposed fixes and approvals</li><li>SQL Server backups</li><li>Scheduled maintenance</li><li>Accounts and passwords</li><li>Old-data clean-up</li><li>Switchover and replica plans</li><li>Designs for new databases</li><li>Tamper-evident audit log</li></ul></div>
     </div></div>
   </div>
 </section>
@@ -127,31 +127,20 @@
     <div class="shot"><img class="shotimg" src="/img/control-remediation.webp" width="1250" height="620" loading="lazy" alt="Four proposed fixes, each with a risk level and the number of approvals it needs" /></div>
   </div></div>
 </section>
-<section class="feat alt">
-  <div class="wrap"><div class="row">
-    <div class="txt">
-      <h3>Know that your backups can be restored</h3>
-      <p>Schedule backups with each engine's own tools, then restore one into a temporary database to prove that it works.</p>
-      <ul><li>Set the schedule and how many to keep</li><li>See each run, its size and whether it was verified</li><li>Measure how long a restore takes</li></ul>
-    </div>
-    <div class="shot"><img class="shotimg" src="/img/control-backups.webp" width="1250" height="760" loading="lazy" alt="Backup policies and recent backup runs in a demo fleet" /></div>
-  </div></div>
-</section>
-
 <!-- FEATURES -->
 <section id="features">
   <div class="wrap">
-    <h2 class="sec">The routine work it takes on</h2>
+    <h2 class="sec">The routine work it helps with</h2>
     <p class="sec-sub">Eight jobs that otherwise mean scripts, spreadsheets and late evenings.</p>
     <div class="grid g4">
       <div class="card"><div class="ic" aria-hidden="true">&#128270;</div><h3>Scan</h3><p>Finds slow queries, unused indexes, weak settings and risky accounts.</p></div>
       <div class="card"><div class="ic" aria-hidden="true">&#129504;</div><h3>Investigate</h3><p>Works out the likely cause and links the evidence it used.</p></div>
       <div class="card"><div class="ic" aria-hidden="true">&#128295;</div><h3>Fix</h3><p>Prepares the statements, runs them once approved, and checks the result.</p></div>
-      <div class="card"><div class="ic" aria-hidden="true">&#128190;</div><h3>Back up</h3><p>Runs scheduled backups and tests that they restore.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#128190;</div><h3>Back up SQL Server</h3><p>Runs scheduled backups and checks that each file is readable.</p></div>
       <div class="card"><div class="ic" aria-hidden="true">&#129529;</div><h3>Maintain</h3><p>Refreshes statistics and tidies tables and indexes inside the hours you set.</p></div>
       <div class="card"><div class="ic" aria-hidden="true">&#128273;</div><h3>Manage accounts</h3><p>Creates logins, changes privileges and rotates passwords.</p></div>
-      <div class="card"><div class="ic" aria-hidden="true">&#128257;</div><h3>Switch over</h3><p>Guides planned switchovers, failovers and replica rebuilds step by step.</p></div>
-      <div class="card"><div class="ic" aria-hidden="true">&#127959;&#65039;</div><h3>Create</h3><p>Turns a written request into a design, a cost estimate and a running database.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#128257;</div><h3>Plan a switchover</h3><p>Writes the steps for a switchover, failover or replica rebuild for your team to run.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#127959;&#65039;</div><h3>Design new databases</h3><p>Turns a written request into a design, a cost estimate and deployment files.</p></div>
     </div>
   </div>
 </section>
@@ -180,16 +169,15 @@
         <tr><th scope="row">Scheduled maintenance</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Accounts and password rotation</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Old-data clean-up</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Scheduled backups <sup>1</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
-        <tr><th scope="row">Restore drills <sup>1</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
-        <tr><th scope="row">Guided switchover and replica work <sup>2</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">New databases on request <sup>3</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Scheduled backups <sup>1</sup></th><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Switchover and replica plans <sup>2</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Designs for new databases <sup>3</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
         <tr><th scope="row">Agentic AI investigation (add-on) <sup>4</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
       </tbody></table></div>
     <ol class="notes">
-      <li>SQL Server runs its own backup command. The other engines need their standard backup tools installed where AtyaDB Control runs.</li>
-      <li>Database steps run after two people approve. Steps on the server itself are shown as commands for you to run.</li>
-      <li>On Docker, AWS, Google Cloud, Azure, Kubernetes or your own Linux servers. The tools for the place you choose, such as Terraform, must be available to AtyaDB Control.</li>
+      <li>SQL Server writes the backup itself. Backups for the other engines are not ready yet.</li>
+      <li>You get the plan and the commands, and your team runs them on the right servers.</li>
+      <li>You get a design, a cost estimate and deployment files. Your team runs them with its own tools, such as Terraform.</li>
       <li>Agentic AI is licensed separately. Without it, built-in rules do the analysis.</li>
     </ol>
   </div>

@@ -11,7 +11,7 @@ AtyaDB Control scans PostgreSQL, MySQL, MariaDB, SQL Server and MongoDB, propose
 - **Approvals.** High-risk changes need two people. Nobody can approve their own request.
 - **Checks and rollback.** A change is verified afterwards and rolled back if it fails.
 - **Audit log.** Every scan, decision and change is recorded in a tamper-evident log.
-- **Provisioning.** It can turn a written request into a new, monitored database.
+- **Planning new databases.** It can turn a written request into a design, a cost estimate and deployment files for your team to run.
 
 It runs in its own container and works alone or linked to the hub. When linked, it imports the hub's instances and findings. One database is free, and a single bundle key can cover both products.
 
