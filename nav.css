@@ -29,4 +29,12 @@
 .sn-btn{display:inline-block;background:linear-gradient(135deg,#4f8cff,#3b6ddb);color:#fff;
   padding:11px 20px;border-radius:9px;font-weight:700;font-size:15px;text-decoration:none}
 .sn-btn:hover{text-decoration:none;filter:brightness(1.08)}
-@media(max-width:900px){.sn-links,.sn-right>a:not(.sn-btn){display:none}}
+@media(max-width:1020px){.sn-links,.sn-right>a:not(.sn-btn){display:none}}
+.sn-m{display:none;position:relative}
+.sn-m summary{list-style:none;cursor:pointer;color:#e7ecf7;font-size:24px;line-height:1;padding:8px 10px;border:1px solid #223059;border-radius:9px}
+.sn-m summary::-webkit-details-marker{display:none}
+.sn-m nav{position:absolute;right:0;top:calc(100% + 10px);width:230px;background:#121a35;border:1px solid #223059;border-radius:12px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.sn-m nav a{display:block;color:#e7ecf7;padding:11px 12px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none}
+.sn-m nav a:hover{background:#0f1730}
+@media(max-width:1020px){.sn-m{display:block}}
+@media(max-width:400px){.sn-btn{padding:10px 13px;font-size:14px}}

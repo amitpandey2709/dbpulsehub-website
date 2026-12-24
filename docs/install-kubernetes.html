@@ -16,34 +16,40 @@
 <body class="docs">
 <header class="sn"><div class="sn-in">
   <div class="sn-left">
-    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB&nbsp;Sight</a>
-    <nav class="sn-links">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB</a>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/sight.html">AtyaDB&nbsp;Sight</a>
+      <a href="/control.html">AtyaDB&nbsp;Control</a>
       <div class="sn-item">
         <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
         <div class="sn-drop">
-          <a href="/#features">Monitoring &amp; dashboards<small>Live health across all engines</small></a>
-          <a href="/#features">Query performance<small>Slow queries, plans, advisories</small></a>
-          <a href="/#features">Security &amp; compliance<small>Read-only scans and checks</small></a>
-          <a href="/#features">HA/DR &amp; backups<small>Replication and backup monitoring</small></a>
+          <a href="/sight.html#features">Monitoring &amp; dashboards<small>Live health for nine engines</small></a>
+          <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
+          <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
+          <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
+          <a href="/control.html#features">New databases on request<small>From written needs to running</small></a>
         </div>
       </div>
-      <a href="/#databases">Databases</a>
       <a href="/#pricing">Pricing</a>
       <div class="sn-item">
         <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
         <div class="sn-drop">
           <a href="/docs/">Documentation<small>Guides and reference</small></a>
-          <a href="/docs/install.html">Install guide<small>Docker, Helm, air-gapped</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, offline</small></a>
           <a href="/#download">Downloads<small>Get the latest release</small></a>
-          <a href="/docs/deployment.html">Production deployment<small>Nginx TLS, hardening, day-2</small></a>
+          <a href="/docs/releases.html">Release notes<small>What changed</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
         </div>
       </div>
     </nav>
   </div>
   <div class="sn-right">
     <a href="/#demo">Demo</a>
-    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20Sight%20support">Support</a>
+    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
     <a class="sn-btn" href="/#download">Get Started</a>
+    <details class="sn-m"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Mobile">
+      <a href="/sight.html">AtyaDB Sight</a><a href="/control.html">AtyaDB Control</a><a href="/#databases">Databases</a><a href="/#pricing">Pricing</a><a href="/docs/">Documentation</a><a href="/docs/install.html">Install guide</a><a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    </nav></details>
   </div>
 </div></header>
 
@@ -165,7 +171,7 @@ docker rm dbpulse-chart
 </main>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#install">Install</a><a href="#publish-it-with-an-ingress">Publish it with an ingress</a><a href="#chart-values">Chart values</a><a href="#keep-secrets-out-of-values-files">Keep secrets out of values files</a><a href="#clusters-without-internet-access">Clusters without internet access</a></nav>
 </div>
-<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB Sight &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
 </body>
 </html>

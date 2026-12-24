@@ -124,7 +124,7 @@ def page(i, slug, group, title, desc, body, toc):
 </main>
 {aside}
 </div>
-<footer><div class="wrap">&copy; <span id="yr">{date.today().year}</span> AtyaDB Sight &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr">{date.today().year}</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
 </body>
 </html>

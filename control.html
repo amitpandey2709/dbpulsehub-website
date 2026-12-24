@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AtyaDB Control — Investigate, approve and fix database problems</title>
+<meta name="description" content="AtyaDB Control scans PostgreSQL, MySQL, MariaDB, SQL Server and MongoDB, proposes fixes, and carries them out after approval, with an audit log." />
+<link rel="canonical" href="https://atyadb.com/control.html" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
+<link rel="stylesheet" href="/nav.css" />
+<link rel="stylesheet" href="/site.css" />
+</head>
+<body>
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB</a>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/sight.html">AtyaDB&nbsp;Sight</a>
+      <a href="/control.html">AtyaDB&nbsp;Control</a>
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/sight.html#features">Monitoring &amp; dashboards<small>Live health for nine engines</small></a>
+          <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
+          <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
+          <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
+          <a href="/control.html#features">New databases on request<small>From written needs to running</small></a>
+        </div>
+      </div>
+      <a href="/#pricing">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, offline</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/releases.html">Release notes<small>What changed</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+    <details class="sn-m"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Mobile">
+      <a href="/sight.html">AtyaDB Sight</a><a href="/control.html">AtyaDB Control</a><a href="/#databases">Databases</a><a href="/#pricing">Pricing</a><a href="/docs/">Documentation</a><a href="/docs/install.html">Install guide</a><a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    </nav></details>
+  </div>
+</div></header>
+
+<!-- HERO -->
+<section class="hero2">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h1>Find the cause, approve the fix, <span class="grad">keep the record</span></h1>
+        <p class="lead">AtyaDB Control scans your databases, investigates what it finds and proposes a fix. Nothing changes until your team, or a policy you wrote, approves it.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20access">Request access</a>
+          <a class="btn btn-ghost" href="#workflow">See how it works</a>
+        </div>
+        <div class="trust">Manages <b>one database free</b>. Works on its own or linked to <a href="/sight.html">AtyaDB Sight</a>.</div>
+      </div>
+      <div><img class="shotimg" src="/img/atyadb-control.webp" width="1200" height="960" alt="AtyaDB Control issues log ranking problems by severity" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- DATABASES -->
+<section id="databases" class="dbwall">
+  <span class="glow g1"></span><span class="glow g2"></span>
+  <div class="wrap">
+    <h2 class="sec">Works with five engines</h2>
+    <p class="sec-sub">The databases most teams run every day.</p>
+    <div class="logos">
+      <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="5" rx="7.5" ry="2.8"/><path d="M4.5 5v14c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V5"/><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg><span>PostgreSQL</span></div>
+      <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="5" rx="7.5" ry="2.8"/><path d="M4.5 5v14c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V5"/><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg><span>MySQL</span></div>
+      <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="5" rx="7.5" ry="2.8"/><path d="M4.5 5v14c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V5"/><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg><span>MariaDB</span></div>
+      <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="5" rx="7.5" ry="2.8"/><path d="M4.5 5v14c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V5"/><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg><span>SQL Server</span></div>
+      <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="5" rx="7.5" ry="2.8"/><path d="M4.5 5v14c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V5"/><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg><span>MongoDB</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM DIAGRAM -->
+<section id="platform">
+  <div class="wrap">
+    <h2 class="sec">One place for everyday database work</h2>
+    <p class="sec-sub">It connects with two logins that you create: one that only reads, and a separate one that runs approved changes.</p>
+    <div class="plat"><h3>AtyaDB Control</h3><div class="in">
+      <div class="l">
+        <div class="box"><h4>Databases</h4><ul><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>SQL Server</li><li>MongoDB</li></ul></div>
+        <div class="box"><h4>Where it can create databases</h4><ul><li>Docker</li><li>AWS</li><li>Google Cloud</li><li>Azure</li><li>Kubernetes</li><li>Your Linux servers</li></ul></div>
+        <div class="box"><h4>How you use it</h4><ul><li>Web app</li><li>API</li><li>Slack</li><li>Microsoft Teams</li><li>Webhooks</li></ul></div>
+        <div class="box"><h4>Who decides</h4><ul><li>People</li><li>Policies you write</li></ul></div>
+      </div>
+      <div class="box ops"><h4>What it does</h4><ul><li>Scans and issues log</li><li>Root-cause analysis</li><li>Proposed fixes and approvals</li><li>Backups and restore drills</li><li>Scheduled maintenance</li><li>Accounts and passwords</li><li>Old-data clean-up</li><li>Switchover and replicas</li><li>New databases on request</li><li>Tamper-evident audit log</li></ul></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow">
+  <div class="wrap">
+    <h2 class="sec">Every change follows the same path</h2>
+    <p class="sec-sub">From a routine clean-up to a new index, nobody has to wonder what ran or who agreed to it.</p>
+    <ol class="flow six">
+      <li><b>Scan</b><span>Checks run on a schedule or when you ask, using the read-only login.</span></li>
+      <li><b>Investigate</b><span>AtyaDB Control gathers evidence such as query plans and statistics, and shows each step it took.</span></li>
+      <li><b>Propose</b><span>You get the exact statements, the risk, the expected effect and how to undo them.</span></li>
+      <li><b>Approve</b><span>High-risk changes need two people. Nobody can approve their own request.</span></li>
+      <li><b>Run and verify</b><span>The change runs with a separate login. If its check fails, it is rolled back where a rollback exists.</span></li>
+      <li><b>Record</b><span>Scans, decisions and changes go into a log that shows if anyone has tampered with it.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="feat">
+  <div class="wrap"><div class="row">
+    <div class="txt">
+      <h3>See the risk before you say yes</h3>
+      <p>Each proposal carries a risk level and shows how many approvals it still needs. Policies can approve routine, lower-risk work, such as refreshing statistics.</p>
+      <ul><li>Dropping tables and unfiltered deletes are always blocked</li><li>One switch makes every server read-only</li><li>Updates can go to Slack, Teams or a webhook</li></ul>
+    </div>
+    <div class="shot"><img class="shotimg" src="/img/control-remediation.webp" width="1250" height="620" loading="lazy" alt="Four proposed fixes, each with a risk level and the number of approvals it needs" /></div>
+  </div></div>
+</section>
+<section class="feat alt">
+  <div class="wrap"><div class="row">
+    <div class="txt">
+      <h3>Know that your backups can be restored</h3>
+      <p>Schedule backups with each engine's own tools, then restore one into a temporary database to prove that it works.</p>
+      <ul><li>Set the schedule and how many to keep</li><li>See each run, its size and whether it was verified</li><li>Measure how long a restore takes</li></ul>
+    </div>
+    <div class="shot"><img class="shotimg" src="/img/control-backups.webp" width="1250" height="760" loading="lazy" alt="Backup policies and recent backup runs in a demo fleet" /></div>
+  </div></div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <h2 class="sec">The routine work it takes on</h2>
+    <p class="sec-sub">Eight jobs that otherwise mean scripts, spreadsheets and late evenings.</p>
+    <div class="grid g4">
+      <div class="card"><div class="ic" aria-hidden="true">&#128270;</div><h3>Scan</h3><p>Finds slow queries, unused indexes, weak settings and risky accounts.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#129504;</div><h3>Investigate</h3><p>Works out the likely cause and links the evidence it used.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#128295;</div><h3>Fix</h3><p>Prepares the statements, runs them once approved, and checks the result.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#128190;</div><h3>Back up</h3><p>Runs scheduled backups and tests that they restore.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#129529;</div><h3>Maintain</h3><p>Refreshes statistics and tidies tables and indexes inside the hours you set.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#128273;</div><h3>Manage accounts</h3><p>Creates logins, changes privileges and rotates passwords.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#128257;</div><h3>Switch over</h3><p>Guides planned switchovers, failovers and replica rebuilds step by step.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">&#127959;&#65039;</div><h3>Create</h3><p>Turns a written request into a design, a cost estimate and a running database.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <div class="wrap"><div class="band" style="text-align:left">
+    <h2>Add AI agents when you want them</h2>
+    <p>Agentic AI is an optional add-on. Specialist agents look into an issue, gather read-only evidence and draft a proposal. They can never run a change themselves, and the approval steps stay the same.</p>
+    <p>You choose the model: a hosted service, or one on your own servers through Ollama or vLLM. With a hosted model, issue details and query text leave your network. Values are removed from query text first, and you can stop query text being sent.</p>
+    <a class="btn btn-ghost" href="/docs/addons.html">Read about Agentic AI</a>
+  </div></div>
+</section>
+
+<!-- MATRIX -->
+<section id="engines">
+  <div class="wrap">
+    <h2 class="sec">What works on each engine</h2>
+    <p class="sec-sub">What the current version supports, engine by engine.</p>
+    <div class="tblw" tabindex="0" role="region" aria-label="Features per engine"><table class="mx">
+      <thead><tr><th scope="col">Feature</th><th scope="col">PostgreSQL</th><th scope="col">MySQL</th><th scope="col">MariaDB</th><th scope="col">SQL Server</th><th scope="col">MongoDB</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Health and security scans</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Proposed fixes with approval</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Before and after checks, with rollback</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Scheduled maintenance</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Accounts and password rotation</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Old-data clean-up</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Scheduled backups <sup>1</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Restore drills <sup>1</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Guided switchover and replica work <sup>2</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">New databases on request <sup>3</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Agentic AI investigation (add-on) <sup>4</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
+      </tbody></table></div>
+    <ol class="notes">
+      <li>SQL Server runs its own backup command. The other engines need their standard backup tools installed where AtyaDB Control runs.</li>
+      <li>Database steps run after two people approve. Steps on the server itself are shown as commands for you to run.</li>
+      <li>On Docker, AWS, Google Cloud, Azure, Kubernetes or your own Linux servers. The tools for the place you choose, such as Terraform, must be available to AtyaDB Control.</li>
+      <li>Agentic AI is licensed separately. Without it, built-in rules do the analysis.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="ready mid"><div class="wrap">
+  <h2>Try AtyaDB Control on one database</h2>
+  <p>Tell us which databases you run, and we'll send you access and pricing.</p>
+  <a class="btn btn-white" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20access">Request access</a>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <h2 class="sec">Questions about AtyaDB Control</h2>
+    <div class="faq" style="margin-top:26px">
+      <details><summary>Can it change a database without asking?<span class="pm">+</span></summary><div class="a">Not by default. Every server starts read-only. If you allow changes, each one needs approval from people or from a policy you wrote. Policies cannot cover high-risk changes.</div></details>
+      <details><summary>Do I need AtyaDB Sight as well?<span class="pm">+</span></summary><div class="a">No. AtyaDB Control does its own scans. Linking the two brings in the servers and findings you already have in AtyaDB Sight.</div></details>
+      <details><summary>How do people sign in?<span class="pm">+</span></summary><div class="a">AtyaDB Control does not have its own user accounts yet. Protect it with an access token and put it behind your company sign-in page before you share it.</div></details>
+      <details><summary>What does it cost?<span class="pm">+</span></summary><div class="a">Managing one database is free. For more, or for a key that covers both products, <a href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20access">email us</a>.</div></details>
+    </div>
+  </div>
+</section>
+
+<footer id="docs">
+  <div class="wrap foot">
+    <div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px"><span class="dot"></span> AtyaDB</div>
+      <div>Database monitoring and operations.<br/>Self-hosted. You run it on your own servers.</div>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <a href="/sight.html">AtyaDB Sight</a>
+      <a href="/control.html">AtyaDB Control</a>
+      <a href="/#databases">Databases</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#download">Download</a>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <a href="/docs/">Documentation</a>
+      <a href="/docs/install.html">Install guide</a>
+      <a href="/docs/admin.html">Admin guide</a>
+      <a href="/docs/releases.html">Release notes</a>
+      <a href="/#faq">FAQ</a>
+    </div>
+    <div id="contact">
+      <h4>Company</h4>
+      <a href="mailto:hello@atyadb.com">hello@atyadb.com</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/eula.html">EULA</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:24px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px">
+    <span>&copy; <span id="yr"></span> AtyaDB. All rights reserved.</span>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
