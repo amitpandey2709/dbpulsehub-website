@@ -323,3 +323,21 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 .closing h2{margin:0 0 14px;color:#fff;font-size:clamp(34px,5.4vw,62px);line-height:1.08}
 .closing .grad{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .closing p{color:var(--muted);font-size:18px;margin:0 0 26px}
+.cplans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:center;margin-top:34px}
+.cplan{background:var(--bg);border-radius:12px;border:2px solid transparent}
+.cplan.pop{border-color:var(--brand2);border-top-width:8px;border-bottom-width:8px}
+.cplan h3{margin:0;padding:22px 20px 18px;text-align:center;color:#fff;font-size:26px;border-bottom:1px solid #45558c}
+.cplan.pop h3{font-size:30px}
+.cplan .in{padding:22px 24px 26px;display:flex;flex-direction:column}
+.cplan .who{margin:0 0 12px;color:#dfe6f5;min-height:50px}
+.cplan.pop .who{color:#fff;font-weight:600}
+.cplan ul{list-style:none;margin:0 0 18px;padding:0}
+.cplan li{position:relative;padding:8px 0 8px 32px;color:#e7ecf7;font-size:15.5px}
+.cplan li:before{content:"\2713";position:absolute;left:0;top:10px;width:20px;height:20px;border-radius:50%;background:#e7ecf7;color:#0b1020;font-size:12px;font-weight:800;line-height:20px;text-align:center}
+.cplan.pop li:before{background:var(--brand2)}
+.cplan .cmp{text-align:center;color:var(--brand2);text-decoration:underline}
+.cplan .pr{text-align:center;color:#fff;font-size:20px;font-weight:700;margin:18px 0 22px;line-height:1.3}
+.cplan .pr b{font-size:42px;font-weight:800;letter-spacing:-.5px}
+.cplan .pr span{display:block;color:var(--muted);font-size:15px;font-weight:500}
+.cplan .btn{text-align:center}
+@media(max-width:900px){.cplans{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}.cplan .who{min-height:0}}

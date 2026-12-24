@@ -118,7 +118,7 @@
 <section id="agents">
   <div class="wrap">
     <h2 class="sec">Meet the main agents</h2>
-    <p class="sec-sub">Each one looks after its own area. They work with built-in rules, or with an AI model if you add one.</p>
+    <p class="sec-sub">Each one looks after its own area. They work with built-in rules, or with an AI model on the Growth and Business plans.</p>
     <div class="grid g4 agents">
       <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.3 16.8M12 11.5l5.7 5.3"/></svg><h3>DBA Lead</h3><p>Decides what matters most and sends each finding to the right specialist.</p></div>
       <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8.5 8.5 0 1 1 16 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15.5" r="1.2"/></svg><h3>Performance</h3><p>Looks at memory, disk use, bloated tables and indexes that cost more than they help.</p></div>
@@ -159,18 +159,35 @@
 <!-- PLANS -->
 <section id="plans" class="plans">
   <div class="wrap">
-    <h2 class="sec">Start with one database</h2>
-    <div class="grid">
-      <div class="tier"><h3>Free</h3><p>For trying it on a real server.</p>
-        <ul><li><b>1 database</b></li><li>Scans, analysis and proposals</li><li>Approvals and audit log</li><li>No licence key needed</li></ul>
-        <div class="price">$0</div><a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20access">Request access</a></div>
-      <div class="tier pop"><h3>Licensed</h3><p>For teams with more than one database.</p>
-        <ul><li><b>As many databases as you license</b></li><li>Everything in Free</li><li>One key can also cover AtyaDB Sight</li><li>Key is checked offline</li></ul>
-        <div class="price">Ask us</div><a class="btn btn-primary" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20pricing">Get a price</a></div>
-      <div class="tier"><h3>Agentic AI add-on</h3><p>For deeper investigations by an AI model.</p>
-        <ul><li><b>Added to a Control licence</b></li><li>Hosted model, or one on your servers</li><li>Same approval steps</li><li>Switch it off at any time</li></ul>
-        <div class="price">Ask us</div><a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=Agentic%20AI%20pricing">Get a price</a></div>
+    <h2 class="sec">Choose the plan that fits your team</h2>
+    <p class="sec-sub">One database is free, with no time limit and no key. Pay when you add more. Prices are in US dollars.</p>
+    <div class="cplans">
+      <div class="cplan">
+        <h3>Starter</h3>
+        <div class="in"><p class="who">For one team that wants problems found and fixes prepared.</p>
+          <ul><li>All 12 agents, using built-in rules</li><li>Approved fixes, with rollback</li><li>Maintenance and password rotation</li><li>Audit log you can export</li><li>Email support</li></ul>
+          <a class="cmp" href="#agent-list">Compare agents</a>
+          <div class="pr"><b>$29</b> per month<span>for each database server</span></div>
+          <a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Starter%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Starter</a></div>
+      </div>
+      <div class="cplan pop">
+        <h3>Growth</h3>
+        <div class="in"><p class="who">For teams that also want AI to investigate.</p>
+          <ul><li>Everything in Starter</li><li>Agentic AI for nine of the agents</li><li>Hosted model, or one on your servers</li><li>Chat that looks up live evidence</li><li>Email support</li></ul>
+          <a class="cmp" href="#agent-list">Compare agents</a>
+          <div class="pr"><b>$49</b> per month<span>for each database server</span></div>
+          <a class="btn btn-white" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Growth%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Growth</a></div>
+      </div>
+      <div class="cplan">
+        <h3>Business</h3>
+        <div class="in"><p class="who">For larger teams that want monitoring and fixing together.</p>
+          <ul><li>Everything in Growth</li><li>AtyaDB Sight for the same servers</li><li>One licence key for both products</li><li>Priority support</li><li>Help with setting up</li></ul>
+          <a class="cmp" href="#agent-list">Compare agents</a>
+          <div class="pr"><b>$149</b> per month<span>for each database server</span></div>
+          <a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Business%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Business</a></div>
+      </div>
     </div>
+    <p class="sec-sub" style="margin:26px auto 0;font-size:14.5px">If you choose a hosted AI model, you use your own account with that provider, who bills you for usage. Agentic AI does not cover MongoDB yet.</p>
   </div>
 </section>
 
@@ -178,22 +195,22 @@
 <section id="agent-list">
   <div class="wrap">
     <h2 class="sec">All 12 agents</h2>
-    <p class="sec-sub">Every agent is included. The add-on lets nine of them use an AI model.</p>
+    <p class="sec-sub">Every plan includes all of them. In Growth and Business, nine can also use an AI model.</p>
     <div class="tblw" tabindex="0" role="region" aria-label="Agents"><table class="mx">
-      <thead><tr><th scope="col">Agent</th><th scope="col" class="tl">What it looks after</th><th scope="col">Included</th><th scope="col">Uses AI with the add-on</th></tr></thead>
+      <thead><tr><th scope="col">Agent</th><th scope="col" class="tl">What it looks after</th><th scope="col">Starter</th><th scope="col">Growth</th><th scope="col">Business</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Chat Agent</th><td class="tl">Answers questions about your databases</td><td>Answers from the issues log</td><td>Also looks up live evidence</td></tr>
-        <tr><th scope="row">DBA Lead Agent</th><td class="tl">Sends each finding to the right specialist</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Sysadmin Agent</th><td class="tl">Replication and server settings</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Performance Agent</th><td class="tl">Memory, disk use, and indexes that cost too much</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Query Plan Agent</th><td class="tl">Slow statements and missing indexes</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Security Agent</th><td class="tl">Accounts, privileges and encryption</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Backup Agent</th><td class="tl">Whether a server could be recovered</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Workload Profiler Agent</th><td class="tl">Sessions, locks and long transactions</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Capacity Planning Agent</th><td class="tl">Growth, and how close you are to a limit</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Maintenance Agent</th><td class="tl">Routine clean-up in the hours you set</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="n" aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
-        <tr><th scope="row">Retention Agent</th><td class="tl">Removing data past its keep-by date</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="n" aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
-        <tr><th scope="row">HA Orchestrator Agent</th><td class="tl">Switchover and replica plans</td><td><span class="y" aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td><span class="n" aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Chat Agent</th><td class="tl">Answers questions about your databases</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">DBA Lead Agent</th><td class="tl">Sends each finding to the right specialist</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Sysadmin Agent</th><td class="tl">Replication and server settings</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Performance Agent</th><td class="tl">Memory, disk use, and indexes that cost too much</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Query Plan Agent</th><td class="tl">Slow statements and missing indexes</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Security Agent</th><td class="tl">Accounts, privileges and encryption</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Backup Agent</th><td class="tl">Whether a server could be recovered</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Workload Profiler Agent</th><td class="tl">Sessions, locks and long transactions</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Capacity Planning Agent</th><td class="tl">Growth, and how close you are to a limit</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Maintenance Agent</th><td class="tl">Routine clean-up in the hours you set</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
+        <tr><th scope="row">Retention Agent</th><td class="tl">Removing data past its keep-by date</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
+        <tr><th scope="row">HA Orchestrator Agent</th><td class="tl">Switchover and replica plans</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
       </tbody></table></div>
     <p class="sec-sub" style="margin:14px auto 0;font-size:14px">MongoDB always uses the built-in rules. No agent can run a change without approval. <a href="/docs/addons.html">Read about Agentic AI</a>.</p>
   </div>
@@ -216,13 +233,13 @@
         <tr><th scope="row">Scheduled backups <sup>1</sup></th><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
         <tr><th scope="row">Switchover and replica plans <sup>2</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Designs for new databases <sup>3</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
-        <tr><th scope="row">Agentic AI investigation (add-on) <sup>4</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
+        <tr><th scope="row">Agentic AI investigation <sup>4</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
       </tbody></table></div>
     <ol class="notes">
       <li>SQL Server writes the backup itself. Backups for the other engines are not ready yet.</li>
       <li>You get the plan and the commands, and your team runs them on the right servers.</li>
       <li>You get a design, a cost estimate and deployment files. Your team runs them with its own tools, such as Terraform.</li>
-      <li>Agentic AI is licensed separately. Without it, built-in rules do the analysis.</li>
+      <li>Included in Growth and Business. In Starter, built-in rules do the analysis.</li>
     </ol>
   </div>
 </section>
@@ -232,7 +249,7 @@
     <h2 class="sec">Questions about AtyaDB Control</h2>
     <div class="faq" style="margin-top:26px">
       <details><summary>Can it change a database without asking?<span class="pm">+</span></summary><div class="a">Not by default. Every server starts read-only. If you allow changes, each one needs approval from people or from a policy you wrote. Policies cannot cover high-risk changes.</div></details>
-      <details><summary>Is my data sent to an AI model?<span class="pm">+</span></summary><div class="a">Not unless you add Agentic AI and choose a hosted model. In that case, issue details and query text leave your network. Values are removed from query text first, and you can stop query text being sent. If you run the model on your own servers, nothing leaves them.</div></details>
+      <details><summary>Is my data sent to an AI model?<span class="pm">+</span></summary><div class="a">Only if you switch on Agentic AI and choose a hosted model. In that case, issue details and query text leave your network. Values are removed from query text first, and you can stop query text being sent. If you run the model on your own servers, nothing leaves them.</div></details>
       <details><summary>Do I need AtyaDB Sight as well?<span class="pm">+</span></summary><div class="a">No. AtyaDB Control does its own scans. Linking the two brings in the servers and findings you already have in <a href="/sight.html">AtyaDB Sight</a>.</div></details>
       <details><summary>What does public preview mean?<span class="pm">+</span></summary><div class="a">You can use it today, but some features are still being finished. Scans have been tested on real servers. Changes and backups have mostly been tested on simulated ones, so try them on a test database first.</div></details>
       <details><summary>How do people sign in?<span class="pm">+</span></summary><div class="a">AtyaDB Control does not have its own user accounts yet. Protect it with an access token and put it behind your company sign-in page before you share it.</div></details>
