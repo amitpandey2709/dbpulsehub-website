@@ -26,4 +26,4 @@ You choose the model provider: a hosted service, or a model on your own servers 
 
 ## Get either one
 
-Email [hello@dbpulsehub.com](mailto:hello@dbpulsehub.com?subject=AtyaDB%20Control) for access and pricing.
+Email [hello@atyadb.com](mailto:hello@atyadb.com?subject=AtyaDB%20Control) for access and pricing.

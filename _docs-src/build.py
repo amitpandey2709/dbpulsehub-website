@@ -88,7 +88,7 @@ def page(i, slug, group, title, desc, body, toc):
                     for cls, word, p in (("pv", "Previous", prev), ("nx", "Next", nxt)))
     contents = "".join(f'<a href="#{t["id"]}">{t["name"]}</a>' for t in toc)
     aside = f'<nav class="toc" aria-label="On this page"><b>On this page</b>{contents}</nav>' if len(toc) > 1 else "<div></div>"
-    url = "https://dbpulsehub.com/docs/" + ("" if slug == "index" else f"{slug}.html")
+    url = "https://atyadb.com/docs/" + ("" if slug == "index" else f"{slug}.html")
     e = lambda s: html.escape(s, quote=True)  # noqa: E731
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -124,7 +124,7 @@ def page(i, slug, group, title, desc, body, toc):
 </main>
 {aside}
 </div>
-<footer><div class="wrap">&copy; <span id="yr">{date.today().year}</span> AtyaDB Sight &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr">{date.today().year}</span> AtyaDB Sight &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
 </body>
 </html>
@@ -163,7 +163,7 @@ def check(built):
 def sitemap():
     path = SITE / "sitemap.xml"
     text = re.sub(r"\s*<url>\s*<loc>https://dbpulsehub\.com/docs/.*?</url>", "", path.read_text(encoding="utf-8"), flags=re.S)
-    rows = "".join(f"\n  <url>\n    <loc>https://dbpulsehub.com/docs/{'' if s == 'index' else s + '.html'}</loc>\n"
+    rows = "".join(f"\n  <url>\n    <loc>https://atyadb.com/docs/{'' if s == 'index' else s + '.html'}</loc>\n"
                    f"    <lastmod>{date.today()}</lastmod>\n  </url>" for s, _, _ in ORDER)
     path.write_text(text.replace("\n</urlset>", rows + "\n</urlset>"), encoding="utf-8", newline="\n")
 

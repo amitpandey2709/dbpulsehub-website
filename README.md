@@ -1,6 +1,6 @@
-# dbpulsehub.com — marketing website
+# atyadb.com — marketing website
 
-Static marketing site for **AtyaDB Sight**, served by GitHub Pages at https://dbpulsehub.com.
+Static marketing site for **AtyaDB Sight**, served by GitHub Pages at https://atyadb.com.
 
 This repo is **public** and contains only the website. The product's source code lives in a
 separate **private** repository and is not part of this site.
@@ -8,7 +8,7 @@ separate **private** repository and is not part of this site.
 ## Files
 - `index.html` — the landing page (self-contained: HTML + CSS, no build step).
 - `404.html` — not-found page.
-- `CNAME` — custom domain for GitHub Pages (`dbpulsehub.com`).
+- `CNAME` — custom domain for GitHub Pages (`atyadb.com`).
 
 ## Publishing
 GitHub Pages serves this repo's `main` branch root. On push, the live site updates automatically.

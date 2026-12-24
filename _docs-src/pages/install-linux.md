@@ -6,7 +6,7 @@ You need [Docker Engine](https://docs.docker.com/engine/install/) and an account
 ## Use the installer script
 
 ```bash
-curl -fsSLO https://dbpulsehub.com/dl/install.sh
+curl -fsSLO https://atyadb.com/dl/install.sh
 less install.sh        # read it before you run it
 chmod +x install.sh
 ./install.sh install

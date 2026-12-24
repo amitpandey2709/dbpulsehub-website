@@ -59,4 +59,4 @@ No. The hub keeps its data in SQLite inside its volume.
 
 ## How do I get help?
 
-Copy the summary under **Help → Support** in the hub and email it to [hello@dbpulsehub.com](mailto:hello@dbpulsehub.com). It contains versions and counts, not host names, passwords or keys.
+Copy the summary under **Help → Support** in the hub and email it to [hello@atyadb.com](mailto:hello@atyadb.com). It contains versions and counts, not host names, passwords or keys.

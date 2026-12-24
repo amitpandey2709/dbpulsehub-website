@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dbpulsehub.com/sitemap.xml
+Sitemap: https://atyadb.com/sitemap.xml

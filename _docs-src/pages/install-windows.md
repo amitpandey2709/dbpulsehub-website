@@ -6,7 +6,7 @@ You need [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-
 ## Use the installer script
 
 ```powershell
-Invoke-WebRequest https://dbpulsehub.com/dl/install.ps1 -OutFile install.ps1
+Invoke-WebRequest https://atyadb.com/dl/install.ps1 -OutFile install.ps1
 notepad install.ps1        # read it before you run it
 powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 ```
