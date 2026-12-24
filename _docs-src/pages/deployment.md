@@ -1,5 +1,5 @@
 title: Production deployment
-desc: Deploy DB Pulse Hub for a company with Docker Compose, an Nginx HTTPS proxy and a hardening checklist.
+desc: Deploy AtyaDB Sight for a company with Docker Compose, an Nginx HTTPS proxy and a hardening checklist.
 
 This guide runs the hub behind an Nginx reverse proxy that handles HTTPS. Only Nginx is reachable from the network.
 

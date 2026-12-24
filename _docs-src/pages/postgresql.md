@@ -1,5 +1,5 @@
 title: PostgreSQL
-desc: Monitor PostgreSQL with DB Pulse Hub: read-only role, pg_stat_statements, EXPLAIN access and what is collected.
+desc: Monitor PostgreSQL with AtyaDB Sight: read-only role, pg_stat_statements, EXPLAIN access and what is collected.
 
 Works with PostgreSQL 10 and later, including Aurora PostgreSQL, EDB and TimescaleDB. For RDS, Azure and Cloud SQL, use the [managed-service script](cloud.html#postgresql).
 

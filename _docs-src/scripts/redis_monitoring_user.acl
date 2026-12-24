@@ -1,4 +1,4 @@
-# Least-privilege Redis 6+ / Valkey ACL user for DB Pulse Hub (no access to any key data).
+# Least-privilege Redis 6+ / Valkey ACL user for AtyaDB Sight (no access to any key data).
 # Apply with redis-cli (replace the password), then CONFIG REWRITE or ACL SAVE to persist:
 #
 #   ACL SETUSER dbpulse on >change-me resetkeys resetchannels -@all +ping +info +config|get +slowlog|len +slowlog|get +latency|latest +acl|list +acl|log +acl|dryrun +client|list +cluster|info +cluster|nodes +client|setname +hello +auth +subscribe &__sentinel__:hello

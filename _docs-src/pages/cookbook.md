@@ -1,5 +1,5 @@
 title: Cookbook
-desc: Short step-by-step recipes for common DB Pulse Hub tasks.
+desc: Short step-by-step recipes for common AtyaDB Sight tasks.
 
 Short recipes for common jobs. The same recipes are in the hub under **Help → Cookbook**.
 

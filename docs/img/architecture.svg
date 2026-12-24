@@ -6,7 +6,7 @@
 <rect x="305" y="36" width="230" height="262" rx="12" fill="#121a35" stroke="#4f8cff" stroke-width="2"/>
 <rect x="315" y="220" width="210" height="58" rx="8" fill="#0b1020" stroke="#38d6b0"/>
 <g fill="#e7ecf7" text-anchor="middle"><text x="115" y="98">Browsers</text><text x="115" y="234">Scripts and CI/CD</text><text x="115" y="254" fill="#9aa6c4" font-size="13">API token</text>
-<text x="420" y="66" font-weight="700" font-size="17">DB Pulse Hub</text><text x="420" y="104">Web app and API</text><text x="420" y="134">Collectors</text><text x="420" y="164">Background loops</text>
+<text x="420" y="66" font-weight="700" font-size="17">AtyaDB Sight</text><text x="420" y="104">Web app and API</text><text x="420" y="134">Collectors</text><text x="420" y="164">Background loops</text>
 <text x="420" y="245">Data volume /data</text><text x="420" y="265" fill="#9aa6c4" font-size="13">SQLite store and encryption key</text>
 <text x="735" y="62">Your databases</text><text x="735" y="114">Replicas</text><text x="735" y="166">Cloud databases</text><text x="735" y="270">Notifications</text><text x="735" y="288" fill="#9aa6c4" font-size="13">if you set them up</text></g>
 <g stroke="#9aa6c4" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M200 93H301"/><path d="M200 237H262V130H301"/><path d="M535 109H636"/><path d="M535 109H585V57H636"/><path d="M535 109H585V161H636"/><path d="M535 273H636" stroke-dasharray="5 4"/></g>

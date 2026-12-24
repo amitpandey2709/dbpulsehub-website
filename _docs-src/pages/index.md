@@ -1,7 +1,7 @@
 title: Introduction
-desc: Documentation for DB Pulse Hub, the agentless, read-only monitoring hub for PostgreSQL, MySQL, MongoDB, Redis, CockroachDB, SQL Server, Oracle and ClickHouse.
+desc: Documentation for AtyaDB Sight, the agentless, read-only monitoring hub for PostgreSQL, MySQL, MongoDB, Redis, CockroachDB, SQL Server, Oracle and ClickHouse.
 
-**DB Pulse Hub** is one small web application that you run on your own server. It connects out to each of your databases with a read-only login and shows their health, performance, security, replication and backups in one place. Nothing is installed on the database servers.
+**AtyaDB Sight** is one small web application that you run on your own server. It connects out to each of your databases with a read-only login and shows their health, performance, security, replication and backups in one place. Nothing is installed on the database servers.
 
 ![The dashboard: one tile per database instance](img/dashboard.webp)
 

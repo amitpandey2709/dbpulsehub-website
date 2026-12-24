@@ -1,5 +1,5 @@
 title: Redis and Valkey
-desc: Monitor Redis and Valkey with DB Pulse Hub: read-only ACL user, Sentinel access and what is collected.
+desc: Monitor Redis and Valkey with AtyaDB Sight: read-only ACL user, Sentinel access and what is collected.
 
 Works with Redis and Valkey: standalone, primary and replica, Cluster and Sentinel. For ElastiCache, Azure Cache and Memorystore, see [Cloud databases](cloud.html#redis).
 

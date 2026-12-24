@@ -1,5 +1,5 @@
 title: CockroachDB
-desc: Monitor CockroachDB with DB Pulse Hub: read-only system privileges and what is collected.
+desc: Monitor CockroachDB with AtyaDB Sight: read-only system privileges and what is collected.
 
 Works with CockroachDB 23.1 and later, self-hosted or CockroachDB Cloud.
 

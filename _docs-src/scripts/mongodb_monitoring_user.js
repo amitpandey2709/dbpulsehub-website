@@ -1,4 +1,4 @@
-// Least-privilege MongoDB account for DB Pulse Hub. Run in mongosh against the primary / mongos:
+// Least-privilege MongoDB account for AtyaDB Sight. Run in mongosh against the primary / mongos:
 //   mongosh "mongodb://admin@host:27017/admin" sql/mongodb_monitoring_user.js
 // clusterMonitor: serverStatus, hostInfo, getCmdLineOpts, replSetGetStatus, currentOp, getLog, oplog stats
 // readAnyDatabase: listDatabases + dbStats for the inventory (drop it to see only database names/sizes)
@@ -11,7 +11,7 @@ db.getSiblingDB("admin").createUser({
   ],
   mechanisms: ["SCRAM-SHA-256"],
 });
-// Security & Compliance (v3.0): lets DB Pulse Hub read user and role definitions (usersInfo / rolesInfo) for the
+// Security & Compliance (v3.0): lets AtyaDB Sight read user and role definitions (usersInfo / rolesInfo) for the
 // privilege, inactive-account and authentication checks. viewUser/viewRole only - no ability to change users.
 // usersInfo { forAllDBs: true } is authorized against the cluster resource, so viewUser is granted there as well
 // (without it the scan cannot list users; v6.3.2 fix). Existing installs: run the updateRole() below once.

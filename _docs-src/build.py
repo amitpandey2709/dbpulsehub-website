@@ -22,7 +22,7 @@ NAV = [
                              ("mysql", "MySQL and MariaDB"), ("mongodb", "MongoDB"), ("redis", "Redis and Valkey"),
                              ("sqlserver", "SQL Server"), ("oracle", "Oracle"), ("cockroachdb", "CockroachDB"),
                              ("clickhouse", "ClickHouse"), ("cloud", "Cloud databases")]),
-    ("Using DB Pulse Hub", [("using", "Find your way around"), ("activity", "Activity and blocking"),
+    ("Using AtyaDB Sight", [("using", "Find your way around"), ("activity", "Activity and blocking"),
                             ("query-performance", "Query performance"), ("events", "Events and schema changes"),
                             ("health", "Health and recommendations"), ("alerts", "Alerts and notifications"),
                             ("security", "Security and compliance"), ("ha-dr", "High availability and DR"),
@@ -95,10 +95,10 @@ def page(i, slug, group, title, desc, body, toc):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | DB Pulse Hub docs</title>
+<title>{e(title)} | AtyaDB Sight docs</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta property="og:title" content="{e(title)} | DB Pulse Hub docs">
+<meta property="og:title" content="{e(title)} | AtyaDB Sight docs">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <link rel="icon" href="{ICON}">
@@ -124,7 +124,7 @@ def page(i, slug, group, title, desc, body, toc):
 </main>
 {aside}
 </div>
-<footer><div class="wrap">&copy; <span id="yr">{date.today().year}</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr">{date.today().year}</span> AtyaDB Sight &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
 </body>
 </html>

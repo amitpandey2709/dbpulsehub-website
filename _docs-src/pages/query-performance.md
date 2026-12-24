@@ -1,5 +1,5 @@
 title: Query performance
-desc: Find slow statements, regressions, execution plans and index recommendations with DB Pulse Hub.
+desc: Find slow statements, regressions, execution plans and index recommendations with AtyaDB Sight.
 
 **Query tuning** shows the busiest statements across all instances. For one instance, use **SQL statistics** or **More → Query tuning**.
 

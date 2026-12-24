@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ | DB Pulse Hub docs</title>
-<meta name="description" content="Common questions about DB Pulse Hub: agents, privacy, load on your databases, licences, sign-on and support.">
+<title>FAQ | AtyaDB Sight docs</title>
+<meta name="description" content="Common questions about AtyaDB Sight: agents, privacy, load on your databases, licences, sign-on and support.">
 <link rel="canonical" href="https://dbpulsehub.com/docs/faq.html">
-<meta property="og:title" content="FAQ | DB Pulse Hub docs">
-<meta property="og:description" content="Common questions about DB Pulse Hub: agents, privacy, load on your databases, licences, sign-on and support.">
+<meta property="og:title" content="FAQ | AtyaDB Sight docs">
+<meta property="og:description" content="Common questions about AtyaDB Sight: agents, privacy, load on your databases, licences, sign-on and support.">
 <meta property="og:url" content="https://dbpulsehub.com/docs/faq.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
 <link rel="stylesheet" href="docs.css?v=2">
@@ -16,7 +16,7 @@
 <body class="docs">
 <header class="sn"><div class="sn-in">
   <div class="sn-left">
-    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB&nbsp;Sight</a>
     <nav class="sn-links">
       <div class="sn-item">
         <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
@@ -42,7 +42,7 @@
   </div>
   <div class="sn-right">
     <a href="/#demo">Demo</a>
-    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=AtyaDB%20Sight%20support">Support</a>
     <a class="sn-btn" href="/#download">Get Started</a>
   </div>
 </div></header>
@@ -56,7 +56,7 @@
 <details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
 <details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
 <details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
-<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Using AtyaDB Sight</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
 <details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
 <details open><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html" class=on aria-current=page>FAQ</a><a href="releases.html">Release notes</a></details>
 </nav>
@@ -64,6 +64,8 @@
 <main class="doc">
 <div class="bc"><a href="./">Docs</a> / Reference</div>
 <h1>FAQ</h1>
+<h2 id="is-this-the-same-product-as-db-pulse-hub">Is this the same product as DB Pulse Hub?</h2>
+<p>Yes. AtyaDB Sight is the new name for DB Pulse Hub, and AtyaDB Control is the new name for Virtual DBA. Settings, database user names and licence keys still contain <code>dbpulse</code>, <code>DBPULSE_</code> or <code>DBP1-</code>, so existing installs keep working without changes.</p>
 <h2 id="do-i-need-to-install-agents">Do I need to install agents?</h2>
 <p>No. The hub connects over the network with a read-only login. Nothing is installed on the database servers.</p>
 <h2 id="can-it-change-my-databases">Can it change my databases?</h2>
@@ -71,7 +73,7 @@
 <h2 id="can-the-monitoring-account-read-my-data">Can the monitoring account read my data?</h2>
 <p>It depends on the engine. On PostgreSQL, SQL Server, Oracle, Redis, CockroachDB and ClickHouse, the standard script gives access to statistics and metadata, not to your tables or keys. On MySQL and MongoDB it includes read access, which execution plans and size reporting need. The <a href="mysql.html">MySQL</a> and <a href="mongodb.html">MongoDB</a> pages explain how to tighten it.</p>
 <h2 id="does-any-data-leave-my-network">Does any data leave my network?</h2>
-<p>The hub does not send data to us and never contacts a licence server. It sends messages out only through the notification channels you set up. The optional Virtual DBA product has <a href="addons.html#agentic-ai">its own considerations</a>.</p>
+<p>The hub does not send data to us and never contacts a licence server. It sends messages out only through the notification channels you set up. The optional AtyaDB Control product has <a href="addons.html#agentic-ai">its own considerations</a>.</p>
 <h2 id="how-much-load-does-it-add">How much load does it add?</h2>
 <p>It keeps one connection per instance for sampling and runs a handful of catalog queries every 15 seconds. In our tests a sample took 6 to 90 milliseconds. You can lengthen the interval or switch monitoring off for an instance.</p>
 <h2 id="how-many-databases-can-i-monitor-for-free">How many databases can I monitor for free?</h2>
@@ -94,9 +96,9 @@
 <p>Copy the summary under <strong>Help → Support</strong> in the hub and email it to <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a>. It contains versions and counts, not host names, passwords or keys.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="troubleshooting.html"><small>Previous</small>Troubleshooting</a><a class="nx" href="releases.html"><small>Next</small>Release notes</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#do-i-need-to-install-agents">Do I need to install agents?</a><a href="#can-it-change-my-databases">Can it change my databases?</a><a href="#can-the-monitoring-account-read-my-data">Can the monitoring account read my data?</a><a href="#does-any-data-leave-my-network">Does any data leave my network?</a><a href="#how-much-load-does-it-add">How much load does it add?</a><a href="#how-many-databases-can-i-monitor-for-free">How many databases can I monitor for free?</a><a href="#does-a-replica-need-its-own-licence">Does a replica need its own licence?</a><a href="#what-happens-when-my-licence-expires">What happens when my licence expires?</a><a href="#does-it-support-single-sign-on">Does it support single sign-on?</a><a href="#can-it-run-without-internet-access">Can it run without internet access?</a><a href="#can-i-run-two-hubs-for-high-availability">Can I run two hubs for high availability?</a><a href="#does-it-run-on-arm">Does it run on ARM?</a><a href="#can-i-use-postgresql-or-mysql-for-the-hubs-own-data">Can I use PostgreSQL or MySQL for the hub's own data?</a><a href="#how-do-i-get-help">How do I get help?</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#is-this-the-same-product-as-db-pulse-hub">Is this the same product as DB Pulse Hub?</a><a href="#do-i-need-to-install-agents">Do I need to install agents?</a><a href="#can-it-change-my-databases">Can it change my databases?</a><a href="#can-the-monitoring-account-read-my-data">Can the monitoring account read my data?</a><a href="#does-any-data-leave-my-network">Does any data leave my network?</a><a href="#how-much-load-does-it-add">How much load does it add?</a><a href="#how-many-databases-can-i-monitor-for-free">How many databases can I monitor for free?</a><a href="#does-a-replica-need-its-own-licence">Does a replica need its own licence?</a><a href="#what-happens-when-my-licence-expires">What happens when my licence expires?</a><a href="#does-it-support-single-sign-on">Does it support single sign-on?</a><a href="#can-it-run-without-internet-access">Can it run without internet access?</a><a href="#can-i-run-two-hubs-for-high-availability">Can I run two hubs for high availability?</a><a href="#does-it-run-on-arm">Does it run on ARM?</a><a href="#can-i-use-postgresql-or-mysql-for-the-hubs-own-data">Can I use PostgreSQL or MySQL for the hub's own data?</a><a href="#how-do-i-get-help">How do I get help?</a></nav>
 </div>
-<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB Sight &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
 </body>
 </html>

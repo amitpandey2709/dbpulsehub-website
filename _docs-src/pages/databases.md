@@ -1,5 +1,5 @@
 title: Monitored databases
-desc: Connect a database to DB Pulse Hub: create the read-only login, add an instance or run a discovery scan, and see what is collected.
+desc: Connect a database to AtyaDB Sight: create the read-only login, add an instance or run a discovery scan, and see what is collected.
 
 Connecting a database takes two steps: create a read-only login on it, then add it to the hub.
 

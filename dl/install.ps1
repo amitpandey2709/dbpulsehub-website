@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  DB Pulse Hub installer for Windows (Docker Desktop).
+  AtyaDB Sight installer for Windows (Docker Desktop).
 
 .DESCRIPTION
   Online install:   .\install.ps1 install
@@ -39,7 +39,7 @@ function Need-Docker {
 
 function Show-Usage {
   @"
-DB Pulse Hub installer (Windows)
+AtyaDB Sight installer (Windows)
 
 Usage:
   .\install.ps1 install [-Offline FILE] [-Port N] [-Tag T] [-Registry R] [-Name N]
@@ -117,7 +117,7 @@ function Invoke-Install {
     Start-Sleep -Seconds 1
   }
   Write-Host ""
-  Say "DB Pulse Hub is running."
+  Say "AtyaDB Sight is running."
   Write-Host "   URL:          http://localhost:$Port/   (put it behind a TLS reverse proxy for production - see docs/DEPLOYMENT.md)"
   if ($token) {
     Write-Host "   Setup token:  $token"

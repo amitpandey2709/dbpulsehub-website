@@ -1,5 +1,9 @@
 title: FAQ
-desc: Common questions about DB Pulse Hub: agents, privacy, load on your databases, licences, sign-on and support.
+desc: Common questions about AtyaDB Sight: agents, privacy, load on your databases, licences, sign-on and support.
+
+## Is this the same product as DB Pulse Hub?
+
+Yes. AtyaDB Sight is the new name for DB Pulse Hub, and AtyaDB Control is the new name for Virtual DBA. Settings, database user names and licence keys still contain `dbpulse`, `DBPULSE_` or `DBP1-`, so existing installs keep working without changes.
 
 ## Do I need to install agents?
 
@@ -15,7 +19,7 @@ It depends on the engine. On PostgreSQL, SQL Server, Oracle, Redis, CockroachDB 
 
 ## Does any data leave my network?
 
-The hub does not send data to us and never contacts a licence server. It sends messages out only through the notification channels you set up. The optional Virtual DBA product has [its own considerations](addons.html#agentic-ai).
+The hub does not send data to us and never contacts a licence server. It sends messages out only through the notification channels you set up. The optional AtyaDB Control product has [its own considerations](addons.html#agentic-ai).
 
 ## How much load does it add?
 

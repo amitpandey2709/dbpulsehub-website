@@ -1,5 +1,5 @@
 title: ClickHouse
-desc: Monitor ClickHouse with DB Pulse Hub: read-only settings profile and what is collected.
+desc: Monitor ClickHouse with AtyaDB Sight: read-only settings profile and what is collected.
 
 Works with ClickHouse 23.3 and later, ClickHouse Cloud, Altinity.Cloud and Aiven for ClickHouse.
 

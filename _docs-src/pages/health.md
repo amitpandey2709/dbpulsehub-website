@@ -1,5 +1,5 @@
 title: Health scores and recommendations
-desc: How DB Pulse Hub calculates health scores and grades, and how to work through recommendations.
+desc: How AtyaDB Sight calculates health scores and grades, and how to work through recommendations.
 
 Each assessment runs every health check that applies to the instance and turns the results into a score from 0 to 100.
 

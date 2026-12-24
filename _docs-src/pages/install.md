@@ -1,5 +1,5 @@
 title: Installation overview
-desc: Choose how to install DB Pulse Hub: Linux, Windows, Kubernetes, offline or the production stack. Includes sizing and requirements.
+desc: Choose how to install AtyaDB Sight: Linux, Windows, Kubernetes, offline or the production stack. Includes sizing and requirements.
 
 Every method runs the same container image, `dbpulsehub/dbpulse-hub`, and keeps its data in one volume.
 

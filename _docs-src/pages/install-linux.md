@@ -1,5 +1,5 @@
 title: Install on Linux
-desc: Install DB Pulse Hub on a Linux server with the installer script or plain Docker commands.
+desc: Install AtyaDB Sight on a Linux server with the installer script or plain Docker commands.
 
 You need [Docker Engine](https://docs.docker.com/engine/install/) and an account that can run `docker`.
 

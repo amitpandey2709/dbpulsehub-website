@@ -1,5 +1,5 @@
 title: Backups
-desc: Track backup coverage and recovery point risk with DB Pulse Hub, and report runs from pgBackRest, XtraBackup or mongodump.
+desc: Track backup coverage and recovery point risk with AtyaDB Sight, and report runs from pgBackRest, XtraBackup or mongodump.
 
 **Backups** shows the latest full, differential and log backup for each database, and the **worst RPO**: the longest period without a restore point.
 

@@ -1,5 +1,5 @@
 title: Offline install
-desc: Install DB Pulse Hub on an air-gapped server with a bundle built on a connected machine.
+desc: Install AtyaDB Sight on an air-gapped server with a bundle built on a connected machine.
 
 To install on a server without internet access, build a bundle on a connected machine and carry it across. The bundle holds the container image and the installer. Both machines need Docker.
 

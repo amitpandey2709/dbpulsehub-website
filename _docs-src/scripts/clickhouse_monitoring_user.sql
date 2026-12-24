@@ -1,10 +1,10 @@
--- Least-privilege ClickHouse account for DB Pulse Hub (ClickHouse 23.3+, ClickHouse Cloud, Altinity, Aiven).
+-- Least-privilege ClickHouse account for AtyaDB Sight (ClickHouse 23.3+, ClickHouse Cloud, Altinity, Aiven).
 -- Run with clickhouse-client as a user with ACCESS MANAGEMENT (SQL-driven access control must be enabled:
 -- <access_management>1</access_management> for that admin user, or use users.xml equivalents below).
 -- On a cluster, add ON CLUSTER '<cluster>' to every statement, or use replicated access storage.
 -- Replace the password.
 
--- readonly = 2: no INSERT / DDL / ALTER, but per-query settings are allowed. DB Pulse Hub sets
+-- readonly = 2: no INSERT / DDL / ALTER, but per-query settings are allowed. AtyaDB Sight sets
 -- max_execution_time and query_id on its own queries, which readonly = 1 would reject.
 CREATE SETTINGS PROFILE IF NOT EXISTS dbpulse_readonly SETTINGS
     readonly = 2,
@@ -14,7 +14,7 @@ CREATE SETTINGS PROFILE IF NOT EXISTS dbpulse_readonly SETTINGS
 
 CREATE USER IF NOT EXISTS dbpulse
     IDENTIFIED WITH sha256_password BY 'change-me'
-    -- HOST IP '10.0.0.0/8'          -- restrict to the DB Pulse Hub host / network
+    -- HOST IP '10.0.0.0/8'          -- restrict to the AtyaDB Sight host / network
     SETTINGS PROFILE 'dbpulse_readonly';
 
 -- Monitoring: system tables (metrics, events, parts, merges, mutations, replicas, clusters, Keeper connection,

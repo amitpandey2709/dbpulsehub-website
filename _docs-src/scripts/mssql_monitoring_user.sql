@@ -1,4 +1,4 @@
--- DBPulse Hub: least-privilege monitoring login for Microsoft SQL Server 2016+ (v6.5.1)
+-- AtyaDB Sight: least-privilege monitoring login for Microsoft SQL Server 2016+ (v6.5.1)
 --
 -- Run as a sysadmin (sqlcmd / SSMS / Azure Data Studio) on every instance you register - on an Always On
 -- availability group run it on each replica (logins are per instance). Change the password first.

@@ -1,11 +1,11 @@
 title: Add-ons
-desc: Virtual DBA and the Agentic AI add-on: automation that works alongside DB Pulse Hub.
+desc: AtyaDB Control and the Agentic AI add-on: automation that works alongside AtyaDB Sight.
 
-DB Pulse Hub watches your databases and never changes them. **Virtual DBA** is a separate product for teams that also want help fixing what it finds.
+AtyaDB Sight watches your databases and never changes them. **AtyaDB Control** is a separate product for teams that also want help fixing what it finds.
 
-## Virtual DBA
+## AtyaDB Control
 
-Virtual DBA scans PostgreSQL, MySQL, MariaDB, SQL Server and MongoDB, proposes changes, and can carry them out after approval.
+AtyaDB Control scans PostgreSQL, MySQL, MariaDB, SQL Server and MongoDB, proposes changes, and can carry them out after approval.
 
 - **Read-only until you decide otherwise.** Each server starts in a mode where nothing can be executed.
 - **Approvals.** High-risk changes need two people. Nobody can approve their own request.
@@ -17,7 +17,7 @@ It runs in its own container and works alone or linked to the hub. When linked, 
 
 ## Agentic AI
 
-Agentic AI is an optional, separately licensed part of **Virtual DBA**. It uses a language model to investigate issues and draft proposals. Without it, Virtual DBA uses built-in rules and the same approval steps.
+Agentic AI is an optional, separately licensed part of **AtyaDB Control**. It uses a language model to investigate issues and draft proposals. Without it, AtyaDB Control uses built-in rules and the same approval steps.
 
 You choose the model provider: a hosted service, or a model on your own servers through Ollama, vLLM or a similar tool. An admin can switch the add-on off at any time. API keys are stored encrypted.
 
@@ -26,4 +26,4 @@ You choose the model provider: a hosted service, or a model on your own servers 
 
 ## Get either one
 
-Email [hello@dbpulsehub.com](mailto:hello@dbpulsehub.com?subject=Virtual%20DBA) for access and pricing.
+Email [hello@dbpulsehub.com](mailto:hello@dbpulsehub.com?subject=AtyaDB%20Control) for access and pricing.

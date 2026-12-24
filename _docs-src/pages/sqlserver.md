@@ -1,5 +1,5 @@
 title: SQL Server
-desc: Monitor SQL Server, Azure SQL and RDS for SQL Server with DB Pulse Hub: least-privilege login and what is collected.
+desc: Monitor SQL Server, Azure SQL and RDS for SQL Server with AtyaDB Sight: least-privilege login and what is collected.
 
 Works with SQL Server 2016 and later on Windows and Linux, Azure SQL Database, Azure SQL Managed Instance and Amazon RDS. No ODBC driver is needed.
 

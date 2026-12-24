@@ -1,5 +1,5 @@
 title: Find your way around
-desc: A tour of the DB Pulse Hub interface: dashboard, time range, instance pages, saved views, preferences and help.
+desc: A tour of the AtyaDB Sight interface: dashboard, time range, instance pages, saved views, preferences and help.
 
 The menu on the left has five sections:
 

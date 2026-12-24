@@ -1,5 +1,5 @@
 title: MongoDB
-desc: Monitor MongoDB with DB Pulse Hub: clusterMonitor user, the database profiler and what is collected.
+desc: Monitor MongoDB with AtyaDB Sight: clusterMonitor user, the database profiler and what is collected.
 
 Works with standalone servers, replica sets and mongos. MongoDB Atlas and Amazon DocumentDB create users differently: see [Cloud databases](cloud.html#mongodb).
 

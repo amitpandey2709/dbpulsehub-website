@@ -1,5 +1,5 @@
 title: Operate and upgrade
-desc: Start, stop, upgrade, back up, restore and self-monitor DB Pulse Hub.
+desc: Start, stop, upgrade, back up, restore and self-monitor AtyaDB Sight.
 
 The commands below assume a container called `dbpulse-hub`. If you followed the Quickstart, yours is called `dbpulse`. For the [production stack](deployment.html), use the Compose versions.
 

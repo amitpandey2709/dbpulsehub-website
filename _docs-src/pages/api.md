@@ -1,5 +1,5 @@
 title: API and automation
-desc: Use the DB Pulse Hub REST API: authentication, deployment events, backup reports, common endpoints and examples.
+desc: Use the AtyaDB Sight REST API: authentication, deployment events, backup reports, common endpoints and examples.
 
 Everything the web app does goes through a JSON API. Your hub also serves an interactive reference at `/docs`.
 

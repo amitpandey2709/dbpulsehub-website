@@ -1,5 +1,5 @@
 title: MySQL and MariaDB
-desc: Monitor MySQL, MariaDB and Percona Server with DB Pulse Hub: read-only user, performance_schema and what is collected.
+desc: Monitor MySQL, MariaDB and Percona Server with AtyaDB Sight: read-only user, performance_schema and what is collected.
 
 Works with MySQL, MariaDB, Percona Server and Aurora MySQL. For managed services, use the [managed-service script](cloud.html#mysql).
 

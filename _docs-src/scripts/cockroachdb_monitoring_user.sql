@@ -1,4 +1,4 @@
--- Least-privilege CockroachDB account for DB Pulse Hub (CockroachDB 23.1+).
+-- Least-privilege CockroachDB account for AtyaDB Sight (CockroachDB 23.1+).
 -- Run as root or a member of admin. Replace the password (or use client certificates: omit WITH PASSWORD and
 -- issue a client cert for dbpulse with `cockroach cert create-client dbpulse`).
 CREATE USER IF NOT EXISTS dbpulse WITH PASSWORD 'change-me';
@@ -12,7 +12,7 @@ CREATE USER IF NOT EXISTS dbpulse WITH PASSWORD 'change-me';
 --   VIEWSYSTEMTABLE       system tables behind SHOW SCHEDULES and SHOW USERS
 GRANT SYSTEM VIEWACTIVITY, VIEWCLUSTERMETADATA, VIEWCLUSTERSETTING, VIEWJOB, VIEWSYSTEMTABLE TO dbpulse;
 
--- CockroachDB 26.x restricts crdb_internal / system tables. DB Pulse Hub never sets allow_unsafe_internals; it
+-- CockroachDB 26.x restricts crdb_internal / system tables. AtyaDB Sight never sets allow_unsafe_internals; it
 -- reads information_schema.crdb_* views and the allow-listed crdb_internal activity tables instead. The grants above
 -- are sufficient (verified on v26.4.2). Password-hash types (system.users) are not visible there and are skipped.
 
@@ -31,5 +31,5 @@ GRANT SYSTEM VIEWACTIVITY, VIEWCLUSTERMETADATA, VIEWCLUSTERSETTING, VIEWJOB, VIE
 --  * The TLS probe needs no credentials: it uses the PostgreSQL SSLRequest handshake on the SQL port.
 --  * A cluster started with --insecure accepts any user without a password; the scanner reports it as critical.
 
--- DB Pulse Hub is read-only: it never runs DDL, BACKUP, RESTORE, node drain or decommission. HA drills only
+-- AtyaDB Sight is read-only: it never runs DDL, BACKUP, RESTORE, node drain or decommission. HA drills only
 -- print the runbook commands for you to run.

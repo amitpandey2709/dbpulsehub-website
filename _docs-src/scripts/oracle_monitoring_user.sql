@@ -1,17 +1,17 @@
--- DBPulse Hub: least-privilege monitoring user for Oracle Database 12.2+ (19c, 21c, 23ai / 26ai) (v6.5.2)
+-- AtyaDB Sight: least-privilege monitoring user for Oracle Database 12.2+ (19c, 21c, 23ai / 26ai) (v6.5.2)
 --
 -- Run in SQL*Plus / SQLcl as SYSDBA (or a DBA). Change the password first.
 --
 -- The hub only reads data-dictionary and V$ views. It never changes configuration, never runs RMAN, switchover or
 -- DDL, and needs no DBA role, no SYSDBA and no access to application data.
 --
--- LICENSING: DB Pulse Hub never queries Diagnostics / Tuning Pack features (V$ACTIVE_SESSION_HISTORY, DBA_HIST_*,
+-- LICENSING: AtyaDB Sight never queries Diagnostics / Tuning Pack features (V$ACTIVE_SESSION_HISTORY, DBA_HIST_*,
 -- AWR / ADDM / ASH reports, SQL Tuning Advisor, SQL Monitor). Its own session sampler replaces ASH, so it is safe on
 -- every edition (EE without packs, SE2, Express, Free). The grants below do not enable any pack.
 
 -- =====================================================================================================================
 -- Option A (multitenant, recommended): one COMMON user in CDB$ROOT that sees every PDB.
--- Register the server in DB Pulse Hub with the CDB service name (e.g. ORCLCDB / FREE) and user C##DBPULSE.
+-- Register the server in AtyaDB Sight with the CDB service name (e.g. ORCLCDB / FREE) and user C##DBPULSE.
 -- =====================================================================================================================
 -- ALTER SESSION SET CONTAINER = CDB$ROOT;
 CREATE USER C##DBPULSE IDENTIFIED BY "ChangeMe_Str0ng_Pass" CONTAINER = ALL;

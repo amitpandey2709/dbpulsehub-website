@@ -1,5 +1,5 @@
--- Least-privilege MySQL / MariaDB account for DB Pulse Hub.
--- Replace the password and restrict the host part to the DB Pulse Hub address.
+-- Least-privilege MySQL / MariaDB account for AtyaDB Sight.
+-- Replace the password and restrict the host part to AtyaDB Sight address.
 CREATE USER 'dbpulse'@'%' IDENTIFIED BY 'change-me' WITH MAX_USER_CONNECTIONS 5;
 
 -- PROCESS: processlist & InnoDB status; REPLICATION CLIENT: replica status (MariaDB: REPLICA MONITOR / BINLOG MONITOR)

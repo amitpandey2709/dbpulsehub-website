@@ -1,5 +1,5 @@
 title: Configuration
-desc: Every DB Pulse Hub environment variable: sign-in, API, encryption, collection intervals, retention and demo mode.
+desc: Every AtyaDB Sight environment variable: sign-in, API, encryption, collection intervals, retention and demo mode.
 
 Everything has a working default, so set only what you need. Settings are environment variables: pass them with `docker run -e`, in the `.env` file of the production stack, or under `env` in the Helm chart. Restart the hub after a change.
 

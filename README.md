@@ -1,6 +1,6 @@
 # dbpulsehub.com — marketing website
 
-Static marketing site for **DB Pulse Hub**, served by GitHub Pages at https://dbpulsehub.com.
+Static marketing site for **AtyaDB Sight**, served by GitHub Pages at https://dbpulsehub.com.
 
 This repo is **public** and contains only the website. The product's source code lives in a
 separate **private** repository and is not part of this site.

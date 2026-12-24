@@ -1,5 +1,5 @@
 title: Oracle
-desc: Monitor Oracle Database with DB Pulse Hub without using the Diagnostics or Tuning Pack: common user and what is collected.
+desc: Monitor Oracle Database with AtyaDB Sight without using the Diagnostics or Tuning Pack: common user and what is collected.
 
 Works with Oracle Database 12.2 and later, including 19c, 21c, 23ai and 26ai, on every edition. No Oracle client is needed.
 

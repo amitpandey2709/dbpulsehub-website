@@ -1,5 +1,5 @@
 title: Install on Kubernetes
-desc: Install DB Pulse Hub on Kubernetes with its Helm chart, including ingress, TLS and secrets.
+desc: Install AtyaDB Sight on Kubernetes with its Helm chart, including ingress, TLS and secrets.
 
 The Helm chart ships inside the image. Copy it out first:
 

@@ -1,4 +1,4 @@
-# DB Pulse Hub - production deployment: the hub behind an Nginx TLS reverse proxy.
+# AtyaDB Sight - production deployment: the hub behind an Nginx TLS reverse proxy.
 #
 #   1. Put your TLS certificate at   deploy/nginx/certs/fullchain.pem
 #      and the private key at         deploy/nginx/certs/privkey.pem

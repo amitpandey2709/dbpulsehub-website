@@ -1,5 +1,5 @@
 title: High availability and DR
-desc: Monitor replication topology, failover readiness and split-brain risk, and run measured DR drills with DB Pulse Hub.
+desc: Monitor replication topology, failover readiness and split-brain risk, and run measured DR drills with AtyaDB Sight.
 
 **HA clusters** groups your instances into replication clusters automatically and shows whether each could survive losing its primary.
 

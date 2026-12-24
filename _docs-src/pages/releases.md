@@ -1,5 +1,5 @@
 title: Release notes
-desc: What changed in recent versions of DB Pulse Hub, and how to upgrade.
+desc: What changed in recent versions of AtyaDB Sight, and how to upgrade.
 
 The current version is **6.7.10**. See [Upgrade](operations.html#upgrade) for the steps, and back up the data volume first.
 
@@ -30,7 +30,7 @@ Pin a version number in production. The `latest` tag moves with each release.
 
 ## 6.7.7
 
-- A licence key can cover DB Pulse Hub, Virtual DBA or both. The Licences page shows what each key covers.
+- A licence key can cover AtyaDB Sight, AtyaDB Control or both. The Licences page shows what each key covers.
 
 ## 6.7.6
 

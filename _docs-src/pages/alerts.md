@@ -1,5 +1,5 @@
 title: Alerts and notifications
-desc: Set up alert rules and send DB Pulse Hub incidents to email, Slack, PagerDuty, ServiceNow or a webhook.
+desc: Set up alert rules and send AtyaDB Sight incidents to email, Slack, PagerDuty, ServiceNow or a webhook.
 
 An incident opens when something goes wrong and closes by itself when it recovers. Incidents appear on the dashboard and in **Event history**, and can be sent to your team.
 

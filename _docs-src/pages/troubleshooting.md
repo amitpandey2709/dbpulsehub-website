@@ -1,5 +1,5 @@
 title: Troubleshooting
-desc: Fix common DB Pulse Hub problems: connection errors, missing statistics, sign-in trouble and stale collection.
+desc: Fix common AtyaDB Sight problems: connection errors, missing statistics, sign-in trouble and stale collection.
 
 ## The hub does not start
 

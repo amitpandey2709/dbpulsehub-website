@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DB Pulse Hub installer for Linux (Docker-based).
+# AtyaDB Sight installer for Linux (Docker-based).
 #
 #   Online install:     ./install.sh install
 #   Offline install:    ./install.sh install --offline dbpulse-bundle-6.7.10.tgz
@@ -31,7 +31,7 @@ need_docker() {
 
 usage() {
   cat <<EOF
-DB Pulse Hub installer (Linux)
+AtyaDB Sight installer (Linux)
 
 Usage:
   ./install.sh install [options]        Install and start the hub
@@ -114,7 +114,7 @@ do_install() {
     sleep 1
   done
   echo
-  say "DB Pulse Hub is running."
+  say "AtyaDB Sight is running."
   echo "   URL:          http://localhost:${PORT}/   (put it behind a TLS reverse proxy for production — see docs/DEPLOYMENT.md)"
   if [ -n "$token" ]; then
     echo "   Setup token:  ${token}"

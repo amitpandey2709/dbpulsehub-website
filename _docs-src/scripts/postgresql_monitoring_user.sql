@@ -1,4 +1,4 @@
--- Least-privilege PostgreSQL account for DB Pulse Hub (PostgreSQL 10+).
+-- Least-privilege PostgreSQL account for AtyaDB Sight (PostgreSQL 10+).
 -- Run as a superuser. Replace the password.
 CREATE ROLE dbpulse WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
 
@@ -14,7 +14,7 @@ GRANT pg_monitor TO dbpulse;
 
 -- Query performance (v5.0)
 --  * Statement statistics come from pg_stat_statements: add it to shared_preload_libraries (restart) and run
---    CREATE EXTENSION pg_stat_statements; in the database DB Pulse Hub connects to. pg_monitor (pg_read_all_stats)
+--    CREATE EXTENSION pg_stat_statements; in the database AtyaDB Sight connects to. pg_monitor (pg_read_all_stats)
 --    shows the statement text of every user.
 --  * EXPLAIN needs SELECT on the tables of the statement. On PostgreSQL 14+ grant read access to all tables:
 -- GRANT pg_read_all_data TO dbpulse;
@@ -26,7 +26,7 @@ GRANT pg_monitor TO dbpulse;
 --  * Password-hash type (md5 vs SCRAM) comes from pg_authid, which needs superuser. Without it the
 --    "weak authentication" check falls back to password_encryption + pg_hba rules and says so.
 --  * The TLS probe (protocol versions, certificate) needs no credentials - it uses the SSLRequest handshake.
---  * DB Pulse Hub never reads or stores password hashes, only their type.
+--  * AtyaDB Sight never reads or stores password hashes, only their type.
 
 -- Schema history (v5.1): columns, views and functions come from pg_attribute / pg_class / pg_proc, readable by every
 -- role in the databases the account can connect to (CONNECT is enough). Definitions are only fingerprinted (md5).

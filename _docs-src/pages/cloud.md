@@ -1,5 +1,5 @@
 title: Cloud databases
-desc: Monitor Amazon RDS, Aurora, Azure Database, Cloud SQL, MongoDB Atlas, ElastiCache and other managed services with DB Pulse Hub.
+desc: Monitor Amazon RDS, Aurora, Azure Database, Cloud SQL, MongoDB Atlas, ElastiCache and other managed services with AtyaDB Sight.
 
 Managed databases are monitored like any other, over a read-only database connection. The hub never uses a cloud API and needs no cloud credentials.
 

@@ -1,5 +1,5 @@
 title: Security and compliance
-desc: Run read-only security scans with DB Pulse Hub, record exceptions and export evidence for SOC 2, PCI DSS, ISO 27001 and HIPAA.
+desc: Run read-only security scans with AtyaDB Sight, record exceptions and export evidence for SOC 2, PCI DSS, ISO 27001 and HIPAA.
 
 A security scan checks each instance's accounts, privileges, encryption, auditing and hardening. It runs every day by default and has its own score, separate from health.
 

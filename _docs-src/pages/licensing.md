@@ -1,5 +1,5 @@
 title: Licences
-desc: How DB Pulse Hub licences work: free allowance, registering a key, expiry, hub binding and what counts as an instance.
+desc: How AtyaDB Sight licences work: free allowance, registering a key, expiry, hub binding and what counts as an instance.
 
 The hub monitors **one instance for free**, with every feature and no time limit. To monitor more, register a licence key.
 

@@ -1,7 +1,7 @@
 title: Architecture
-desc: How DB Pulse Hub is built: one container, one data volume, outbound read-only connections and no agents.
+desc: How AtyaDB Sight is built: one container, one data volume, outbound read-only connections and no agents.
 
-DB Pulse Hub is a single container with a single data volume. There are no agents, no message queue and no separate database to run.
+AtyaDB Sight is a single container with a single data volume. There are no agents, no message queue and no separate database to run.
 
 ![Browsers and scripts reach the hub over HTTPS, and the hub connects out to the databases](img/architecture.svg)
 

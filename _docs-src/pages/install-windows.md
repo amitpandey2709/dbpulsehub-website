@@ -1,5 +1,5 @@
 title: Install on Windows
-desc: Install DB Pulse Hub on Windows with Docker Desktop and the PowerShell installer.
+desc: Install AtyaDB Sight on Windows with Docker Desktop and the PowerShell installer.
 
 You need [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/), running with Linux containers, which is its default.
 

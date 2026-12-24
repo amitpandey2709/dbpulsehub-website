@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClickHouse | DB Pulse Hub docs</title>
-<meta name="description" content="Monitor ClickHouse with DB Pulse Hub: read-only settings profile and what is collected.">
+<title>ClickHouse | AtyaDB Sight docs</title>
+<meta name="description" content="Monitor ClickHouse with AtyaDB Sight: read-only settings profile and what is collected.">
 <link rel="canonical" href="https://dbpulsehub.com/docs/clickhouse.html">
-<meta property="og:title" content="ClickHouse | DB Pulse Hub docs">
-<meta property="og:description" content="Monitor ClickHouse with DB Pulse Hub: read-only settings profile and what is collected.">
+<meta property="og:title" content="ClickHouse | AtyaDB Sight docs">
+<meta property="og:description" content="Monitor ClickHouse with AtyaDB Sight: read-only settings profile and what is collected.">
 <meta property="og:url" content="https://dbpulsehub.com/docs/clickhouse.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
 <link rel="stylesheet" href="docs.css?v=2">
@@ -16,7 +16,7 @@
 <body class="docs">
 <header class="sn"><div class="sn-in">
   <div class="sn-left">
-    <a class="sn-logo" href="/"><span class="sn-dot"></span> DB&nbsp;Pulse&nbsp;Hub</a>
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB&nbsp;Sight</a>
     <nav class="sn-links">
       <div class="sn-item">
         <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
@@ -42,7 +42,7 @@
   </div>
   <div class="sn-right">
     <a href="/#demo">Demo</a>
-    <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+    <a href="mailto:hello@dbpulsehub.com?subject=AtyaDB%20Sight%20support">Support</a>
     <a class="sn-btn" href="/#download">Get Started</a>
   </div>
 </div></header>
@@ -56,7 +56,7 @@
 <details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
 <details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
 <details open><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html" class=on aria-current=page>ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
-<details><summary>Using DB Pulse Hub</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
+<details><summary>Using AtyaDB Sight</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
 <details><summary>Administration</summary><a href="admin.html">Users and sign-in</a><a href="licensing.html">Licences</a><a href="api.html">API and automation</a></details>
 <details><summary>Reference</summary><a href="addons.html">Add-ons</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="releases.html">Release notes</a></details>
 </nav>
@@ -69,13 +69,13 @@
 <p>Run with <code>clickhouse-client</code> as a user that may manage access. On a cluster, add <code>ON CLUSTER '&lt;name&gt;'</code> to each statement.</p>
 <div class="script">
 <div class="script-n">clickhouse_monitoring_user.sql</div>
-<pre><code class="language-sql">-- Least-privilege ClickHouse account for DB Pulse Hub (ClickHouse 23.3+, ClickHouse Cloud, Altinity, Aiven).
+<pre><code class="language-sql">-- Least-privilege ClickHouse account for AtyaDB Sight (ClickHouse 23.3+, ClickHouse Cloud, Altinity, Aiven).
 -- Run with clickhouse-client as a user with ACCESS MANAGEMENT (SQL-driven access control must be enabled:
 -- &lt;access_management&gt;1&lt;/access_management&gt; for that admin user, or use users.xml equivalents below).
 -- On a cluster, add ON CLUSTER '&lt;cluster&gt;' to every statement, or use replicated access storage.
 -- Replace the password.
 
--- readonly = 2: no INSERT / DDL / ALTER, but per-query settings are allowed. DB Pulse Hub sets
+-- readonly = 2: no INSERT / DDL / ALTER, but per-query settings are allowed. AtyaDB Sight sets
 -- max_execution_time and query_id on its own queries, which readonly = 1 would reject.
 CREATE SETTINGS PROFILE IF NOT EXISTS dbpulse_readonly SETTINGS
     readonly = 2,
@@ -85,7 +85,7 @@ CREATE SETTINGS PROFILE IF NOT EXISTS dbpulse_readonly SETTINGS
 
 CREATE USER IF NOT EXISTS dbpulse
     IDENTIFIED WITH sha256_password BY 'change-me'
-    -- HOST IP '10.0.0.0/8'          -- restrict to the DB Pulse Hub host / network
+    -- HOST IP '10.0.0.0/8'          -- restrict to the AtyaDB Sight host / network
     SETTINGS PROFILE 'dbpulse_readonly';
 
 -- Monitoring: system tables (metrics, events, parts, merges, mutations, replicas, clusters, Keeper connection,
@@ -163,7 +163,7 @@ GRANT SHOW USERS, SHOW ROLES, SHOW QUOTAS, SHOW ROW POLICIES, SHOW SETTINGS PROF
 </main>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#create-the-monitoring-user">Create the monitoring user</a><a href="#optional-allow-execution-plans">Optional: allow execution plans</a><a href="#add-it-to-the-hub">Add it to the hub</a><a href="#what-is-collected">What is collected</a></nav>
 </div>
-<footer><div class="wrap">&copy; <span id="yr">2026</span> DB Pulse Hub &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB Sight &middot; <a href="/">dbpulsehub.com</a> &middot; <a href="mailto:hello@dbpulsehub.com">hello@dbpulsehub.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
 </body>
 </html>

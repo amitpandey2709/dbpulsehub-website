@@ -1,5 +1,5 @@
 title: Activity and blocking
-desc: Investigate slow periods in DB Pulse Hub with time spent, wait states, drill-down filters and the blocking view.
+desc: Investigate slow periods in AtyaDB Sight with time spent, wait states, drill-down filters and the blocking view.
 
 Start here when someone says the database was slow. The **Activity** tab shows how much time sessions spent working or waiting, and on what.
 

@@ -1,5 +1,5 @@
 title: Users and sign-in
-desc: Manage DB Pulse Hub accounts: first admin, Admin and Viewer roles, lockouts, password resets and the sign-in audit.
+desc: Manage AtyaDB Sight accounts: first admin, Admin and Viewer roles, lockouts, password resets and the sign-in audit.
 
 Everyone signs in with their own account. There are two roles.
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>DB Pulse Hub — Agentless database monitoring for 9 engines</title>
-<meta name="description" content="DB Pulse Hub is an agentless, read-only monitoring hub for PostgreSQL, MySQL, MongoDB, Redis, CockroachDB, SQL Server, Oracle and ClickHouse. Self-hosted, Docker-ready, offline-licensed." />
+<title>AtyaDB Sight — Agentless database monitoring for 9 engines</title>
+<meta name="description" content="AtyaDB Sight is an agentless, read-only monitoring hub for PostgreSQL, MySQL, MongoDB, Redis, CockroachDB, SQL Server, Oracle and ClickHouse. Self-hosted, Docker-ready, offline-licensed." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
 <style>
   :root{
@@ -84,6 +84,27 @@
   .eyebrow{color:var(--brand2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;text-align:center}
   h2.sec{font-size:clamp(26px,3.4vw,38px);text-align:center;margin:8px 0 10px;color:#fff}
   .sec-sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 42px}
+
+  /* AtyaDB platform: Sight + Control */
+  .platform{padding:26px 0 40px}
+  .pf{background:#fff;color:#12161f;border:1px solid #dfe4ec;border-radius:26px;padding:34px 14px 26px;text-align:center;
+    box-shadow:0 34px 80px -40px rgba(0,0,0,.8)}
+  .pf h2{margin:0;color:#1f7fe5;font-size:clamp(28px,3.4vw,36px);line-height:1.15}
+  .pf .pf-tag{margin:12px 0 0;font-size:clamp(15px,1.9vw,20px);font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+  .pf .pf-sub{margin:12px auto 0;color:#5b6472;max-width:640px}
+  .pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;padding-top:22px;border-top:1px solid #e3e7ee;text-align:left}
+  .pf-item{display:block;color:inherit;border-radius:20px}
+  .pf-item:hover{text-decoration:none}
+  .pf-item:hover h3{color:#1a6fcb}
+  .pf-item:focus-visible{outline:3px solid #1f7fe5;outline-offset:4px}
+  .pf-item img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:left top;border-radius:20px;border:1px solid #d5dbe5}
+  .pf-item h3{margin:18px 0 10px;font-size:20px}
+  .pf-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:15px;font-weight:700}
+  .pf-pill.observe{background:#d9f3e0;color:#146c36}
+  .pf-pill.operate{background:#dcebfd;color:#1459ad}
+  .pf-item .k{margin:14px 0 2px;color:#5b6472}
+  .pf-item .v{margin:0;font-size:19px}
+  @media(max-width:700px){.pf{padding:28px 16px 24px}.pf-grid{grid-template-columns:1fr;gap:30px}}
 
   /* database wall */
   .dbwall{position:relative;overflow:hidden}
@@ -228,7 +249,7 @@
 <!-- ANNOUNCEMENT -->
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="lbl">New: DB Pulse Hub <b style="color:#fff">6.7.10</b> is on Docker Hub — one-line install for 9 engines.</span>
+    <span class="lbl">New: AtyaDB Sight <b style="color:#fff">6.7.10</b> is on Docker Hub — one-line install for 9 engines.</span>
     <a href="#download">Get started &rarr;</a>
     <button class="x" id="annX" aria-label="Dismiss announcement">&times;</button>
   </div>
@@ -237,7 +258,7 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <div class="nav-left">
-      <div class="logo"><span class="dot"></span> DB&nbsp;Pulse&nbsp;Hub</div>
+      <div class="logo"><span class="dot"></span> AtyaDB&nbsp;Sight</div>
       <nav class="nav-links">
         <div class="nav-item">
           <button type="button">Solutions <span class="caret">&#9660;</span></button>
@@ -263,7 +284,7 @@
     </div>
     <div class="nav-right">
       <a href="#demo">Demo</a>
-      <a href="mailto:hello@dbpulsehub.com?subject=DB%20Pulse%20Hub%20support">Support</a>
+      <a href="mailto:hello@dbpulsehub.com?subject=AtyaDB%20Sight%20support">Support</a>
       <a class="btn btn-primary" href="#download">Get Started</a>
     </div>
   </div>
@@ -276,7 +297,7 @@
       <div>
         <span class="badge">&#9679; Agentless &middot; Read-only &middot; Self-hosted</span>
         <h1>Watch <span class="grad">every database</span> you run — from one hub</h1>
-        <p class="lead">DB Pulse Hub connects over the network with a read-only user — no agents on your servers — and turns scattered checks into live dashboards, query performance, change tracking, alerts, security scans and HA/DR monitoring across nine engines.</p>
+        <p class="lead">AtyaDB Sight connects over the network with a read-only user — no agents on your servers — and turns scattered checks into live dashboards, query performance, change tracking, alerts, security scans and HA/DR monitoring across nine engines.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#download">Download free</a>
           <a class="btn btn-ghost" href="#demo">See the live demo</a>
@@ -284,7 +305,7 @@
         <div class="trust">Free plan includes <b>1 instance</b> &middot; <b>no agents</b> &middot; your data <b>never leaves your network</b></div>
       </div>
       <div class="mockwrap">
-        <svg viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DB Pulse Hub dashboard preview">
+        <svg viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AtyaDB Sight dashboard preview">
           <defs>
             <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#4f8cff" stop-opacity=".55"/><stop offset="1" stop-color="#4f8cff" stop-opacity="0"/>
@@ -327,6 +348,33 @@
           <circle cx="104" cy="380" r="4" fill="#febc2e"/><rect x="118" y="376" width="150" height="7" rx="3" fill="#2a3a63"/><rect x="330" y="376" width="120" height="7" rx="3" fill="#1e2b4d"/><rect x="568" y="373" width="52" height="12" rx="6" fill="#38d6b0"/>
           <circle cx="104" cy="404" r="4" fill="#28c840"/><rect x="118" y="400" width="210" height="7" rx="3" fill="#2a3a63"/><rect x="330" y="400" width="70" height="7" rx="3" fill="#1e2b4d"/><rect x="568" y="397" width="62" height="12" rx="6" fill="#4f8cff"/>
         </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM: AtyaDB = Sight + Control -->
+<section id="platform" class="platform">
+  <div class="wrap">
+    <div class="pf">
+      <h2>AtyaDB</h2>
+      <p class="pf-tag">Intelligent Database Platform</p>
+      <p class="pf-sub">Unified intelligence for database monitoring, management and operations.</p>
+      <div class="pf-grid">
+        <a class="pf-item" href="#features">
+          <img src="img/atyadb-sight.webp" width="1200" height="960" loading="lazy" alt="AtyaDB Sight dashboard listing monitored databases and their health">
+          <h3>AtyaDB Sight</h3>
+          <span class="pf-pill observe">Observe</span>
+          <p class="k">Database Monitoring &amp; Observability</p>
+          <p class="v">Monitor. Analyze. Optimize.</p>
+        </a>
+        <a class="pf-item" href="docs/addons.html">
+          <img src="img/atyadb-control.webp" width="1200" height="960" loading="lazy" alt="AtyaDB Control issues log ranking problems by severity">
+          <h3>AtyaDB Control</h3>
+          <span class="pf-pill operate">Operate</span>
+          <p class="k">AI Virtual DBA &amp; Operations</p>
+          <p class="v">Investigate. Automate. Control.</p>
+        </a>
       </div>
     </div>
   </div>
@@ -441,7 +489,7 @@
       <div class="txt">
         <span class="pill">Query performance</span>
         <h3>Find the slow query, fast</h3>
-        <p>DB Pulse Hub ranks the statements costing you the most time, captures their execution plans, and tracks how each one trends — so a regression after a deploy is obvious, not a mystery. No guesswork, no expert tuning knowledge required.</p>
+        <p>AtyaDB Sight ranks the statements costing you the most time, captures their execution plans, and tracks how each one trends — so a regression after a deploy is obvious, not a mystery. No guesswork, no expert tuning knowledge required.</p>
         <ul>
           <li>Top SQL by total and average time</li>
           <li>Captured EXPLAIN plans per statement</li>
@@ -511,7 +559,7 @@
   <div class="wrap">
     <div class="eyebrow">Security &amp; privacy</div>
     <h2 class="sec">Built to sit safely next to your databases</h2>
-    <p class="sec-sub">DB Pulse Hub is designed so that adding monitoring never widens your attack surface or sends your data anywhere.</p>
+    <p class="sec-sub">AtyaDB Sight is designed so that adding monitoring never widens your attack surface or sends your data anywhere.</p>
     <div class="grid">
       <div class="card seccard"><div class="ic">&#128274;</div><h3>Read-only by design</h3><p>The monitoring user you create has read-only grants. The hub reads metrics and metadata — it never writes to or changes your data.</p></div>
       <div class="card seccard"><div class="ic">&#129513;</div><h3>Agentless</h3><p>No agent runs on your database servers. One hub connects over the network, so there's far less to install, patch and secure.</p></div>
@@ -593,7 +641,7 @@
 <section id="resources">
   <div class="wrap">
     <div class="eyebrow">Resources</div>
-    <h2 class="sec">Guides to get the most out of DB Pulse Hub</h2>
+    <h2 class="sec">Guides to get the most out of AtyaDB Sight</h2>
     <p class="sec-sub">Documentation, install paths and operational guides — everything you need to deploy and run with confidence.</p>
     <div class="grid">
       <a class="card rcard" href="docs/">
@@ -606,7 +654,7 @@
         <div class="tagline">Install</div>
         <h3>Install guide</h3>
         <p>Get running with Docker, Docker Compose, a Helm chart, or an air-gapped bundle.</p>
-        <span class="arw">Install DB Pulse Hub &rarr;</span>
+        <span class="arw">Install AtyaDB Sight &rarr;</span>
       </a>
       <a class="card rcard" href="docs/admin.html">
         <div class="tagline">Operate</div>
@@ -644,7 +692,7 @@
     <p class="sec-sub">Everything you need to know before you install.</p>
     <div class="faq">
       <details>
-        <summary>How does DB Pulse Hub connect to my databases?<span class="pm">+</span></summary>
+        <summary>How does AtyaDB Sight connect to my databases?<span class="pm">+</span></summary>
         <div class="a">It's agentless. You create a read-only monitoring user on each database, and the hub connects over the network with those credentials. Nothing is installed on your database servers, and the hub only ever reads — it never writes to your data.</div>
       </details>
       <details>
@@ -653,7 +701,7 @@
       </details>
       <details>
         <summary>Does my data ever leave my network?<span class="pm">+</span></summary>
-        <div class="a">No. DB Pulse Hub is self-hosted — it runs entirely in your own infrastructure and stores its data on a local volume. Licences are verified offline, so there is no phone-home and nothing is sent to us.</div>
+        <div class="a">No. AtyaDB Sight is self-hosted — it runs entirely in your own infrastructure and stores its data on a local volume. Licences are verified offline, so there is no phone-home and nothing is sent to us.</div>
       </details>
       <details>
         <summary>How is it priced?<span class="pm">+</span></summary>
@@ -700,7 +748,7 @@
     <div class="dl-grid">
       <div class="dl-left">
         <div class="eyebrow">Free download</div>
-        <h2 class="sec">Get DB Pulse Hub</h2>
+        <h2 class="sec">Get AtyaDB Sight</h2>
         <p>Ready to get started? Tell us where to send your download link and you'll be monitoring in minutes.</p>
         <ul class="points">
           <li>&#10003; <b>Free plan</b> — monitor 1 instance, no time limit</li>
@@ -713,7 +761,7 @@
 
       <div class="dl-card">
         <form id="dlForm" novalidate>
-          <h3>Download DB Pulse Hub</h3>
+          <h3>Download AtyaDB Sight</h3>
           <p class="sub">Enter your details to get your download link.</p>
           <div class="dl-row">
             <div class="dl-field">
@@ -772,8 +820,8 @@
           headers:{'Content-Type':'application/json', Accept:'application/json'},
           body:JSON.stringify({
             access_key:WEB3FORMS_KEY,
-            subject:'DB Pulse Hub \u2014 download request',
-            from_name:'DB Pulse Hub website',
+            subject:'AtyaDB Sight \u2014 download request',
+            from_name:'AtyaDB Sight website',
             name:lead.firstName+' '+lead.lastName,
             email:lead.email,
             company:lead.company||'-',
@@ -790,7 +838,7 @@
 <footer id="docs">
   <div class="wrap foot">
     <div>
-      <div class="logo" style="font-size:16px;margin-bottom:10px"><span class="dot"></span> DB Pulse Hub</div>
+      <div class="logo" style="font-size:16px;margin-bottom:10px"><span class="dot"></span> AtyaDB Sight</div>
       <div>Agentless, read-only database monitoring.<br/>Self-hosted. Your data stays in your network.</div>
     </div>
     <div>
@@ -817,7 +865,7 @@
     </div>
   </div>
   <div class="wrap" style="margin-top:24px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px">
-    <span>&copy; <span id="yr"></span> DB Pulse Hub. All rights reserved.</span>
+    <span>&copy; <span id="yr"></span> AtyaDB Sight. All rights reserved.</span>
   </div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>

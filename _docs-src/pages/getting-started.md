@@ -1,5 +1,5 @@
 title: Quickstart
-desc: Run DB Pulse Hub in Docker, create the first admin and add your first database.
+desc: Run AtyaDB Sight in Docker, create the first admin and add your first database.
 
 This guide gets you from nothing to one monitored database. It suits a trial on your own machine or a small VM. For a company-wide set-up behind HTTPS, follow [Production deployment](deployment.html).
 
