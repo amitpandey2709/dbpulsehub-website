@@ -76,7 +76,9 @@
 <ul>
 <li><strong>Read-only until you decide otherwise.</strong> Each server starts in a mode where nothing can be executed.</li>
 <li><strong>Approvals.</strong> High-risk changes need two people. Nobody can approve their own request.</li>
-<li><strong>Checks and rollback.</strong> A change is verified afterwards and rolled back if it fails.</li>
+<li><strong>Accounts and roles.</strong> Everyone signs in as a viewer, operator, approver or admin.</li>
+<li><strong>Checks and rollback.</strong> A change is verified afterwards. If the check fails, it is rolled back where a rollback exists.</li>
+<li><strong>Your own runbooks.</strong> Matching sections of your procedures appear next to findings.</li>
 <li><strong>Audit log.</strong> Every scan, decision and change is recorded in a tamper-evident log.</li>
 <li><strong>Planning new databases.</strong> It can turn a written request into a design, a cost estimate and deployment files for your team to run.</li>
 </ul>
@@ -86,7 +88,7 @@
 <p>You choose the model provider: a hosted service, or a model on your own servers through Ollama, vLLM or a similar tool. An admin can switch the add-on off at any time. API keys are stored encrypted.</p>
 <div class="admonition warning">
 <p class="admonition-title">Know what is sent</p>
-<p>With a hosted provider, issue details and query text leave your network. Literal values are removed from query text first, and you can stop query text being sent. To keep everything inside, use a model you host yourself.</p>
+<p>With a hosted provider, issue details, query text and matching runbook passages leave your network. Literal values are removed from query text first, and you can stop query text being sent. You can also keep any runbook away from the AI. To keep everything inside, use a model you host yourself.</p>
 </div>
 <h2 id="get-either-one">Get either one</h2>
 <p>Email <a href="mailto:hello@atyadb.com?subject=AtyaDB%20Control">hello@atyadb.com</a> for access and pricing.</p>

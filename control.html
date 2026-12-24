@@ -79,7 +79,7 @@
 <!-- CONNECT -->
 <section class="feat big">
   <div class="wrap"><div class="row">
-    <div class="shot"><img class="shotimg" src="/img/control-issues.webp" width="1250" height="840" loading="lazy" alt="Issues log for a demo fleet, with critical and high problems first" /></div>
+    <div class="shot"><img class="shotimg" src="/img/control-issues.webp" width="1250" height="840" loading="lazy" alt="Findings for a demo fleet, with critical and high problems first" /></div>
     <div class="txt">
       <h2>Connect a database and see what needs fixing</h2>
       <p><b>Start with a read-only login.</b> Run the script we provide and add the server. Nothing is installed on the database server.</p>
@@ -100,15 +100,15 @@
       <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">3. Fix with approval</button>
     </div>
     <div class="tabp" role="tabpanel" id="p1" aria-labelledby="t1">
-      <img class="shotimg" src="/img/control-scan.webp" width="1250" height="840" loading="lazy" alt="Scan page listing six demo servers, their open issues and recent scans" />
+      <img class="shotimg" src="/img/control-scan.webp" width="1250" height="840" loading="lazy" alt="Scan page listing six demo servers, their open findings and recent scans" />
       <div><h3>Every server is checked on your schedule</h3><p>Scans look at settings, statements, indexes, accounts and replication through the read-only login. You can also start one at any time.</p></div>
     </div>
     <div class="tabp" role="tabpanel" id="p2" aria-labelledby="t2">
-      <img class="shotimg" src="/img/control-analysis.webp" width="760" height="365" loading="lazy" alt="An analysis explaining that a table has 31 million dead rows, with the evidence it used" />
+      <img class="shotimg" src="/img/control-analysis.webp" width="760" height="357" loading="lazy" alt="An investigation explaining that a table has 31 million dead rows, with the evidence it used" />
       <div><h3>A specialist looks for the cause</h3><p>Each finding goes to the specialist for that area. You can read its conclusion and open every query it used as evidence.</p></div>
     </div>
     <div class="tabp" role="tabpanel" id="p3" aria-labelledby="t3">
-      <img class="shotimg" src="/img/control-remediation.webp" width="1250" height="620" loading="lazy" alt="Four proposed fixes, each with a risk level and the approvals it needs" />
+      <img class="shotimg" src="/img/control-remediation.webp" width="1250" height="620" loading="lazy" alt="Five proposed fixes, each with a risk level and the approvals it needs" />
       <div><h3>The fix runs once it is approved</h3><p>People approve, or a policy you wrote does for lower-risk work. The result is checked afterwards. If the check fails, the change is rolled back where a rollback exists.</p></div>
     </div>
   </div>
@@ -138,9 +138,48 @@
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="M8 10.5h5"/></svg><div><h3>Evidence</h3><p>The finding behind it, and the queries that support it.</p></div></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 20h18z"/><path d="M12 10v4.5M12 17.4v.1"/></svg><div><h3>Risk level</h3><p>What could go wrong, and how many people must approve.</p></div></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v5h5"/><path d="M5.5 10A7.5 7.5 0 1 1 5 14.5"/></svg><div><h3>Way back</h3><p>The statement that undoes the change, where one exists.</p></div></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg><div><h3>Hard stops</h3><p>Dropping tables and unfiltered deletes are always blocked.</p></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg><div><h3>Hard stops</h3><p>Dropping a database, or deleting every row in a table, is always blocked.</p></div></div>
     </div>
   </div>
+</section>
+
+<!-- TEAM -->
+<section class="feat big" id="team">
+  <div class="wrap"><div class="row">
+    <div class="txt">
+      <h2>Every decision has a name on it</h2>
+      <p><b>Give everyone their own account.</b> There are four roles: viewer, operator, approver and admin.</p>
+      <p><b>High-risk changes need two people.</b> Nobody can approve a change they asked for.</p>
+      <p><b>See who did what.</b> Requests, approvals and account changes go into an audit log that shows if someone altered it.</p>
+    </div>
+    <div class="shot"><img class="shotimg" src="/img/control-people.webp" width="1250" height="780" loading="lazy" alt="People and roles page with five sample accounts and what each role can do" /></div>
+  </div></div>
+</section>
+
+<!-- RUNBOOKS -->
+<section class="feat big" id="runbooks">
+  <div class="wrap"><div class="row">
+    <div class="shot"><img class="shotimg" src="/img/control-runbook.webp" width="760" height="610" loading="lazy" alt="A finding about an unused index, with the matching sections of the team's own runbook below it" /></div>
+    <div class="txt">
+      <h2>Your own procedures, next to the problem</h2>
+      <p><b>Add your runbooks.</b> Paste them in, or open Markdown and text files.</p>
+      <p><b>See the part that fits.</b> Matching sections appear beside each finding and in Ask, with or without AI.</p>
+      <p><b>They inform, they don't unlock.</b> A runbook can never allow a statement that is blocked, or skip an approval.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- SWITCHOVER -->
+<section class="feat big" id="switchover">
+  <div class="wrap"><div class="row">
+    <div class="txt">
+      <h2>Switchovers that check first</h2>
+      <p><b>It compares before it moves.</b> On MySQL and MariaDB, a switchover stops if a replica holds transactions or databases the primary doesn't have.</p>
+      <p><b>It waits for your team.</b> It pauses at each step you do on the servers, and continues when you confirm.</p>
+      <p><b>You can stop part-way.</b> Cancel a paused operation and see what was already done and what to check.</p>
+    </div>
+    <div class="shot"><img class="shotimg" src="/img/control-switchover.webp" width="1250" height="840" loading="lazy" alt="A MySQL switchover with two approvals, three finished checks and a step waiting for the operator" /></div>
+  </div></div>
 </section>
 
 <!-- TERMS -->
@@ -212,7 +251,7 @@
         <tr><th scope="row">Data Clean-up</th><td class="tl">Removing data past its keep-by date</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
         <tr><th scope="row">Switchover Planner</th><td class="tl">Switchover and replica plans</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
       </tbody></table></div>
-    <p class="sec-sub" style="margin:14px auto 0;font-size:14px">MongoDB always uses the built-in rules. No specialist can run a change without approval. Version 0.15.0 of the app still shows their earlier names. <a href="/docs/addons.html">Read about Agentic AI</a>.</p>
+    <p class="sec-sub" style="margin:14px auto 0;font-size:14px">MongoDB always uses the built-in rules. No specialist can run a change without approval. <a href="/docs/addons.html">Read about Agentic AI</a>.</p>
   </div>
 </section>
 
@@ -230,14 +269,14 @@
         <tr><th scope="row">Scheduled maintenance</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Accounts and password rotation</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Old-data clean-up</th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
-        <tr><th scope="row">Scheduled backups <sup>1</sup></th><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
-        <tr><th scope="row">Switchover and replica plans <sup>2</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Scheduled backups <sup>1</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
+        <tr><th scope="row">Switchover and replica plans <sup>2</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td></tr>
         <tr><th scope="row">Designs for new databases <sup>3</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
         <tr><th scope="row">Agentic AI investigation <sup>4</sup></th><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="y"><span aria-hidden="true">&#10003;</span><span class="vh">Yes</span></td><td class="n"><span aria-hidden="true">&ndash;</span><span class="vh">No</span></td></tr>
       </tbody></table></div>
     <ol class="notes">
-      <li>SQL Server writes the backup itself. Backups for the other engines are not ready yet.</li>
-      <li>You get the plan and the commands, and your team runs them on the right servers.</li>
+      <li>SQL Server writes its own backup file. For the other engines, the file is saved where AtyaDB Control runs. Always test a restore before you rely on a backup.</li>
+      <li>After two approvals, AtyaDB Control runs the steps it can and pauses for the ones your team does on the servers. Planned switchovers were tested on real MySQL 8.4 and MariaDB 11.8 servers. Try the other engines, and emergency failovers, on a test system first.</li>
       <li>You get a design, a cost estimate and deployment files. Your team runs them with its own tools, such as Terraform.</li>
       <li>Included in Core + AI and Suite. In Core, built-in rules do the analysis.</li>
     </ol>
@@ -249,10 +288,11 @@
     <h2 class="sec">Questions about AtyaDB Control</h2>
     <div class="faq" style="margin-top:26px">
       <details><summary>Can it change a database without asking?<span class="pm">+</span></summary><div class="a">Not by default. Every server starts read-only. If you allow changes, each one needs approval from people or from a policy you wrote. Policies cannot cover high-risk changes.</div></details>
-      <details><summary>Is my data sent to an AI model?<span class="pm">+</span></summary><div class="a">Only if you switch on Agentic AI and choose a hosted model. In that case, issue details and query text leave your network. Values are removed from query text first, and you can stop query text being sent. If you run the model on your own servers, nothing leaves them.</div></details>
+      <details><summary>Is my data sent to an AI model?<span class="pm">+</span></summary><div class="a">Only if you switch on Agentic AI and choose a hosted model. In that case, issue details, query text and matching runbook passages leave your network. Values are removed from query text first. You can stop query text being sent, and keep any runbook away from the AI. If you run the model on your own servers, nothing leaves them.</div></details>
       <details><summary>Do I need AtyaDB Sight as well?<span class="pm">+</span></summary><div class="a">No. AtyaDB Control does its own scans. Linking the two brings in the servers and findings you already have in <a href="/sight.html">AtyaDB Sight</a>.</div></details>
-      <details><summary>What does public preview mean?<span class="pm">+</span></summary><div class="a">You can use it today, but some features are still being finished. Scans have been tested on real servers. Changes and backups have mostly been tested on simulated ones, so try them on a test database first.</div></details>
-      <details><summary>How do people sign in?<span class="pm">+</span></summary><div class="a">AtyaDB Control does not have its own user accounts yet. Protect it with an access token and put it behind your company sign-in page before you share it.</div></details>
+      <details><summary>What does public preview mean?<span class="pm">+</span></summary><div class="a">You can use it today, but some features are still being finished. Scans, backups, and planned switchovers on MySQL and MariaDB have been tested on real servers. Many other changes have mostly been tested on simulated ones, so try them on a test database first.</div></details>
+      <details><summary>How do people sign in?<span class="pm">+</span></summary><div class="a">Each person has their own user name and password, and one of four roles. An administrator adds people and can switch an account off. Single sign-on (SSO) is not built in yet. If people reach it over a network, put it behind HTTPS.</div></details>
+      <details><summary>What happens if it restarts in the middle of something?<span class="pm">+</span></summary><div class="a">Work is saved before it starts. Scans, investigations and backups start again. A change that was cut off is never repeated by itself: it tells you how far it got, so a person can check and decide.</div></details>
     </div>
   </div>
 </section>
