@@ -105,7 +105,7 @@
     </div>
     <div class="tabp" role="tabpanel" id="p2" aria-labelledby="t2">
       <img class="shotimg" src="/img/control-analysis.webp" width="760" height="365" loading="lazy" alt="An analysis explaining that a table has 31 million dead rows, with the evidence it used" />
-      <div><h3>A specialist looks for the cause</h3><p>Each finding goes to the agent that knows that area. You can read its conclusion and open every query it used as evidence.</p></div>
+      <div><h3>A specialist looks for the cause</h3><p>Each finding goes to the specialist for that area. You can read its conclusion and open every query it used as evidence.</p></div>
     </div>
     <div class="tabp" role="tabpanel" id="p3" aria-labelledby="t3">
       <img class="shotimg" src="/img/control-remediation.webp" width="1250" height="620" loading="lazy" alt="Four proposed fixes, each with a risk level and the approvals it needs" />
@@ -117,15 +117,15 @@
 <!-- AGENTS -->
 <section id="agents">
   <div class="wrap">
-    <h2 class="sec">Meet the main agents</h2>
-    <p class="sec-sub">Each one looks after its own area. They work with built-in rules, or with an AI model on the Growth and Business plans.</p>
+    <h2 class="sec">Meet the main specialists</h2>
+    <p class="sec-sub">Each one looks after its own area. They work with built-in rules, or with an AI model on the Core + AI and Suite plans.</p>
     <div class="grid g4 agents">
-      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.3 16.8M12 11.5l5.7 5.3"/></svg><h3>DBA Lead</h3><p>Decides what matters most and sends each finding to the right specialist.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8.5 8.5 0 1 1 16 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15.5" r="1.2"/></svg><h3>Performance</h3><p>Looks at memory, disk use, bloated tables and indexes that cost more than they help.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg><h3>Security</h3><p>Checks accounts, privileges, sign-in rules, encryption and risky settings.</p></div>
-      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 2.5L20 7"/><path d="M16 7h4v4"/></svg><h3>Capacity Planning</h3><p>Warns you before connections, storage or ID ranges reach their limit.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.3 16.8M12 11.5l5.7 5.3"/></svg><h3>Triage</h3><p>Decides what matters most and sends each finding to the right specialist.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8.5 8.5 0 1 1 16 0"/><path d="m12 15 4-5"/><circle cx="12" cy="15.5" r="1.2"/></svg><h3>Resource Use</h3><p>Looks at memory, disk use, bloated tables and indexes that cost more than they help.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg><h3>Access Guard</h3><p>Checks accounts, privileges, sign-in rules, encryption and risky settings.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 2.5L20 7"/><path d="M16 7h4v4"/></svg><h3>Headroom</h3><p>Warns you before connections, storage or ID ranges reach their limit.</p></div>
     </div>
-    <p style="text-align:center;margin:26px 0 0"><a href="#agent-list">See all 12 agents</a></p>
+    <p style="text-align:center;margin:26px 0 0"><a href="#agent-list">See all 12 specialists</a></p>
   </div>
 </section>
 
@@ -146,12 +146,12 @@
 <!-- TERMS -->
 <section id="terms">
   <div class="wrap">
-    <h2 class="sec">Four words you'll see in the app</h2>
+    <h2 class="sec">From check to fix, in plain words</h2>
     <dl class="terms">
       <div><dt>Scan</dt><dd>A quick read-only check of one server against rules for its engine.</dd></div>
-      <div><dt>Issues log</dt><dd>One list of everything the scans have found. Filter it by server, agent or severity.</dd></div>
-      <div><dt>Analysis</dt><dd>A closer look at one issue, a period of time, the workload or the settings.</dd></div>
-      <div><dt>Remediation</dt><dd>Proposed fixes waiting for a decision, and a record of the ones that ran.</dd></div>
+      <div><dt>Finding</dt><dd>One thing a scan thinks you should look at. The worst come first, and repeats are merged.</dd></div>
+      <div><dt>Investigation</dt><dd>A specialist gathers evidence and works out the likely cause.</dd></div>
+      <div><dt>Fix</dt><dd>The exact statements, waiting for your team to say yes or no.</dd></div>
     </dl>
   </div>
 </section>
@@ -160,31 +160,31 @@
 <section id="plans" class="plans">
   <div class="wrap">
     <h2 class="sec">Choose the plan that fits your team</h2>
-    <p class="sec-sub">One database is free, with no time limit and no key. Pay when you add more. Prices are in US dollars.</p>
+    <p class="sec-sub">One database is free, with no time limit and no key. Pay when you add more. Prices are in US dollars, and paying for a year gives you two months free.</p>
     <div class="cplans">
       <div class="cplan">
-        <h3>Starter</h3>
-        <div class="in"><p class="who">For one team that wants problems found and fixes prepared.</p>
-          <ul><li>All 12 agents, using built-in rules</li><li>Approved fixes, with rollback</li><li>Maintenance and password rotation</li><li>Audit log you can export</li><li>Email support</li></ul>
-          <a class="cmp" href="#agent-list">Compare agents</a>
-          <div class="pr"><b>$29</b> per month<span>for each database server</span></div>
-          <a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Starter%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Starter</a></div>
+        <h3>Core</h3>
+        <div class="in"><p class="who">For teams that want problems found and fixes prepared.</p>
+          <ul><li>All 12 specialists, using built-in rules</li><li>Approved fixes, with rollback</li><li>Maintenance and password rotation</li><li>Audit log you can export</li><li>Email support</li></ul>
+          <a class="cmp" href="#agent-list">Compare specialists</a>
+          <div class="pr"><b>$24</b> per month<span>for each database server, or $240 a year</span></div>
+          <a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Core%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Core</a></div>
       </div>
       <div class="cplan pop">
-        <h3>Growth</h3>
+        <h3>Core + AI</h3>
         <div class="in"><p class="who">For teams that also want AI to investigate.</p>
-          <ul><li>Everything in Starter</li><li>Agentic AI for nine of the agents</li><li>Hosted model, or one on your servers</li><li>Chat that looks up live evidence</li><li>Email support</li></ul>
-          <a class="cmp" href="#agent-list">Compare agents</a>
-          <div class="pr"><b>$49</b> per month<span>for each database server</span></div>
-          <a class="btn btn-white" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Growth%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Growth</a></div>
+          <ul><li>Everything in Core</li><li>Agentic AI for nine specialists</li><li>Hosted model, or one on your servers</li><li>Answers that look up live evidence</li><li>Email support</li></ul>
+          <a class="cmp" href="#agent-list">Compare specialists</a>
+          <div class="pr"><b>$44</b> per month<span>for each database server, or $440 a year</span></div>
+          <a class="btn btn-white" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Core%20AI%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Core + AI</a></div>
       </div>
       <div class="cplan">
-        <h3>Business</h3>
-        <div class="in"><p class="who">For larger teams that want monitoring and fixing together.</p>
-          <ul><li>Everything in Growth</li><li>AtyaDB Sight for the same servers</li><li>One licence key for both products</li><li>Priority support</li><li>Help with setting up</li></ul>
-          <a class="cmp" href="#agent-list">Compare agents</a>
-          <div class="pr"><b>$149</b> per month<span>for each database server</span></div>
-          <a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Business%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Business</a></div>
+        <h3>Suite</h3>
+        <div class="in"><p class="who">For teams that want monitoring and fixing together.</p>
+          <ul><li>Everything in Core + AI</li><li>AtyaDB Sight for each licensed server</li><li>One licence key for both products</li><li>Priority support</li><li>Help with setting up</li></ul>
+          <a class="cmp" href="#agent-list">Compare specialists</a>
+          <div class="pr"><b>$110</b> per month<span>for each database server, or $1,100 a year</span></div>
+          <a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Suite%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Suite</a></div>
       </div>
     </div>
     <p class="sec-sub" style="margin:26px auto 0;font-size:14.5px">If you choose a hosted AI model, you use your own account with that provider, who bills you for usage. Agentic AI does not cover MongoDB yet.</p>
@@ -194,25 +194,25 @@
 <!-- AGENT TABLE -->
 <section id="agent-list">
   <div class="wrap">
-    <h2 class="sec">All 12 agents</h2>
-    <p class="sec-sub">Every plan includes all of them. In Growth and Business, nine can also use an AI model.</p>
-    <div class="tblw" tabindex="0" role="region" aria-label="Agents"><table class="mx">
-      <thead><tr><th scope="col">Agent</th><th scope="col" class="tl">What it looks after</th><th scope="col">Starter</th><th scope="col">Growth</th><th scope="col">Business</th></tr></thead>
+    <h2 class="sec">All 12 specialists</h2>
+    <p class="sec-sub">Every plan includes all of them. In Core + AI and Suite, nine can also use an AI model.</p>
+    <div class="tblw" tabindex="0" role="region" aria-label="Specialists"><table class="mx">
+      <thead><tr><th scope="col">Specialist</th><th scope="col" class="tl">What it looks after</th><th scope="col">Core</th><th scope="col">Core + AI</th><th scope="col">Suite</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Chat Agent</th><td class="tl">Answers questions about your databases</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
-        <tr><th scope="row">DBA Lead Agent</th><td class="tl">Sends each finding to the right specialist</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
-        <tr><th scope="row">Sysadmin Agent</th><td class="tl">Replication and server settings</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
-        <tr><th scope="row">Performance Agent</th><td class="tl">Memory, disk use, and indexes that cost too much</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
-        <tr><th scope="row">Query Plan Agent</th><td class="tl">Slow statements and missing indexes</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
-        <tr><th scope="row">Security Agent</th><td class="tl">Accounts, privileges and encryption</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
-        <tr><th scope="row">Backup Agent</th><td class="tl">Whether a server could be recovered</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
-        <tr><th scope="row">Workload Profiler Agent</th><td class="tl">Sessions, locks and long transactions</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
-        <tr><th scope="row">Capacity Planning Agent</th><td class="tl">Growth, and how close you are to a limit</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
-        <tr><th scope="row">Maintenance Agent</th><td class="tl">Routine clean-up in the hours you set</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
-        <tr><th scope="row">Retention Agent</th><td class="tl">Removing data past its keep-by date</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
-        <tr><th scope="row">HA Orchestrator Agent</th><td class="tl">Switchover and replica plans</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
+        <tr><th scope="row">Ask</th><td class="tl">Answers questions about your databases</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Triage</th><td class="tl">Sends each finding to the right specialist</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Server Health</th><td class="tl">Replication and server settings</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Resource Use</th><td class="tl">Memory, disk use, and indexes that cost too much</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Query Tuning</th><td class="tl">Slow statements and missing indexes</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Access Guard</th><td class="tl">Accounts, privileges and encryption</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Recovery Check</th><td class="tl">Whether a server could be recovered</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Live Activity</th><td class="tl">Sessions, locks and long transactions</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Headroom</th><td class="tl">Growth, and how close you are to a limit</td><td>Rules</td><td>Rules + AI</td><td>Rules + AI</td></tr>
+        <tr><th scope="row">Housekeeping</th><td class="tl">Routine clean-up in the hours you set</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
+        <tr><th scope="row">Data Clean-up</th><td class="tl">Removing data past its keep-by date</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
+        <tr><th scope="row">Switchover Planner</th><td class="tl">Switchover and replica plans</td><td>Rules</td><td>Rules</td><td>Rules</td></tr>
       </tbody></table></div>
-    <p class="sec-sub" style="margin:14px auto 0;font-size:14px">MongoDB always uses the built-in rules. No agent can run a change without approval. <a href="/docs/addons.html">Read about Agentic AI</a>.</p>
+    <p class="sec-sub" style="margin:14px auto 0;font-size:14px">MongoDB always uses the built-in rules. No specialist can run a change without approval. Version 0.15.0 of the app still shows their earlier names. <a href="/docs/addons.html">Read about Agentic AI</a>.</p>
   </div>
 </section>
 
@@ -239,7 +239,7 @@
       <li>SQL Server writes the backup itself. Backups for the other engines are not ready yet.</li>
       <li>You get the plan and the commands, and your team runs them on the right servers.</li>
       <li>You get a design, a cost estimate and deployment files. Your team runs them with its own tools, such as Terraform.</li>
-      <li>Included in Growth and Business. In Starter, built-in rules do the analysis.</li>
+      <li>Included in Core + AI and Suite. In Core, built-in rules do the analysis.</li>
     </ol>
   </div>
 </section>
