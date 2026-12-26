@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pricing — AtyaDB Sight &amp; AtyaDB Control</title>
+<meta name="description" content="AtyaDB pricing. AtyaDB Sight is priced by the number of monitored instances (free for one). AtyaDB Control is priced per database server. Licences are verified offline — no phone-home." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
+<link rel="stylesheet" href="/nav.css" />
+<link rel="stylesheet" href="/site.css" />
+<style>
+  .pricing-hero{text-align:center;padding:48px 0 8px}
+  .pricing-hero .eyebrow{margin-bottom:8px}
+  .pricing-hero h1{font-size:clamp(30px,5vw,46px);color:#fff;margin:0 0 10px;letter-spacing:-.5px}
+  .pricing-hero p.lead{color:var(--muted);font-size:17px;max-width:680px;margin:0 auto}
+  .switch{display:flex;gap:12px;justify-content:center;margin:26px auto 0;max-width:720px;flex-wrap:wrap}
+  .switch button{flex:1 1 300px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px 18px;border-radius:12px;
+    border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;font-size:17px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .switch button .tag{font-weight:500;color:var(--muted);font-size:13px}
+  .switch button[aria-selected="true"]{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand);background:rgba(79,140,255,.08)}
+  .switch button[aria-selected="true"] .tag{color:#cfe0ff}
+  .pane{display:none}
+  .pane.active{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:.4}to{opacity:1}}
+  .pane > .wrap{padding-top:18px}
+  .pane h2.sec{text-align:center}
+  .pane .sec-sub{text-align:center}
+  .xnote{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:22px auto 0;max-width:820px;color:var(--muted);font-size:14.5px;text-align:center}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;margin:20px 0 10px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:20px 18px 18px;position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;top:-13px;left:18px;width:28px;height:28px;
+    border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .step h4{margin:4px 0 6px;color:#fff}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  .how{max-width:960px;margin:40px auto 0}
+  .how h2{color:#fff;text-align:center}
+  .how ul{max-width:820px;margin:14px auto 0;color:var(--muted);font-size:14.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB</a>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/sight.html">AtyaDB&nbsp;Sight</a>
+      <a href="/control.html">AtyaDB&nbsp;Control</a>
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/sight.html#features">Monitoring &amp; dashboards<small>Live health for nine engines</small></a>
+          <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
+          <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
+          <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
+          <a href="/control.html#features">Planning new databases<small>Design, cost and deployment files</small></a>
+        </div>
+      </div>
+      <a href="/pricing.html" aria-current="page">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, offline</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/releases.html">Release notes<small>What changed</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+    <details class="sn-m"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Mobile">
+      <a href="/sight.html">AtyaDB Sight</a><a href="/control.html">AtyaDB Control</a><a href="/#databases">Databases</a><a href="/pricing.html">Pricing</a><a href="/docs/">Documentation</a><a href="/docs/install.html">Install guide</a><a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    </nav></details>
+  </div>
+</div></header>
+
+<!-- HERO + PRODUCT SWITCH -->
+<section class="pricing-hero"><div class="wrap">
+  <div class="eyebrow">Pricing</div>
+  <h1>Choose your product</h1>
+  <p class="lead">Licences are verified offline — no phone-home. Prices are in US dollars, and paying for a year gives you two months free.</p>
+  <div class="switch" role="tablist" aria-label="Choose a product">
+    <button type="button" data-p="sight" role="tab" aria-selected="true" aria-controls="sight">AtyaDB Sight<span class="tag">Monitoring — priced per instance</span></button>
+    <button type="button" data-p="control" role="tab" aria-selected="false" aria-controls="control">AtyaDB Control<span class="tag">Automation — priced per database server</span></button>
+  </div>
+</div></section>
+
+<!-- SIGHT -->
+<section id="sight" class="pane active" role="tabpanel" aria-label="AtyaDB Sight pricing">
+  <div class="wrap">
+    <h2 class="sec">AtyaDB Sight: start free, then pay by the number of instances</h2>
+    <p class="sec-sub">Free for one database instance, with no time limit and no key. A paid licence key raises how many instances you can monitor.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <div class="yr">No time limit</div>
+        <ul>
+          <li><b>1 instance</b></li>
+          <li>No key required</li>
+          <li>All 9 engines</li>
+        </ul>
+        <a class="btn btn-ghost" href="/#download">Download</a>
+      </div>
+      <div class="tier">
+        <h3>Startup</h3>
+        <div class="price">$29<small>/month</small></div>
+        <div class="yr">or $290/year</div>
+        <ul>
+          <li><b>3 instances</b></li>
+          <li>All features</li>
+          <li>Email support</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:hello@atyadb.com?subject=AtyaDB%20Sight%20licence%20request%20-%20Startup&amp;body=I%27d%20like%20an%20AtyaDB%20Sight%20Startup%20licence%20%283%20instances%29.%0D%0A%0D%0ACompany%3A%20%0D%0AYour%20name%3A%20%0D%0AEmail%3A%20%0D%0ABilling%3A%20monthly%20/%20annual%20%0D%0AHub%20ID%20%28optional%2C%20from%20Settings%20%3E%20Licences%29%3A%20%0D%0A">Request licence</a>
+      </div>
+      <div class="tier pop">
+        <h3>Growth</h3>
+        <div class="price">$89<small>/month</small></div>
+        <div class="yr">or $890/year</div>
+        <ul>
+          <li><b>10 instances</b></li>
+          <li>All features</li>
+          <li>Email support</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:hello@atyadb.com?subject=AtyaDB%20Sight%20licence%20request%20-%20Growth&amp;body=I%27d%20like%20an%20AtyaDB%20Sight%20Growth%20licence%20%2810%20instances%29.%0D%0A%0D%0ACompany%3A%20%0D%0AYour%20name%3A%20%0D%0AEmail%3A%20%0D%0ABilling%3A%20monthly%20/%20annual%20%0D%0AHub%20ID%20%28optional%2C%20from%20Settings%20%3E%20Licences%29%3A%20%0D%0A">Request licence</a>
+      </div>
+      <div class="tier">
+        <h3>Business</h3>
+        <div class="price">$219<small>/month</small></div>
+        <div class="yr">or $2,190/year</div>
+        <ul>
+          <li><b>25 instances</b></li>
+          <li>All features</li>
+          <li>Priority support and onboarding help</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:hello@atyadb.com?subject=AtyaDB%20Sight%20licence%20request%20-%20Business&amp;body=I%27d%20like%20an%20AtyaDB%20Sight%20Business%20licence%20%2825%20instances%29.%0D%0A%0D%0ACompany%3A%20%0D%0AYour%20name%3A%20%0D%0AEmail%3A%20%0D%0ABilling%3A%20monthly%20/%20annual%20%0D%0AHub%20ID%20%28optional%2C%20from%20Settings%20%3E%20Licences%29%3A%20%0D%0A">Request licence</a>
+      </div>
+      <div class="tier">
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <div class="yr">Tailored to your estate</div>
+        <ul>
+          <li><b>50+ instances</b></li>
+          <li>All features</li>
+          <li>SLA, dedicated support and invoicing</li>
+        </ul>
+        <a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Sight%20Enterprise%20enquiry&amp;body=We%27re%20interested%20in%20an%20Enterprise%20licence.%0D%0A%0D%0ACompany%3A%20%0D%0AYour%20name%3A%20%0D%0AEmail%3A%20%0D%0AApprox.%20instances%3A%20%0D%0ANeed%20AtyaDB%20Control%20too%3F%20%0D%0A">Contact us</a>
+      </div>
+    </div>
+    <p class="xnote">Need 26 to 49 instances? <a href="mailto:hello@atyadb.com?subject=AtyaDB%20Sight%20quote">Ask us for a quote</a>. AtyaDB Control's <b>Suite</b> plan includes AtyaDB Sight for each licensed server — <a href="#control" data-p="control">see AtyaDB Control &rarr;</a></p>
+  </div>
+</section>
+
+<!-- CONTROL -->
+<section id="control" class="pane" role="tabpanel" aria-label="AtyaDB Control pricing">
+  <div class="wrap">
+    <h2 class="sec">AtyaDB Control: per database server</h2>
+    <p class="sec-sub">One database is free, with no time limit and no key. Pay when you add more.</p>
+    <div class="cplans">
+      <div class="cplan">
+        <h3>Core</h3>
+        <div class="in"><p class="who">For teams that want problems found and fixes prepared.</p>
+          <ul><li>All 12 specialists, using built-in rules</li><li>Approved fixes, with rollback</li><li>Maintenance and password rotation</li><li>Audit log you can export</li><li>Email support</li></ul>
+          <a class="cmp" href="/control.html#agent-list">Compare specialists</a>
+          <div class="pr"><b>$24</b> per month<span>for each database server, or $240 a year</span></div>
+          <a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Core%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Core</a></div>
+      </div>
+      <div class="cplan pop">
+        <h3>Core + AI</h3>
+        <div class="in"><p class="who">For teams that also want AI to investigate.</p>
+          <ul><li>Everything in Core</li><li>Agentic AI for nine specialists</li><li>Hosted model, or one on your servers</li><li>Answers that look up live evidence</li><li>Email support</li></ul>
+          <a class="cmp" href="/control.html#agent-list">Compare specialists</a>
+          <div class="pr"><b>$44</b> per month<span>for each database server, or $440 a year</span></div>
+          <a class="btn btn-white" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Core%20AI%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Core + AI</a></div>
+      </div>
+      <div class="cplan">
+        <h3>Suite</h3>
+        <div class="in"><p class="who">For teams that want monitoring and fixing together.</p>
+          <ul><li>Everything in Core + AI</li><li>AtyaDB Sight for each licensed server</li><li>One licence key for both products</li><li>Priority support</li><li>Help with setting up</li></ul>
+          <a class="cmp" href="/control.html#agent-list">Compare specialists</a>
+          <div class="pr"><b>$59</b> per month<span>for each database server, or $590 a year</span></div>
+          <a class="btn btn-ghost" href="mailto:hello@atyadb.com?subject=AtyaDB%20Control%20Suite%20plan&amp;body=Company%3A%20%0D%0ANumber%20of%20database%20servers%3A%20%0D%0AEngines%3A%20%0D%0A">Choose Suite</a></div>
+      </div>
+    </div>
+    <p class="xnote">If you choose a hosted AI model, you use your own account with that provider, who bills you for usage. Agentic AI does not cover MongoDB yet.</p>
+  </div>
+</section>
+
+<!-- HOW LICENSING WORKS (shared) -->
+<section class="how"><div class="wrap">
+  <h2>How licensing &amp; activation works</h2>
+  <div class="steps">
+    <div class="step"><h4>Start free</h4><p>Install and run with the free tier — AtyaDB Sight monitors one instance, AtyaDB Control manages one database server. Try it with a real database.</p></div>
+    <div class="step"><h4>Request a licence</h4><p>Pick a plan above and email us your details (for AtyaDB Sight, add your <strong>Hub ID</strong> from <em>Settings → Licences</em> if you want the key bound to one hub). We send an invoice / payment link.</p></div>
+    <div class="step"><h4>Activate your key</h4><p>You receive a signed key. In the app, go to <strong>Settings → Licences → Register key</strong>, paste it, and your allowance goes up immediately.</p></div>
+  </div>
+  <ul>
+    <li><strong>Offline &amp; private.</strong> Keys are cryptographically signed and checked by your own server without contacting us. Your data stays in your network.</li>
+    <li><strong>Add capacity any time.</strong> Register another key to raise your allowance; the app adds up all valid keys.</li>
+    <li><strong>Hub-bound keys (Sight).</strong> If you want a key tied to one hub, send the <strong>Hub ID</strong> shown on <em>Settings → Licences</em>.</li>
+    <li><strong>One key for both (Control Suite).</strong> The Suite plan licenses AtyaDB Sight for each covered server with a single key.</li>
+  </ul>
+  <p class="xnote" style="margin-top:22px">Purchasing is currently handled by request &amp; invoice; automated checkout is coming. Questions? <a href="mailto:hello@atyadb.com">hello@atyadb.com</a> · See the <a href="docs/admin.html">admin guide</a> for activation steps.</p>
+</div></section>
+
+<footer><div class="wrap">© <span id="yr"></span> AtyaDB · <a href="/">atyadb.com</a> · <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  var panes={sight:document.getElementById('sight'),control:document.getElementById('control')};
+  var btns=[].slice.call(document.querySelectorAll('.switch button'));
+  function show(p){
+    if(!panes[p])p='sight';
+    for(var k in panes){panes[k].classList.toggle('active',k===p);}
+    btns.forEach(function(b){b.setAttribute('aria-selected', String(b.dataset.p===p));});
+    if(history.replaceState)history.replaceState(null,'','#'+p);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p);});});
+  // in-page links that should flip the switch (e.g. "see AtyaDB Control →")
+  document.querySelectorAll('a[data-p]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.p);window.scrollTo({top:0,behavior:'smooth'});});
+  });
+  show((location.hash||'#sight').replace('#',''));
+  window.addEventListener('hashchange',function(){show((location.hash||'#sight').replace('#',''));});
+})();
+</script>
+</body>
+</html>
