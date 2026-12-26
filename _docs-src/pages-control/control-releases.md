@@ -1,13 +1,17 @@
 title: Release notes
 desc: What changed in recent versions of AtyaDB Control, and how to upgrade.
 
-The current version is **0.16.4**. AtyaDB Control is licensed per server — see [pricing](/pricing.html#control). Back up the data volume before upgrading, then pull the new image and recreate the container.
+The current version is **0.17.0**. AtyaDB Control is licensed per server — see [pricing](/pricing.html#control). Back up the data volume before upgrading, then pull the new image and recreate the container.
 
 ```bash
-docker pull atyadb/atyadb-control:0.16.4
+docker pull atyadb/atyadb-control:0.17.0
 ```
 
 Pin a version number in production; the `latest` tag moves with each release. See [Install and upgrade](control-install.html#upgrade) for the full steps.
+
+## 0.17.0
+
+- **Single sign-on (SSO).** Optional OpenID Connect sign-on: point AtyaDB Control at your own identity provider (Keycloak, Microsoft Entra ID, Google Workspace, Okta, or any OIDC provider) and map groups to roles. It is off until you configure it, and password sign-in keeps working alongside it as a break-glass path. Point AtyaDB Control and AtyaDB Sight at the same provider for one sign-on across both. See [Single sign-on](control-admin.html#single-sign-on-sso).
 
 ## 0.16.4
 

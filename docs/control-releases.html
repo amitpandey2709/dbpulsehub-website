@@ -70,10 +70,14 @@
 <main class="doc">
 <div class="bc"><a href="./">Docs</a> / AtyaDB Control / Reference</div>
 <h1>Release notes</h1>
-<p>The current version is <strong>0.16.4</strong>. AtyaDB Control is licensed per server — see <a href="/pricing.html#control">pricing</a>. Back up the data volume before upgrading, then pull the new image and recreate the container.</p>
-<pre><code class="language-bash">docker pull atyadb/atyadb-control:0.16.4
+<p>The current version is <strong>0.17.0</strong>. AtyaDB Control is licensed per server — see <a href="/pricing.html#control">pricing</a>. Back up the data volume before upgrading, then pull the new image and recreate the container.</p>
+<pre><code class="language-bash">docker pull atyadb/atyadb-control:0.17.0
 </code></pre>
 <p>Pin a version number in production; the <code>latest</code> tag moves with each release. See <a href="control-install.html#upgrade">Install and upgrade</a> for the full steps.</p>
+<h2 id="0170">0.17.0</h2>
+<ul>
+<li><strong>Single sign-on (SSO).</strong> Optional OpenID Connect sign-on: point AtyaDB Control at your own identity provider (Keycloak, Microsoft Entra ID, Google Workspace, Okta, or any OIDC provider) and map groups to roles. It is off until you configure it, and password sign-in keeps working alongside it as a break-glass path. Point AtyaDB Control and AtyaDB Sight at the same provider for one sign-on across both. See <a href="control-admin.html#single-sign-on-sso">Single sign-on</a>.</li>
+</ul>
 <h2 id="0164">0.16.4</h2>
 <ul>
 <li><strong>PostgreSQL failover and switchover.</strong> Live-tested on PostgreSQL 16 and 17. A failover never leaves two primaries, and the rejoin of the old primary is driven with <code>pg_rewind</code> (data checksums or <code>wal_log_hints</code>), with a <code>pg_basebackup</code> fallback.</li>
@@ -103,7 +107,7 @@
 </ul>
 <nav class="pager" aria-label="Pages"><a class="pv" href="control-api.html"><small>Previous</small>API and automation</a><a class="nx" href="control-faq.html"><small>Next</small>FAQ</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#0164">0.16.4</a><a href="#0163">0.16.3</a><a href="#0162">0.16.2</a><a href="#0161">0.16.1</a><a href="#0160">0.16.0</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#0170">0.17.0</a><a href="#0164">0.16.4</a><a href="#0163">0.16.3</a><a href="#0162">0.16.2</a><a href="#0161">0.16.1</a><a href="#0160">0.16.0</a></nav>
 </div>
 <footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
