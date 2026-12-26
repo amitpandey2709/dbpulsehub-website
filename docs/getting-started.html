@@ -55,11 +55,12 @@
 
 <div class="dl">
 <aside class="ds">
-<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" data-scope="sight">
 <div id="hits" hidden></div>
 <button id="menu" type="button" aria-expanded="false">Browse the docs</button>
 <nav id="tree" aria-label="Documentation">
-<details open><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html" class=on aria-current=page>Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<a class="tree-switch" href="control.html">AtyaDB Control docs &rarr;</a>
+<details open><summary>Getting started</summary><a href="introduction.html">Introduction</a><a href="getting-started.html" class=on aria-current=page>Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
 <details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
 <details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
 <details><summary>Using AtyaDB Sight</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
@@ -68,7 +69,7 @@
 </nav>
 </aside>
 <main class="doc">
-<div class="bc"><a href="./">Docs</a> / Getting started</div>
+<div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Getting started</div>
 <h1>Quickstart</h1>
 <p>This guide gets you from nothing to one monitored database. It suits a trial on your own machine or a small VM. For a company-wide set-up behind HTTPS, follow <a href="deployment.html">Production deployment</a>.</p>
 <h2 id="before-you-start">Before you start</h2>
@@ -120,7 +121,7 @@ GRANT pg_monitor TO dbpulse;
 <li><a href="alerts.html">Set up notifications</a> so problems reach your team.</li>
 <li><a href="licensing.html">Add a licence key</a> if you want to monitor more than one instance.</li>
 </ul>
-<nav class="pager" aria-label="Pages"><a class="pv" href="./"><small>Previous</small>Introduction</a><a class="nx" href="architecture.html"><small>Next</small>Architecture</a></nav>
+<nav class="pager" aria-label="Pages"><a class="pv" href="introduction.html"><small>Previous</small>Introduction</a><a class="nx" href="architecture.html"><small>Next</small>Architecture</a></nav>
 </main>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#before-you-start">Before you start</a><a href="#1-run-the-hub">1. Run the hub</a><a href="#2-read-the-setup-token">2. Read the setup token</a><a href="#3-create-the-first-admin">3. Create the first admin</a><a href="#4-create-a-monitoring-login-on-the-database">4. Create a monitoring login on the database</a><a href="#5-add-the-database">5. Add the database</a><a href="#next-steps">Next steps</a></nav>
 </div>

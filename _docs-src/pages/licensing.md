@@ -11,7 +11,7 @@ The hub monitors **one instance for free**, with every feature and no time limit
 | Business | 25 |
 | Enterprise | 50 or more |
 
-The number is the plan's total: with a Startup key the hub monitors three instances, not three more than the free one. Prices are on the [Pricing](/#pricing) page.
+The number is the plan's total: with a Startup key the hub monitors three instances, not three more than the free one. Prices are on the [Pricing](/pricing.html) page.
 
 Keys issued before version 6.7.10 still add to the two instances that were free at the time.
 

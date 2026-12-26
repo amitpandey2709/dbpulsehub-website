@@ -83,9 +83,9 @@
         <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
         <div class="sn-drop">
           <a href="/docs/">Documentation<small>Guides and reference</small></a>
-          <a href="/docs/install-windows.html#control">Control install guide<small>Docker on Windows and Linux</small></a>
+          <a href="/docs/control-install.html">Control install guide<small>Docker on Windows and Linux</small></a>
           <a href="/#download">Downloads<small>Get the latest release</small></a>
-          <a href="/docs/releases-control.html">Control release notes<small>What changed</small></a>
+          <a href="/docs/control-releases.html">Control release notes<small>What changed</small></a>
           <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
         </div>
       </div>
@@ -108,7 +108,7 @@
   <div class="actions">
     <a class="alt" href="downloads.html">AtyaDB Sight downloads &rarr;</a>
     <a href="https://hub.docker.com/r/atyadb/atyadb-control" target="_blank" rel="noopener">Docker Hub</a>
-    <a href="docs/install-windows.html#control">Windows install guide</a>
+    <a href="docs/control-install.html">Windows install guide</a>
     <a href="docs/install-offline.html">Air-gapped bundle</a>
     <a href="#platforms">Supported platforms</a>
   </div>
@@ -188,13 +188,13 @@ function copyPull(id, b){ try{ navigator.clipboard.writeText(document.getElement
 
 /* ---- release data (dates from the product release commits) --------------- */
 var RELEASES = [
-  {date:'2026-12-26', version:'0.16.4', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0164'},
-  {date:'2026-12-26', version:'0.16.4', platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install-control.ps1', download:true}, notes:'docs/releases-control.html#0164'},
-  {date:'2026-12-26', version:'0.16.4', platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install-control.sh', download:true},  notes:'docs/releases-control.html#0164'},
-  {date:'2026-12-25', version:'0.16.3', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0163'},
-  {date:'2026-12-25', version:'0.16.2', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0162'},
-  {date:'2026-12-25', version:'0.16.1', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0161'},
-  {date:'2026-12-25', version:'0.16.0', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0160'}
+  {date:'2026-12-26', version:'0.16.4', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0164'},
+  {date:'2026-12-26', version:'0.16.4', platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install-control.ps1', download:true}, notes:'docs/control-releases.html#0164'},
+  {date:'2026-12-26', version:'0.16.4', platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install-control.sh', download:true},  notes:'docs/control-releases.html#0164'},
+  {date:'2026-12-25', version:'0.16.3', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0163'},
+  {date:'2026-12-25', version:'0.16.2', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0162'},
+  {date:'2026-12-25', version:'0.16.1', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0161'},
+  {date:'2026-12-25', version:'0.16.0', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/control-releases.html#0160'}
 ];
 var PILL = {'Container image':'img','Installer script':'scr'};
 

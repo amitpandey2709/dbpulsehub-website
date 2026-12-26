@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI | AtyaDB Control docs</title>
+<meta name="description" content="The optional Agentic AI add-on lets nine specialists use a language model to investigate, with the model hosted by you or a provider, and controls over what leaves your network.">
+<link rel="canonical" href="https://atyadb.com/docs/control-ai.html">
+<meta property="og:title" content="Agentic AI | AtyaDB Control docs">
+<meta property="og:description" content="The optional Agentic AI add-on lets nine specialists use a language model to investigate, with the model hosted by you or a provider, and controls over what leaves your network.">
+<meta property="og:url" content="https://atyadb.com/docs/control-ai.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB</a>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/sight.html">AtyaDB&nbsp;Sight</a>
+      <a href="/control.html">AtyaDB&nbsp;Control</a>
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/sight.html#features">Monitoring &amp; dashboards<small>Live health for nine engines</small></a>
+          <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
+          <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
+          <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
+          <a href="/control.html#features">Planning new databases<small>Design, cost and deployment files</small></a>
+        </div>
+      </div>
+      <a href="/pricing.html">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, offline</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/releases.html">Release notes<small>What changed</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+    <details class="sn-m"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Mobile">
+      <a href="/sight.html">AtyaDB Sight</a><a href="/control.html">AtyaDB Control</a><a href="/#databases">Databases</a><a href="/pricing.html">Pricing</a><a href="/docs/">Documentation</a><a href="/docs/install.html">Install guide</a><a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    </nav></details>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" data-scope="control">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<a class="tree-switch" href="introduction.html">&larr; AtyaDB Sight docs</a>
+<details><summary>Getting started</summary><a href="control.html">Overview</a><a href="control-quickstart.html">Quickstart</a><a href="control-architecture.html">How it works</a></details>
+<details open><summary>Operating your databases</summary><a href="control-findings.html">Findings and investigations</a><a href="control-fixes.html">Fixes, approvals and rollback</a><a href="control-specialists.html">The specialists</a><a href="control-ai.html" class=on aria-current=page>Agentic AI</a><a href="control-maintenance.html">Maintenance, clean-up and passwords</a><a href="control-backups.html">Backups and restore drills</a><a href="control-failover.html">Failover and switchovers</a></details>
+<details><summary>Provisioning</summary><a href="control-provisioning.html">Design a new database</a></details>
+<details><summary>Administration</summary><a href="control-install.html">Install and upgrade</a><a href="control-admin.html">Users, roles and approvals</a><a href="control-licensing.html">Licences and plans</a><a href="control-api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="control-releases.html">Release notes</a><a href="control-faq.html">FAQ</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / AtyaDB Control / Operating your databases</div>
+<h1>Agentic AI</h1>
+<p><strong>Agentic AI</strong> is an optional part of AtyaDB Control, included in the <strong>Core + AI</strong> and <strong>Suite</strong> plans. It lets a language model investigate findings and draft proposals. Without it, AtyaDB Control uses built-in rules and the same approval steps.</p>
+<h2 id="what-it-changes">What it changes</h2>
+<ul>
+<li><strong>Nine specialists</strong> can use the model (see <a href="control-specialists.html">The specialists</a>). The others, and all of MongoDB, always use built-in rules.</li>
+<li>Answers look up <strong>live evidence</strong> from your databases rather than guessing.</li>
+<li>The approval, risk and rollback rules are unchanged — AI drafts, people still approve.</li>
+</ul>
+<h2 id="choosing-a-model">Choosing a model</h2>
+<p>You choose the provider:</p>
+<ul>
+<li>A <strong>hosted service</strong>, using your own account with that provider, who bills you for usage.</li>
+<li>A model on <strong>your own servers</strong>, through Ollama, vLLM or a similar tool.</li>
+</ul>
+<p>You enter the API key in the app; it is stored <strong>encrypted at rest</strong>. An admin can switch the add-on off at any time.</p>
+<h2 id="what-is-sent">What is sent</h2>
+<div class="admonition warning">
+<p class="admonition-title">Know what leaves your network</p>
+<p>With a hosted provider, issue details, query text and matching runbook passages leave your network. Literal <strong>values are removed from query text first</strong>, and you can stop query text being sent. You can also keep any runbook away from the AI. If you run the model on your own servers, nothing leaves them.</p>
+</div>
+<h2 id="billing">Billing</h2>
+<p>Agentic AI usage with a hosted provider is billed by that provider, on your own account. The AtyaDB Control licence covers the feature; it does not cover model usage.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="control-specialists.html"><small>Previous</small>The specialists</a><a class="nx" href="control-maintenance.html"><small>Next</small>Maintenance, clean-up and passwords</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-it-changes">What it changes</a><a href="#choosing-a-model">Choosing a model</a><a href="#what-is-sent">What is sent</a><a href="#billing">Billing</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

@@ -16,7 +16,7 @@ Pin a version number in production. The `latest` tag moves with each release.
 
 ## 6.7.10
 
-- New plans: Free, Startup, Growth, Business and Enterprise. See [Pricing](/#pricing).
+- New plans: Free, Startup, Growth, Business and Enterprise. See [Pricing](/pricing.html).
 - The free allowance is now one instance. Hubs that used two free instances keep monitoring both, but need a key to add more.
 - The number of instances in a plan is its total. Keys issued earlier allow exactly as many instances as before.
 

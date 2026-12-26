@@ -55,11 +55,12 @@
 
 <div class="dl">
 <aside class="ds">
-<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" data-scope="sight">
 <div id="hits" hidden></div>
 <button id="menu" type="button" aria-expanded="false">Browse the docs</button>
 <nav id="tree" aria-label="Documentation">
-<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<a class="tree-switch" href="control.html">AtyaDB Control docs &rarr;</a>
+<details><summary>Getting started</summary><a href="introduction.html">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
 <details><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html">Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
 <details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
 <details open><summary>Using AtyaDB Sight</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html" class=on aria-current=page>Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
@@ -68,7 +69,7 @@
 </nav>
 </aside>
 <main class="doc">
-<div class="bc"><a href="./">Docs</a> / Using AtyaDB Sight</div>
+<div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Using AtyaDB Sight</div>
 <h1>Security and compliance</h1>
 <p>A security scan checks each instance's accounts, privileges, encryption, auditing and hardening. It runs every day by default and has its own score, separate from health.</p>
 <figure><a href="img/security.webp"><img src="img/security.webp" alt="Security overview" loading="lazy" width="1212" height="816" ></a><figcaption>Security overview</figcaption></figure>

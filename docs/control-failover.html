@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failover and switchovers | AtyaDB Control docs</title>
+<meta name="description" content="Planned switchovers and emergency failovers that check prerequisites first, never leave two primaries, and pause for the steps your team does on the servers.">
+<link rel="canonical" href="https://atyadb.com/docs/control-failover.html">
+<meta property="og:title" content="Failover and switchovers | AtyaDB Control docs">
+<meta property="og:description" content="Planned switchovers and emergency failovers that check prerequisites first, never leave two primaries, and pause for the steps your team does on the servers.">
+<meta property="og:url" content="https://atyadb.com/docs/control-failover.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB</a>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/sight.html">AtyaDB&nbsp;Sight</a>
+      <a href="/control.html">AtyaDB&nbsp;Control</a>
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/sight.html#features">Monitoring &amp; dashboards<small>Live health for nine engines</small></a>
+          <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
+          <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
+          <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
+          <a href="/control.html#features">Planning new databases<small>Design, cost and deployment files</small></a>
+        </div>
+      </div>
+      <a href="/pricing.html">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, offline</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/releases.html">Release notes<small>What changed</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+    <details class="sn-m"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Mobile">
+      <a href="/sight.html">AtyaDB Sight</a><a href="/control.html">AtyaDB Control</a><a href="/#databases">Databases</a><a href="/pricing.html">Pricing</a><a href="/docs/">Documentation</a><a href="/docs/install.html">Install guide</a><a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    </nav></details>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" data-scope="control">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<a class="tree-switch" href="introduction.html">&larr; AtyaDB Sight docs</a>
+<details><summary>Getting started</summary><a href="control.html">Overview</a><a href="control-quickstart.html">Quickstart</a><a href="control-architecture.html">How it works</a></details>
+<details open><summary>Operating your databases</summary><a href="control-findings.html">Findings and investigations</a><a href="control-fixes.html">Fixes, approvals and rollback</a><a href="control-specialists.html">The specialists</a><a href="control-ai.html">Agentic AI</a><a href="control-maintenance.html">Maintenance, clean-up and passwords</a><a href="control-backups.html">Backups and restore drills</a><a href="control-failover.html" class=on aria-current=page>Failover and switchovers</a></details>
+<details><summary>Provisioning</summary><a href="control-provisioning.html">Design a new database</a></details>
+<details><summary>Administration</summary><a href="control-install.html">Install and upgrade</a><a href="control-admin.html">Users, roles and approvals</a><a href="control-licensing.html">Licences and plans</a><a href="control-api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="control-releases.html">Release notes</a><a href="control-faq.html">FAQ</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / AtyaDB Control / Operating your databases</div>
+<h1>Failover and switchovers</h1>
+<p>AtyaDB Control can move the primary role between servers — a planned <strong>switchover</strong>, or an emergency <strong>failover</strong>. Both check before they act, and both need two approvals.</p>
+<h2 id="planned-switchovers">Planned switchovers</h2>
+<p>A switchover moves the primary role on purpose, with no data loss.</p>
+<ul>
+<li><strong>It compares before it moves.</strong> On MySQL and MariaDB, a switchover stops if a replica holds transactions or databases the primary does not have.</li>
+<li><strong>It waits for your team.</strong> It pauses at each step you do on the servers and continues when you confirm.</li>
+<li><strong>You can stop part-way.</strong> Cancel a paused operation and see what was already done and what to check.</li>
+</ul>
+<p>Planned switchovers were tested on real <strong>MySQL 8.4</strong> and <strong>MariaDB 11.8</strong> servers.</p>
+<h2 id="emergency-failover">Emergency failover</h2>
+<p>A failover promotes a replica when the primary is lost.</p>
+<ul>
+<li>It <strong>never leaves two primaries</strong>, and never drops changes a replica already received: it waits for the old primary to be off or read-only and for received changes to be applied.</li>
+<li>On <strong>PostgreSQL</strong>, the rejoin of the old primary is driven with <code>pg_rewind</code> (using data checksums or <code>wal_log_hints</code>), with a <code>pg_basebackup</code> fallback.</li>
+</ul>
+<p>Emergency failover is live-tested on <strong>MariaDB 11.8</strong>, <strong>MySQL 8.4</strong> and <strong>PostgreSQL 16 and 17</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">PostgreSQL clusters without AtyaDB Sight</p>
+<p>AtyaDB Control recognises a PostgreSQL cluster from its own scans of the registered primary and replicas — you do not need AtyaDB Sight for failover to work.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Try it on a test system first</p>
+<p>After two approvals, AtyaDB Control runs the steps it can and pauses for the ones your team does on the servers. Try switchovers and emergency failovers on a test system before you rely on them in production.</p>
+</div>
+<nav class="pager" aria-label="Pages"><a class="pv" href="control-backups.html"><small>Previous</small>Backups and restore drills</a><a class="nx" href="control-provisioning.html"><small>Next</small>Design a new database</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#planned-switchovers">Planned switchovers</a><a href="#emergency-failover">Emergency failover</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

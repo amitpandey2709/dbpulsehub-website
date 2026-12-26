@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install on Windows | AtyaDB docs</title>
-<meta name="description" content="Install AtyaDB Sight and AtyaDB Control on Windows with Docker Desktop and the PowerShell installers.">
+<title>Install on Windows | AtyaDB Sight docs</title>
+<meta name="description" content="Install AtyaDB Sight on Windows with Docker Desktop and the PowerShell installer.">
 <link rel="canonical" href="https://atyadb.com/docs/install-windows.html">
-<meta property="og:title" content="Install on Windows | AtyaDB docs">
-<meta property="og:description" content="Install AtyaDB Sight and AtyaDB Control on Windows with Docker Desktop and the PowerShell installers.">
+<meta property="og:title" content="Install on Windows | AtyaDB Sight docs">
+<meta property="og:description" content="Install AtyaDB Sight on Windows with Docker Desktop and the PowerShell installer.">
 <meta property="og:url" content="https://atyadb.com/docs/install-windows.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
 <link rel="stylesheet" href="docs.css?v=2">
@@ -55,11 +55,12 @@
 
 <div class="dl">
 <aside class="ds">
-<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" data-scope="sight">
 <div id="hits" hidden></div>
 <button id="menu" type="button" aria-expanded="false">Browse the docs</button>
 <nav id="tree" aria-label="Documentation">
-<details><summary>Getting started</summary><a href="./">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
+<a class="tree-switch" href="control.html">AtyaDB Control docs &rarr;</a>
+<details><summary>Getting started</summary><a href="introduction.html">Introduction</a><a href="getting-started.html">Quickstart</a><a href="architecture.html">Architecture</a><a href="cookbook.html">Cookbook</a></details>
 <details open><summary>Installation</summary><a href="install.html">Overview</a><a href="install-linux.html">Linux</a><a href="install-windows.html" class=on aria-current=page>Windows</a><a href="install-kubernetes.html">Kubernetes</a><a href="install-offline.html">Offline install</a><a href="deployment.html">Production deployment</a><a href="operations.html">Operate and upgrade</a><a href="configuration.html">Configuration</a></details>
 <details><summary>Monitored databases</summary><a href="databases.html">Connect a database</a><a href="postgresql.html">PostgreSQL</a><a href="mysql.html">MySQL and MariaDB</a><a href="mongodb.html">MongoDB</a><a href="redis.html">Redis and Valkey</a><a href="sqlserver.html">SQL Server</a><a href="oracle.html">Oracle</a><a href="cockroachdb.html">CockroachDB</a><a href="clickhouse.html">ClickHouse</a><a href="cloud.html">Cloud databases</a></details>
 <details><summary>Using AtyaDB Sight</summary><a href="using.html">Find your way around</a><a href="activity.html">Activity and blocking</a><a href="query-performance.html">Query performance</a><a href="events.html">Events and schema changes</a><a href="health.html">Health and recommendations</a><a href="alerts.html">Alerts and notifications</a><a href="security.html">Security and compliance</a><a href="ha-dr.html">High availability and DR</a><a href="backups.html">Backups</a></details>
@@ -68,40 +69,15 @@
 </nav>
 </aside>
 <main class="doc">
-<div class="bc"><a href="./">Docs</a> / Installation</div>
+<div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Installation</div>
 <h1>Install on Windows</h1>
-<p>Both AtyaDB products run as a single Docker container on Windows, through <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a>, and nothing is installed on your database servers. This page covers <a href="#supported-platforms">AtyaDB&nbsp;Sight</a> (the monitoring hub, on port 8080) first, then <a href="#control">AtyaDB&nbsp;Control</a> (automation, on port 8090).</p>
-<p>The steps below install <strong>AtyaDB Sight</strong>, which reaches your databases with a read-only user. For the automation product, skip to <a href="#control">AtyaDB Control on Windows</a>.</p>
-
-<h2 id="supported-platforms">Check supported platforms</h2>
-<p>AtyaDB Sight is supported on 64-bit Windows that can run Docker Desktop:</p>
-<ul>
-<li>Windows 11, and Windows 10 64-bit (version 22H2 or newer)</li>
-<li>Windows Server 2022 and 2019 (meeting the Docker Desktop / Docker Engine requirements)</li>
-</ul>
-<p>The hub image itself is Linux x86-64; Docker Desktop runs it through the WSL&nbsp;2 backend. For a hub that must run around the clock, a <a href="install-linux.html">Linux server</a> is the better host — see <a href="#good-to-know">Good to know</a>.</p>
-
-<h2 id="prerequisites">Pre-requisites</h2>
-<ul>
-<li><strong>Docker Desktop</strong>, running with Linux containers (its default) and the WSL&nbsp;2 backend. Follow Docker's <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Windows install guide</a> first.</li>
-<li>About <strong>2&nbsp;GB of free memory</strong> for the hub container, and roughly 1&nbsp;GB of disk for the image and its data volume.</li>
-<li><strong>Port 8080</strong> free on the host (pick another with <code>-Port</code> if it is taken).</li>
-<li>Outbound network access from this machine to the databases you want to monitor.</li>
-<li>Windows PowerShell 5.1 or PowerShell 7, to run the installer script.</li>
-</ul>
-
-<h2 id="download">Download the latest version</h2>
-<p>Get the PowerShell installer from the <a href="/downloads.html">downloads page</a>, or fetch it directly:</p>
+<p>You need <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a>, running with Linux containers, which is its default.</p>
+<h2 id="use-the-installer-script">Use the installer script</h2>
 <pre><code class="language-powershell">Invoke-WebRequest https://atyadb.com/dl/install.ps1 -OutFile install.ps1
-</code></pre>
-<p>The script pulls the current image (<code>atyadb/atyadb-sight:6.8.0</code>). To install a specific version, pass <code>-Tag</code> (see the options below).</p>
-
-<h2 id="run-the-installer">Run the installer</h2>
-<p>Read the script first, then install:</p>
-<pre><code class="language-powershell">notepad install.ps1        # read it before you run it
+notepad install.ps1        # read it before you run it
 powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 </code></pre>
-<p>The script is not code-signed, so Windows SmartScreen or your execution policy may flag it — that is why you read it first and run it with <code>-ExecutionPolicy Bypass</code>. It then pulls the image, starts the hub, waits until it is healthy, and prints the address and the setup token.</p>
+<p>The script pulls the image, starts the hub, waits until it is healthy, then prints the address and the setup token.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -139,64 +115,22 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 </tbody>
 </table></div>
 <p>If port 8080 is taken, choose another: <code>.\install.ps1 install -Port 9000</code>.</p>
-<h3 id="use-docker-directly">Or use Docker directly</h3>
-<p>If you would rather not use the script, run the image yourself:</p>
+<h2 id="use-docker-directly">Use Docker directly</h2>
 <pre><code class="language-powershell">docker run -d --name dbpulse-hub -p 8080:8080 -v dbpulse-data:/data --restart unless-stopped atyadb/atyadb-sight:6.8.0
 docker exec dbpulse-hub cat /data/first-admin-token.txt
 </code></pre>
-
-<h2 id="check-running">Check the container is running</h2>
-<p>Confirm the hub is up and healthy — the Docker equivalent of checking a Windows service:</p>
-<pre><code class="language-powershell">docker ps --filter name=dbpulse-hub
-</code></pre>
-<p>The <code>STATUS</code> column should read <code>Up &hellip; (healthy)</code>. You can also watch it in the Docker Desktop <strong>Containers</strong> tab. If it is not healthy, read the logs with <code>docker logs dbpulse-hub</code>.</p>
-
-<h2 id="connect-ui">Connecting to the AtyaDB Sight UI</h2>
-<p>Once the container is healthy, open <strong>http://localhost:8080</strong> in a modern browser. On the first visit, create your administrator account using the setup token the installer printed — or read it at any time with:</p>
-<pre><code class="language-powershell">docker exec dbpulse-hub cat /data/first-admin-token.txt
-</code></pre>
-<p>To monitor a database on this same Windows machine, enter <code>host.docker.internal</code> as its host. Then follow <a href="databases.html">Connect a database</a>.</p>
-
 <h2 id="good-to-know">Good to know</h2>
 <ul>
-<li>Docker Desktop normally starts when you sign in to Windows, and the hub restarts with it (<code>--restart unless-stopped</code>). For a hub that must always run, unattended, use a <a href="install-linux.html">Linux server</a>.</li>
-<li>For production — HTTPS behind a reverse proxy, and hardening — follow the <a href="deployment.html">production deployment guide</a>.</li>
+<li>To monitor a database on the same Windows machine, enter <code>host.docker.internal</code> as its host.</li>
+<li>Docker Desktop normally starts when you sign in to Windows. For a hub that must always run, use a Linux server.</li>
 </ul>
-
-<h2 id="uninstall">Uninstalling</h2>
+<h2 id="remove-the-hub">Remove the hub</h2>
 <pre><code class="language-powershell">.\install.ps1 uninstall
 </code></pre>
-<p>This stops and removes the container but <strong>keeps your data volume</strong>. To delete the collected data for good: <code>docker volume rm dbpulse-data</code>.</p>
-
-<h2 id="control">AtyaDB Control on Windows</h2>
-<p><strong>AtyaDB Control</strong> is the automation product — it scans, analyses and fixes problems with approvals, and handles provisioning, backups and failover. It is <a href="/pricing.html#control">licensed per server</a>, runs as its own container on <strong>port 8090</strong>, and reaches your databases with an executor login. The <a href="#prerequisites">pre-requisites</a> above (Docker Desktop with the WSL&nbsp;2 backend) are the same; only the port, image and first-run step differ.</p>
-
-<h3 id="control-download">Download and run</h3>
-<p>Get the Control installer from the <a href="/downloads.html">downloads page</a>, or fetch it directly, then install:</p>
-<pre><code class="language-powershell">Invoke-WebRequest https://atyadb.com/dl/install-control.ps1 -OutFile install-control.ps1
-notepad install-control.ps1        # read it before you run it
-powershell -ExecutionPolicy Bypass -File .\install-control.ps1 install
-</code></pre>
-<p>It pulls <code>atyadb/atyadb-control:0.16.4</code>, starts the container, waits until it is healthy, and prints the address and the one-time <strong>setup code</strong>. The options mirror the Sight installer (<code>-Port</code>, <code>-Tag</code>, <code>-Name</code>, <code>-Registry</code>, <code>-Offline</code>); the defaults are port 8090, name <code>atyadb-control</code>, volume <code>atyadb-control-data</code>. Or run it with Docker directly:</p>
-<pre><code class="language-powershell">docker run -d --name atyadb-control -p 8090:8090 -v atyadb-control-data:/data --restart unless-stopped atyadb/atyadb-control:0.16.4
-</code></pre>
-
-<h3 id="control-check">Check it is running and sign in</h3>
-<pre><code class="language-powershell">docker ps --filter name=atyadb-control
-</code></pre>
-<p>When the <code>STATUS</code> reads <code>Up &hellip; (healthy)</code>, open <strong>http://localhost:8090</strong>. On the first visit, create your administrator with the one-time setup code — the installer printed it, or generate one with:</p>
-<pre><code class="language-powershell">docker exec atyadb-control python -m app.auth setup-code
-</code></pre>
-<p>After signing in, add your licence key under <strong>Settings</strong>, then register a database with an executor login. High-risk operations such as a failover require two distinct approvers by design.</p>
-
-<h3 id="uninstall-control">Uninstall AtyaDB Control</h3>
-<pre><code class="language-powershell">.\install-control.ps1 uninstall
-</code></pre>
-<p>This keeps the data volume. To delete it for good: <code>docker volume rm atyadb-control-data</code>.</p>
-
+<p>The data volume is kept. <code>docker volume rm dbpulse-data</code> deletes it for good.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="install-linux.html"><small>Previous</small>Linux</a><a class="nx" href="install-kubernetes.html"><small>Next</small>Kubernetes</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#supported-platforms">Supported platforms</a><a href="#prerequisites">Pre-requisites</a><a href="#download">Download</a><a href="#run-the-installer">Run the installer</a><a href="#check-running">Check it is running</a><a href="#connect-ui">Connecting to the UI</a><a href="#good-to-know">Good to know</a><a href="#uninstall">Uninstalling</a><a href="#control"><strong>AtyaDB Control</strong></a><a href="#control-download">Download and run</a><a href="#control-check">Check &amp; sign in</a><a href="#uninstall-control">Uninstall Control</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#use-the-installer-script">Use the installer script</a><a href="#use-docker-directly">Use Docker directly</a><a href="#good-to-know">Good to know</a><a href="#remove-the-hub">Remove the hub</a></nav>
 </div>
 <footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
