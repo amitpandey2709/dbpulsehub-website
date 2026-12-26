@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | AtyaDB Control docs</title>
+<meta name="description" content="Common questions about AtyaDB Control — whether it changes databases on its own, what is sent to AI, whether you need AtyaDB Sight, and what public preview means.">
+<link rel="canonical" href="https://atyadb.com/docs/control-faq.html">
+<meta property="og:title" content="FAQ | AtyaDB Control docs">
+<meta property="og:description" content="Common questions about AtyaDB Control — whether it changes databases on its own, what is sent to AI, whether you need AtyaDB Sight, and what public preview means.">
+<meta property="og:url" content="https://atyadb.com/docs/control-faq.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB</a>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/sight.html">AtyaDB&nbsp;Sight</a>
+      <a href="/control.html">AtyaDB&nbsp;Control</a>
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/sight.html#features">Monitoring &amp; dashboards<small>Live health for nine engines</small></a>
+          <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
+          <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
+          <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
+          <a href="/control.html#features">Planning new databases<small>Design, cost and deployment files</small></a>
+        </div>
+      </div>
+      <a href="/pricing.html">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, offline</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/releases.html">Release notes<small>What changed</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+    <details class="sn-m"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Mobile">
+      <a href="/sight.html">AtyaDB Sight</a><a href="/control.html">AtyaDB Control</a><a href="/#databases">Databases</a><a href="/pricing.html">Pricing</a><a href="/docs/">Documentation</a><a href="/docs/install.html">Install guide</a><a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    </nav></details>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" data-scope="control">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<a class="tree-switch" href="introduction.html">&larr; AtyaDB Sight docs</a>
+<details><summary>Getting started</summary><a href="control.html">Overview</a><a href="control-quickstart.html">Quickstart</a><a href="control-architecture.html">How it works</a></details>
+<details><summary>Operating your databases</summary><a href="control-findings.html">Findings and investigations</a><a href="control-fixes.html">Fixes, approvals and rollback</a><a href="control-specialists.html">The specialists</a><a href="control-ai.html">Agentic AI</a><a href="control-maintenance.html">Maintenance, clean-up and passwords</a><a href="control-backups.html">Backups and restore drills</a><a href="control-failover.html">Failover and switchovers</a></details>
+<details><summary>Provisioning</summary><a href="control-provisioning.html">Design a new database</a></details>
+<details><summary>Administration</summary><a href="control-install.html">Install and upgrade</a><a href="control-admin.html">Users, roles and approvals</a><a href="control-licensing.html">Licences and plans</a><a href="control-api.html">API and automation</a></details>
+<details open><summary>Reference</summary><a href="control-releases.html">Release notes</a><a href="control-faq.html" class=on aria-current=page>FAQ</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / AtyaDB Control / Reference</div>
+<h1>FAQ</h1>
+<h2 id="can-it-change-a-database-without-asking">Can it change a database without asking?</h2>
+<p>Not by default. Every server starts read-only. If you allow changes, each one needs approval from people or from a <a href="control-fixes.html#policies">policy</a> you wrote. Policies cannot cover high-risk changes, and some actions — dropping a database, or deleting every row in a table — are never allowed by anyone.</p>
+<h2 id="is-my-data-sent-to-an-ai-model">Is my data sent to an AI model?</h2>
+<p>Only if you switch on <a href="control-ai.html">Agentic AI</a> and choose a hosted model. In that case, issue details, query text and matching runbook passages leave your network. Values are removed from query text first. You can stop query text being sent, and keep any runbook away from the AI. If you run the model on your own servers, nothing leaves them.</p>
+<h2 id="do-i-need-atyadb-sight-as-well">Do I need AtyaDB Sight as well?</h2>
+<p>No. AtyaDB Control does its own scans. Linking the two brings in the servers and findings you already have in <a href="/sight.html">AtyaDB Sight</a>, and the Suite plan licenses Sight for each covered server.</p>
+<h2 id="what-does-public-preview-mean">What does public preview mean?</h2>
+<p>You can use it today, but some features are still being finished. Scans, backups, and planned switchovers on MySQL and MariaDB have been tested on real servers. Many other changes have mostly been tested on simulated ones, so try them on a test database first.</p>
+<h2 id="how-do-people-sign-in">How do people sign in?</h2>
+<p>Each person has their own username and password, and one of four <a href="control-admin.html">roles</a>. An administrator adds people and can switch an account off. Single sign-on (SSO) is not built in yet. If people reach it over a network, put it behind HTTPS.</p>
+<h2 id="what-happens-if-it-restarts-in-the-middle-of-something">What happens if it restarts in the middle of something?</h2>
+<p>Work is saved before it starts. Scans, investigations and backups start again. A change that was cut off is never repeated by itself: it tells you how far it got, so a person can check and decide.</p>
+<h2 id="which-databases-does-it-support">Which databases does it support?</h2>
+<p>PostgreSQL, MySQL, MariaDB, SQL Server and MongoDB. Some features vary by engine — <a href="control-provisioning.html">provisioning</a> covers PostgreSQL, MySQL and MariaDB, and MongoDB always uses the built-in rules. See the <a href="control.html">overview</a> for the per-engine summary.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="control-releases.html"><small>Previous</small>Release notes</a><span></span></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#can-it-change-a-database-without-asking">Can it change a database without asking?</a><a href="#is-my-data-sent-to-an-ai-model">Is my data sent to an AI model?</a><a href="#do-i-need-atyadb-sight-as-well">Do I need AtyaDB Sight as well?</a><a href="#what-does-public-preview-mean">What does public preview mean?</a><a href="#how-do-people-sign-in">How do people sign in?</a><a href="#what-happens-if-it-restarts-in-the-middle-of-something">What happens if it restarts in the middle of something?</a><a href="#which-databases-does-it-support">Which databases does it support?</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | AtyaDB Control docs</title>
+<meta name="description" content="The scan, investigate and fix pipeline behind AtyaDB Control, and where each step runs.">
+<link rel="canonical" href="https://atyadb.com/docs/control-architecture.html">
+<meta property="og:title" content="How it works | AtyaDB Control docs">
+<meta property="og:description" content="The scan, investigate and fix pipeline behind AtyaDB Control, and where each step runs.">
+<meta property="og:url" content="https://atyadb.com/docs/control-architecture.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB</a>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/sight.html">AtyaDB&nbsp;Sight</a>
+      <a href="/control.html">AtyaDB&nbsp;Control</a>
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/sight.html#features">Monitoring &amp; dashboards<small>Live health for nine engines</small></a>
+          <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
+          <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
+          <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
+          <a href="/control.html#features">Planning new databases<small>Design, cost and deployment files</small></a>
+        </div>
+      </div>
+      <a href="/pricing.html">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, offline</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/releases.html">Release notes<small>What changed</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+    <details class="sn-m"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Mobile">
+      <a href="/sight.html">AtyaDB Sight</a><a href="/control.html">AtyaDB Control</a><a href="/#databases">Databases</a><a href="/pricing.html">Pricing</a><a href="/docs/">Documentation</a><a href="/docs/install.html">Install guide</a><a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    </nav></details>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" data-scope="control">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<a class="tree-switch" href="introduction.html">&larr; AtyaDB Sight docs</a>
+<details open><summary>Getting started</summary><a href="control.html">Overview</a><a href="control-quickstart.html">Quickstart</a><a href="control-architecture.html" class=on aria-current=page>How it works</a></details>
+<details><summary>Operating your databases</summary><a href="control-findings.html">Findings and investigations</a><a href="control-fixes.html">Fixes, approvals and rollback</a><a href="control-specialists.html">The specialists</a><a href="control-ai.html">Agentic AI</a><a href="control-maintenance.html">Maintenance, clean-up and passwords</a><a href="control-backups.html">Backups and restore drills</a><a href="control-failover.html">Failover and switchovers</a></details>
+<details><summary>Provisioning</summary><a href="control-provisioning.html">Design a new database</a></details>
+<details><summary>Administration</summary><a href="control-install.html">Install and upgrade</a><a href="control-admin.html">Users, roles and approvals</a><a href="control-licensing.html">Licences and plans</a><a href="control-api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="control-releases.html">Release notes</a><a href="control-faq.html">FAQ</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / AtyaDB Control / Getting started</div>
+<h1>How it works</h1>
+<p>AtyaDB Control is a single container that holds its own data. It reaches each database over the network with a login you give it. Nothing is installed on the database servers.</p>
+<h2 id="the-pipeline">The pipeline</h2>
+<p>Every finding moves through the same three stages.</p>
+<ol>
+<li><strong>Scan.</strong> A quick, read-only check of one server against rules written for its engine — settings, statements, indexes, accounts and replication. Scans run on your schedule, and you can start one at any time.</li>
+<li><strong>Investigate.</strong> Each finding goes to the <a href="control-specialists.html">specialist</a> for its area. The specialist gathers evidence, using built-in rules or an <a href="control-ai.html">AI model</a> on the Core + AI and Suite plans, and reaches a conclusion. You can open every query it used.</li>
+<li><strong>Fix with approval.</strong> The specialist writes the exact statements. People approve, or a <a href="control-fixes.html#policies">policy</a> you wrote approves lower-risk work. The result is checked afterwards and rolled back if the check fails and a rollback exists.</li>
+</ol>
+<p>See <a href="control-findings.html">Findings and investigations</a> and <a href="control-fixes.html">Fixes, approvals and rollback</a> for each stage in detail.</p>
+<h2 id="where-things-run">Where things run</h2>
+<ul>
+<li><strong>The app</strong> runs wherever you put the container — your own server or VM.</li>
+<li><strong>Scans and investigations</strong> connect out to the database over its normal port.</li>
+<li><strong>Changes</strong> run through an executor login you control. Each server starts read-only; you decide which may be changed.</li>
+<li><strong>Backups</strong> for SQL Server are written by the server itself; for the other engines the file is saved where AtyaDB Control runs. See <a href="control-backups.html">Backups and restore drills</a>.</li>
+</ul>
+<h2 id="safety-that-cannot-be-switched-off">Safety that cannot be switched off</h2>
+<ul>
+<li><strong>Hard stops.</strong> Dropping a database, or deleting every row in a table, is always blocked — no role, policy or runbook can allow it.</li>
+<li><strong>Approvals.</strong> <a href="control-fixes.html#risk-levels">High-risk changes</a> need two distinct approvers. Nobody can approve a change they requested.</li>
+<li><strong>Runbooks inform, they do not unlock.</strong> Your own procedures appear next to a finding, but a runbook can never allow a blocked statement or skip an approval.</li>
+</ul>
+<h2 id="if-it-restarts-mid-task">If it restarts mid-task</h2>
+<p>Work is saved before it starts. Scans, investigations and backups start again on their own. A change that was cut off is <strong>never repeated automatically</strong> — the app tells you how far it got so a person can check and decide.</p>
+<h2 id="does-it-need-atyadb-sight">Does it need AtyaDB Sight?</h2>
+<p>No. AtyaDB Control does its own scans. Linking it to <a href="/sight.html">AtyaDB Sight</a> brings in the servers and findings you already have there, and the <strong>Suite</strong> plan licenses Sight for each covered server. See <a href="control-licensing.html">Licences and plans</a>.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="control-quickstart.html"><small>Previous</small>Quickstart</a><a class="nx" href="control-findings.html"><small>Next</small>Findings and investigations</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-pipeline">The pipeline</a><a href="#where-things-run">Where things run</a><a href="#safety-that-cannot-be-switched-off">Safety that cannot be switched off</a><a href="#if-it-restarts-mid-task">If it restarts mid-task</a><a href="#does-it-need-atyadb-sight">Does it need AtyaDB Sight?</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

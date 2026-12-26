@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API and automation | AtyaDB Control docs</title>
+<meta name="description" content="Reach AtyaDB Control from your own tools — list servers and findings, trigger scans, read proposals and export the audit log.">
+<link rel="canonical" href="https://atyadb.com/docs/control-api.html">
+<meta property="og:title" content="API and automation | AtyaDB Control docs">
+<meta property="og:description" content="Reach AtyaDB Control from your own tools — list servers and findings, trigger scans, read proposals and export the audit log.">
+<meta property="og:url" content="https://atyadb.com/docs/control-api.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB</a>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/sight.html">AtyaDB&nbsp;Sight</a>
+      <a href="/control.html">AtyaDB&nbsp;Control</a>
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/sight.html#features">Monitoring &amp; dashboards<small>Live health for nine engines</small></a>
+          <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
+          <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
+          <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
+          <a href="/control.html#features">Planning new databases<small>Design, cost and deployment files</small></a>
+        </div>
+      </div>
+      <a href="/pricing.html">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, offline</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/releases.html">Release notes<small>What changed</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+    <details class="sn-m"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Mobile">
+      <a href="/sight.html">AtyaDB Sight</a><a href="/control.html">AtyaDB Control</a><a href="/#databases">Databases</a><a href="/pricing.html">Pricing</a><a href="/docs/">Documentation</a><a href="/docs/install.html">Install guide</a><a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    </nav></details>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" data-scope="control">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<a class="tree-switch" href="introduction.html">&larr; AtyaDB Sight docs</a>
+<details><summary>Getting started</summary><a href="control.html">Overview</a><a href="control-quickstart.html">Quickstart</a><a href="control-architecture.html">How it works</a></details>
+<details><summary>Operating your databases</summary><a href="control-findings.html">Findings and investigations</a><a href="control-fixes.html">Fixes, approvals and rollback</a><a href="control-specialists.html">The specialists</a><a href="control-ai.html">Agentic AI</a><a href="control-maintenance.html">Maintenance, clean-up and passwords</a><a href="control-backups.html">Backups and restore drills</a><a href="control-failover.html">Failover and switchovers</a></details>
+<details><summary>Provisioning</summary><a href="control-provisioning.html">Design a new database</a></details>
+<details open><summary>Administration</summary><a href="control-install.html">Install and upgrade</a><a href="control-admin.html">Users, roles and approvals</a><a href="control-licensing.html">Licences and plans</a><a href="control-api.html" class=on aria-current=page>API and automation</a></details>
+<details><summary>Reference</summary><a href="control-releases.html">Release notes</a><a href="control-faq.html">FAQ</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / AtyaDB Control / Administration</div>
+<h1>API and automation</h1>
+<p>AtyaDB Control is a web application with an HTTP API, so you can fit it into your own automation. The same roles and approvals apply through the API as in the UI.</p>
+<h2 id="what-you-can-automate">What you can automate</h2>
+<ul>
+<li><strong>List servers and findings</strong>, and read an investigation and its evidence.</li>
+<li><strong>Trigger a scan</strong> on a server instead of waiting for the schedule.</li>
+<li><strong>Read proposed fixes</strong>, their risk level and status.</li>
+<li><strong>Export the audit log</strong> for archiving or a review.</li>
+</ul>
+<h2 id="what-the-api-will-not-do">What the API will not do</h2>
+<p>The API does not bypass the safety model:</p>
+<ul>
+<li>Approvals still apply — a high-risk change still needs <a href="control-fixes.html#approvals">two distinct approvers</a>.</li>
+<li><a href="control-fixes.html#risk-levels">Hard stops</a> — dropping a database, or deleting every row in a table — are refused through the API just as in the UI.</li>
+<li>A server that is read-only stays read-only until you allow changes.</li>
+</ul>
+<h2 id="authentication">Authentication</h2>
+<p>Calls authenticate as a user, with that user's role. Give automation its own account with the least role it needs — often <strong>viewer</strong> (to read) or <strong>operator</strong> (to request changes), leaving approvals to people.</p>
+<div class="admonition note">
+<p class="admonition-title">Keep it behind HTTPS</p>
+<p>If anything other than the local machine calls the API, run AtyaDB Control <a href="control-install.html#put-it-behind-https">behind HTTPS</a> so credentials are never sent in the clear.</p>
+</div>
+<nav class="pager" aria-label="Pages"><a class="pv" href="control-licensing.html"><small>Previous</small>Licences and plans</a><a class="nx" href="control-releases.html"><small>Next</small>Release notes</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-you-can-automate">What you can automate</a><a href="#what-the-api-will-not-do">What the API will not do</a><a href="#authentication">Authentication</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

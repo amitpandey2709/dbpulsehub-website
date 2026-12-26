@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The specialists | AtyaDB Control docs</title>
+<meta name="description" content="The twelve specialists in AtyaDB Control, what each one looks after, and which can use an AI model.">
+<link rel="canonical" href="https://atyadb.com/docs/control-specialists.html">
+<meta property="og:title" content="The specialists | AtyaDB Control docs">
+<meta property="og:description" content="The twelve specialists in AtyaDB Control, what each one looks after, and which can use an AI model.">
+<meta property="og:url" content="https://atyadb.com/docs/control-specialists.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>">
+<link rel="stylesheet" href="docs.css?v=2">
+<link rel="stylesheet" href="/nav.css">
+</head>
+<body class="docs">
+<header class="sn"><div class="sn-in">
+  <div class="sn-left">
+    <a class="sn-logo" href="/"><span class="sn-dot"></span> AtyaDB</a>
+    <nav class="sn-links" aria-label="Main">
+      <a href="/sight.html">AtyaDB&nbsp;Sight</a>
+      <a href="/control.html">AtyaDB&nbsp;Control</a>
+      <div class="sn-item">
+        <button type="button">Solutions <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/sight.html#features">Monitoring &amp; dashboards<small>Live health for nine engines</small></a>
+          <a href="/sight.html#queries">Query performance<small>Slow queries, plans, index advice</small></a>
+          <a href="/sight.html#security">Security &amp; compliance<small>Checks and audit evidence</small></a>
+          <a href="/control.html#workflow">Fixing problems safely<small>Proposals, approvals, rollback</small></a>
+          <a href="/control.html#features">Planning new databases<small>Design, cost and deployment files</small></a>
+        </div>
+      </div>
+      <a href="/pricing.html">Pricing</a>
+      <div class="sn-item">
+        <button type="button">Resources <span class="sn-caret">&#9660;</span></button>
+        <div class="sn-drop">
+          <a href="/docs/">Documentation<small>Guides and reference</small></a>
+          <a href="/docs/install.html">Install guide<small>Docker, Helm, offline</small></a>
+          <a href="/#download">Downloads<small>Get the latest release</small></a>
+          <a href="/docs/releases.html">Release notes<small>What changed</small></a>
+          <a href="/docs/deployment.html">Production deployment<small>HTTPS, hardening, day-2</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <div class="sn-right">
+    <a href="/#demo">Demo</a>
+    <a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    <a class="sn-btn" href="/#download">Get Started</a>
+    <details class="sn-m"><summary aria-label="Menu">&#9776;</summary><nav aria-label="Mobile">
+      <a href="/sight.html">AtyaDB Sight</a><a href="/control.html">AtyaDB Control</a><a href="/#databases">Databases</a><a href="/pricing.html">Pricing</a><a href="/docs/">Documentation</a><a href="/docs/install.html">Install guide</a><a href="mailto:hello@atyadb.com?subject=AtyaDB%20support">Support</a>
+    </nav></details>
+  </div>
+</div></header>
+
+<div class="dl">
+<aside class="ds">
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" data-scope="control">
+<div id="hits" hidden></div>
+<button id="menu" type="button" aria-expanded="false">Browse the docs</button>
+<nav id="tree" aria-label="Documentation">
+<a class="tree-switch" href="introduction.html">&larr; AtyaDB Sight docs</a>
+<details><summary>Getting started</summary><a href="control.html">Overview</a><a href="control-quickstart.html">Quickstart</a><a href="control-architecture.html">How it works</a></details>
+<details open><summary>Operating your databases</summary><a href="control-findings.html">Findings and investigations</a><a href="control-fixes.html">Fixes, approvals and rollback</a><a href="control-specialists.html" class=on aria-current=page>The specialists</a><a href="control-ai.html">Agentic AI</a><a href="control-maintenance.html">Maintenance, clean-up and passwords</a><a href="control-backups.html">Backups and restore drills</a><a href="control-failover.html">Failover and switchovers</a></details>
+<details><summary>Provisioning</summary><a href="control-provisioning.html">Design a new database</a></details>
+<details><summary>Administration</summary><a href="control-install.html">Install and upgrade</a><a href="control-admin.html">Users, roles and approvals</a><a href="control-licensing.html">Licences and plans</a><a href="control-api.html">API and automation</a></details>
+<details><summary>Reference</summary><a href="control-releases.html">Release notes</a><a href="control-faq.html">FAQ</a></details>
+</nav>
+</aside>
+<main class="doc">
+<div class="bc"><a href="./">Docs</a> / AtyaDB Control / Operating your databases</div>
+<h1>The specialists</h1>
+<p>AtyaDB Control is organised as <strong>twelve specialists</strong>. Each looks after its own area. Triage sends every finding to the right one. All twelve are included in every plan; nine can also use an <a href="control-ai.html">AI model</a> on the Core + AI and Suite plans.</p>
+<h2 id="what-each-one-does">What each one does</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Specialist</th>
+<th>What it looks after</th>
+<th>Core</th>
+<th>Core + AI / Suite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask</td>
+<td>Answers questions about your databases</td>
+<td>Rules</td>
+<td>Rules + AI</td>
+</tr>
+<tr>
+<td>Triage</td>
+<td>Sends each finding to the right specialist</td>
+<td>Rules</td>
+<td>Rules + AI</td>
+</tr>
+<tr>
+<td>Server Health</td>
+<td>Replication and server settings</td>
+<td>Rules</td>
+<td>Rules + AI</td>
+</tr>
+<tr>
+<td>Resource Use</td>
+<td>Memory, disk use, and indexes that cost too much</td>
+<td>Rules</td>
+<td>Rules + AI</td>
+</tr>
+<tr>
+<td>Query Tuning</td>
+<td>Slow statements and missing indexes</td>
+<td>Rules</td>
+<td>Rules + AI</td>
+</tr>
+<tr>
+<td>Access Guard</td>
+<td>Accounts, privileges and encryption</td>
+<td>Rules</td>
+<td>Rules + AI</td>
+</tr>
+<tr>
+<td>Recovery Check</td>
+<td>Whether a server could be recovered</td>
+<td>Rules</td>
+<td>Rules + AI</td>
+</tr>
+<tr>
+<td>Live Activity</td>
+<td>Sessions, locks and long transactions</td>
+<td>Rules</td>
+<td>Rules + AI</td>
+</tr>
+<tr>
+<td>Headroom</td>
+<td>Growth, and how close you are to a limit</td>
+<td>Rules</td>
+<td>Rules + AI</td>
+</tr>
+<tr>
+<td>Housekeeping</td>
+<td>Routine clean-up in the hours you set</td>
+<td>Rules</td>
+<td>Rules</td>
+</tr>
+<tr>
+<td>Data Clean-up</td>
+<td>Removing data past its keep-by date</td>
+<td>Rules</td>
+<td>Rules</td>
+</tr>
+<tr>
+<td>Switchover Planner</td>
+<td>Switchover and replica plans</td>
+<td>Rules</td>
+<td>Rules</td>
+</tr>
+</tbody>
+</table></div>
+<p>Housekeeping, Data Clean-up and Switchover Planner always use the built-in rules. MongoDB always uses the built-in rules across every specialist.</p>
+<div class="admonition note">
+<p class="admonition-title">No specialist acts on its own</p>
+<p>Whatever analysis a specialist does, it cannot run a change without approval. See <a href="control-fixes.html">Fixes, approvals and rollback</a>.</p>
+</div>
+<h2 id="ask">Ask</h2>
+<p><strong>Ask</strong> answers questions about your databases in plain language — for example, "which servers have no recent backup?" It reads the same evidence the other specialists use, and respects your <a href="control-fixes.html#runbooks">runbooks</a>. On Core it uses rules; on Core + AI and Suite it can use a model.</p>
+<nav class="pager" aria-label="Pages"><a class="pv" href="control-fixes.html"><small>Previous</small>Fixes, approvals and rollback</a><a class="nx" href="control-ai.html"><small>Next</small>Agentic AI</a></nav>
+</main>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#what-each-one-does">What each one does</a><a href="#ask">Ask</a></nav>
+</div>
+<footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
+<script src="docs.js?v=2" defer></script>
+</body>
+</html>

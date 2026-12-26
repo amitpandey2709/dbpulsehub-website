@@ -112,6 +112,8 @@ footer a{color:var(--muted)}
 #tree a{display:block;margin-left:14px;padding:6px 12px;border-left:1px solid var(--line);color:var(--muted);font-size:14.5px}
 #tree a:hover{color:var(--ink)}
 #tree a.on{color:#fff;border-left:2px solid var(--brand);background:rgba(79,140,255,.14)}
+#tree a.tree-switch{margin:0 0 10px;border-left:0;border:1px solid var(--line);border-radius:8px;color:var(--brand2);font-weight:600;background:rgba(56,214,176,.06)}
+#tree a.tree-switch:hover{color:#fff;border-color:var(--brand2)}
 #hits a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);font-size:14.5px}
 #hits b,#hits small{display:block}
 #hits small,#hits p{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
