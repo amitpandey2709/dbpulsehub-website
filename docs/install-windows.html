@@ -70,13 +70,37 @@
 <main class="doc">
 <div class="bc"><a href="./">Docs</a> / Installation</div>
 <h1>Install on Windows</h1>
-<p>You need <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a>, running with Linux containers, which is its default.</p>
-<h2 id="use-the-installer-script">Use the installer script</h2>
+<p>AtyaDB Sight runs as a single Docker container on Windows. You install <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a>, then start the hub with the PowerShell installer or a plain <code>docker run</code>. Nothing is installed on your database servers — the hub reaches them over the network with a read-only user.</p>
+
+<h2 id="supported-platforms">Check supported platforms</h2>
+<p>AtyaDB Sight is supported on 64-bit Windows that can run Docker Desktop:</p>
+<ul>
+<li>Windows 11, and Windows 10 64-bit (version 22H2 or newer)</li>
+<li>Windows Server 2022 and 2019 (meeting the Docker Desktop / Docker Engine requirements)</li>
+</ul>
+<p>The hub image itself is Linux x86-64; Docker Desktop runs it through the WSL&nbsp;2 backend. For a hub that must run around the clock, a <a href="install-linux.html">Linux server</a> is the better host — see <a href="#good-to-know">Good to know</a>.</p>
+
+<h2 id="prerequisites">Pre-requisites</h2>
+<ul>
+<li><strong>Docker Desktop</strong>, running with Linux containers (its default) and the WSL&nbsp;2 backend. Follow Docker's <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Windows install guide</a> first.</li>
+<li>About <strong>2&nbsp;GB of free memory</strong> for the hub container, and roughly 1&nbsp;GB of disk for the image and its data volume.</li>
+<li><strong>Port 8080</strong> free on the host (pick another with <code>-Port</code> if it is taken).</li>
+<li>Outbound network access from this machine to the databases you want to monitor.</li>
+<li>Windows PowerShell 5.1 or PowerShell 7, to run the installer script.</li>
+</ul>
+
+<h2 id="download">Download the latest version</h2>
+<p>Get the PowerShell installer from the <a href="/downloads.html">downloads page</a>, or fetch it directly:</p>
 <pre><code class="language-powershell">Invoke-WebRequest https://atyadb.com/dl/install.ps1 -OutFile install.ps1
-notepad install.ps1        # read it before you run it
+</code></pre>
+<p>The script pulls the current image (<code>atyadb/atyadb-sight:6.8.0</code>). To install a specific version, pass <code>-Tag</code> (see the options below).</p>
+
+<h2 id="run-the-installer">Run the installer</h2>
+<p>Read the script first, then install:</p>
+<pre><code class="language-powershell">notepad install.ps1        # read it before you run it
 powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 </code></pre>
-<p>The script pulls the image, starts the hub, waits until it is healthy, then prints the address and the setup token.</p>
+<p>The script is not code-signed, so Windows SmartScreen or your execution policy may flag it — that is why you read it first and run it with <code>-ExecutionPolicy Bypass</code>. It then pulls the image, starts the hub, waits until it is healthy, and prints the address and the setup token.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -114,22 +138,37 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 </tbody>
 </table></div>
 <p>If port 8080 is taken, choose another: <code>.\install.ps1 install -Port 9000</code>.</p>
-<h2 id="use-docker-directly">Use Docker directly</h2>
+<h3 id="use-docker-directly">Or use Docker directly</h3>
+<p>If you would rather not use the script, run the image yourself:</p>
 <pre><code class="language-powershell">docker run -d --name dbpulse-hub -p 8080:8080 -v dbpulse-data:/data --restart unless-stopped atyadb/atyadb-sight:6.8.0
 docker exec dbpulse-hub cat /data/first-admin-token.txt
 </code></pre>
+
+<h2 id="check-running">Check the container is running</h2>
+<p>Confirm the hub is up and healthy — the Docker equivalent of checking a Windows service:</p>
+<pre><code class="language-powershell">docker ps --filter name=dbpulse-hub
+</code></pre>
+<p>The <code>STATUS</code> column should read <code>Up &hellip; (healthy)</code>. You can also watch it in the Docker Desktop <strong>Containers</strong> tab. If it is not healthy, read the logs with <code>docker logs dbpulse-hub</code>.</p>
+
+<h2 id="connect-ui">Connecting to the AtyaDB Sight UI</h2>
+<p>Once the container is healthy, open <strong>http://localhost:8080</strong> in a modern browser. On the first visit, create your administrator account using the setup token the installer printed — or read it at any time with:</p>
+<pre><code class="language-powershell">docker exec dbpulse-hub cat /data/first-admin-token.txt
+</code></pre>
+<p>To monitor a database on this same Windows machine, enter <code>host.docker.internal</code> as its host. Then follow <a href="databases.html">Connect a database</a>.</p>
+
 <h2 id="good-to-know">Good to know</h2>
 <ul>
-<li>To monitor a database on the same Windows machine, enter <code>host.docker.internal</code> as its host.</li>
-<li>Docker Desktop normally starts when you sign in to Windows. For a hub that must always run, use a Linux server.</li>
+<li>Docker Desktop normally starts when you sign in to Windows, and the hub restarts with it (<code>--restart unless-stopped</code>). For a hub that must always run, unattended, use a <a href="install-linux.html">Linux server</a>.</li>
+<li>For production — HTTPS behind a reverse proxy, and hardening — follow the <a href="deployment.html">production deployment guide</a>.</li>
 </ul>
-<h2 id="remove-the-hub">Remove the hub</h2>
+
+<h2 id="uninstall">Uninstalling</h2>
 <pre><code class="language-powershell">.\install.ps1 uninstall
 </code></pre>
-<p>The data volume is kept. <code>docker volume rm dbpulse-data</code> deletes it for good.</p>
+<p>This stops and removes the container but <strong>keeps your data volume</strong>. To delete the collected data for good: <code>docker volume rm dbpulse-data</code>.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="install-linux.html"><small>Previous</small>Linux</a><a class="nx" href="install-kubernetes.html"><small>Next</small>Kubernetes</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#use-the-installer-script">Use the installer script</a><a href="#use-docker-directly">Use Docker directly</a><a href="#good-to-know">Good to know</a><a href="#remove-the-hub">Remove the hub</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#supported-platforms">Supported platforms</a><a href="#prerequisites">Pre-requisites</a><a href="#download">Download</a><a href="#run-the-installer">Run the installer</a><a href="#check-running">Check it is running</a><a href="#connect-ui">Connecting to the UI</a><a href="#good-to-know">Good to know</a><a href="#uninstall">Uninstalling</a></nav>
 </div>
 <footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>

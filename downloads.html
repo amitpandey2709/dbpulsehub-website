@@ -26,14 +26,35 @@
     border-radius:10px;padding:12px 14px;max-width:560px;margin:0 0 8px}
   .pull code{color:#8fd6c4;font-size:14px;font-family:"Cascadia Code",Consolas,monospace;flex:1;overflow-x:auto;white-space:nowrap}
   .pull button{background:var(--brand);color:#fff;border:none;border-radius:7px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:13px}
-  table.rel{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
-  table.rel th,table.rel td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:middle}
-  table.rel th{background:var(--panel);color:#fff}
+  /* releases table + DataTables-style controls */
+  .dt{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px;margin:14px 0}
+  .dt-top,.dt-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .dt-ctl{display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13.5px}
+  .dt-ctl label{display:flex;gap:7px;align-items:center}
+  .dt-ctl select,.dt-ctl input{background:#070b16;border:1px solid var(--line);color:var(--ink);
+    border-radius:7px;padding:6px 9px;font-size:13.5px}
+  .dt-ctl input[type=search]{min-width:190px}
+  table.rel{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+  table.rel th,table.rel td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:middle}
+  table.rel th{color:#fff;cursor:pointer;user-select:none;white-space:nowrap;background:transparent}
+  table.rel th .arr{opacity:.35;font-size:11px;margin-left:4px}
+  table.rel th[aria-sort=ascending] .arr,table.rel th[aria-sort=descending] .arr{opacity:1;color:var(--brand2)}
+  table.rel tbody tr:hover{background:rgba(255,255,255,.03)}
   table.rel td{color:#cfd6ea}
-  .dlbtn{display:inline-block;background:var(--brand);color:#fff;padding:7px 14px;border-radius:7px;font-weight:600;font-size:13px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}
+  .pill.img{color:#8fd6c4;border-color:#20514a;background:rgba(56,214,176,.08)}
+  .pill.scr{color:#9cc2ff;border-color:#27406e;background:rgba(79,140,255,.08)}
+  .pill.helm{color:#e6b8ff;border-color:#4a2c66;background:rgba(180,120,255,.08)}
+  .pill.stack{color:#ffd79a;border-color:#6a5230;background:rgba(255,190,90,.08)}
+  .dlbtn{display:inline-block;background:var(--brand);color:#fff;padding:7px 14px;border-radius:7px;font-weight:600;font-size:13px;border:none;cursor:pointer}
   .dlbtn:hover{text-decoration:none;filter:brightness(1.08)}
+  .dt-bot{margin-top:6px;color:var(--muted);font-size:13px}
+  .dt-page{display:flex;gap:8px;align-items:center}
+  .dt-page button{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:6px 12px;cursor:pointer;font-size:13px}
+  .dt-page button[disabled]{opacity:.4;cursor:default}
+  .dt-empty{color:var(--muted);text-align:center;padding:22px}
   .engines{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-  @media(max-width:760px){.engines{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:760px){.engines{grid-template-columns:repeat(2,1fr)}.dt-ctl input[type=search]{min-width:130px}}
   .engines div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px;text-align:center;color:#dfe6f5;font-weight:600;font-size:14px}
   h2.h{color:#fff;font-size:24px;margin:30px 0 6px}
   .muted{color:var(--muted);font-size:14px}
@@ -82,10 +103,10 @@
 <div class="band"><div class="wrap">
   <div class="eyebrow">Downloads</div>
   <h1>AtyaDB Sight releases</h1>
-  <p>Container image and install tooling for Linux, Windows and Kubernetes.</p>
+  <p>All container images and install tooling for Linux, Windows and Kubernetes.</p>
   <div class="actions">
-    <a href="#docker">Docker</a>
-    <a href="docs/install-kubernetes.html">Kubernetes (Helm)</a>
+    <a href="https://hub.docker.com/r/atyadb/atyadb-sight" target="_blank" rel="noopener">Docker Hub</a>
+    <a href="docs/install-kubernetes.html">Kubernetes deploy YAML</a>
     <a href="docs/install-offline.html">Air-gapped bundle</a>
     <a href="#platforms">Supported platforms</a>
   </div>
@@ -93,24 +114,54 @@
 
 <div class="wrap sec">
   <h2 class="h" id="docker">Get the container image</h2>
-  <p class="muted">The hub runs as a single container. Pull the image, then follow the install guide to start it.</p>
+  <p class="muted">The hub runs as a single container. Pull the image, then follow the install guide for your platform to start it.</p>
   <div class="pull">
     <code id="pullcmd">docker pull atyadb/atyadb-sight:6.8.0</code>
-    <button onclick="(function(b){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('pullcmd').textContent);b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);})(this)">Copy</button>
+    <button onclick="(function(b){navigator.clipboard&amp;&amp;navigator.clipboard.writeText(document.getElementById('pullcmd').textContent);b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);})(this)">Copy</button>
   </div>
   <p class="muted">The Free plan monitors 1 instance. A licence key raises the limit — see <a href="buy.html">pricing</a>.</p>
 
-  <h2 class="h">Latest release</h2>
-  <table class="rel">
-    <thead><tr><th>Date</th><th>Version</th><th>Component</th><th>Platform</th><th>Get</th><th>Guide</th></tr></thead>
-    <tbody>
-      <tr><td>2026-12-24</td><td>6.8.0</td><td>Hub container image</td><td>Docker · Linux x86-64</td><td><a class="dlbtn" href="#docker">Pull command</a></td><td><a href="docs/install.html">Install</a></td></tr>
-      <tr><td>2026-12-24</td><td>6.8.0</td><td>Installer script</td><td>Linux</td><td><a class="dlbtn" href="dl/install.sh" download>Download</a></td><td><a href="docs/install.html">Install</a></td></tr>
-      <tr><td>2026-12-24</td><td>6.8.0</td><td>Installer script</td><td>Windows (PowerShell)</td><td><a class="dlbtn" href="dl/install.ps1" download>Download</a></td><td><a href="docs/install.html">Install</a></td></tr>
-      <tr><td>2026-12-24</td><td>6.8.0</td><td>Helm chart</td><td>Kubernetes</td><td><a class="dlbtn" href="docs/install.html">Instructions</a></td><td><a href="docs/install.html">Install</a></td></tr>
-      <tr><td>2026-12-24</td><td>6.8.0</td><td>Production stack (Compose + Nginx TLS)</td><td>Docker Compose</td><td><a class="dlbtn" href="docs/deployment.html">Guide</a></td><td><a href="docs/deployment.html">Deploy</a></td></tr>
-    </tbody>
-  </table>
+  <h2 class="h" id="releases">All releases</h2>
+  <p class="muted">Every server build for Windows and Linux. Filter by platform or type, or search for a version.</p>
+
+  <div class="dt">
+    <div class="dt-top">
+      <div class="dt-ctl">
+        <label>Show
+          <select id="pageSize"><option>10</option><option>25</option><option>50</option><option value="1000">All</option></select>
+          entries</label>
+        <label>Platform
+          <select id="fPlatform"><option value="">All</option></select></label>
+        <label>Type
+          <select id="fType"><option value="">All</option></select></label>
+      </div>
+      <div class="dt-ctl">
+        <label>Search <input id="search" type="search" placeholder="e.g. 6.8.0 or Windows" aria-label="Search releases"></label>
+      </div>
+    </div>
+
+    <table class="rel" id="relTable">
+      <thead><tr>
+        <th data-key="date" aria-sort="descending">Date <span class="arr">&#9660;</span></th>
+        <th data-key="version">Version <span class="arr">&#9650;&#9660;</span></th>
+        <th data-key="platform">Platform <span class="arr">&#9650;&#9660;</span></th>
+        <th data-key="type">Type <span class="arr">&#9650;&#9660;</span></th>
+        <th>Get</th>
+        <th>Release notes</th>
+      </tr></thead>
+      <tbody id="relBody"></tbody>
+    </table>
+
+    <div class="dt-bot">
+      <div id="relInfo"></div>
+      <div class="dt-page">
+        <button id="prev" type="button">Previous</button>
+        <span id="relPages" class="muted"></span>
+        <button id="next" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+
   <p class="muted">After starting the hub, open <strong style="color:#fff">http://localhost:8080</strong> and create your admin account. For production (HTTPS behind a reverse proxy) follow the <a href="docs/deployment.html">deployment guide</a>.</p>
 
   <h2 class="h" id="platforms">Supported databases</h2>
@@ -121,7 +172,105 @@
   <p class="muted" style="margin-top:14px">Requirements: Docker Engine (Linux) or Docker Desktop (Windows), or a Kubernetes cluster. The hub connects to your databases over the network with a read-only user — nothing is installed on the database servers.</p>
 </div>
 
-<footer><div class="wrap">© <span id="yr"></span> AtyaDB Sight · <a href="/">atyadb.com</a></div></footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<footer><div class="wrap">&copy; <span id="yr"></span> AtyaDB Sight &middot; <a href="/">atyadb.com</a></div></footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---- release data (dates from the hub release commits) ------------------- */
+var RELEASES = [
+  {date:'2026-12-24', version:'6.8.0',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'#680'},
+  {date:'2026-12-24', version:'6.8.0',  platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install.ps1', download:true},     notes:'#680'},
+  {date:'2026-12-24', version:'6.8.0',  platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install.sh', download:true},      notes:'#680'},
+  {date:'2026-12-24', version:'6.8.0',  platform:'Kubernetes',            type:'Helm chart',       get:{label:'Instructions', href:'docs/install-kubernetes.html'}, notes:'#680'},
+  {date:'2026-12-24', version:'6.8.0',  platform:'Docker Compose',        type:'Production stack', get:{label:'Guide', href:'docs/deployment.html'},                notes:'#680'},
+  {date:'2026-12-24', version:'6.7.10', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'#6710'},
+  {date:'2026-12-24', version:'6.7.9',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'#679'},
+  {date:'2026-12-17', version:'6.7.8',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'#678'}
+];
+var PILL = {'Container image':'img','Installer script':'scr','Helm chart':'helm','Production stack':'stack'};
+
+/* ---- state -------------------------------------------------------------- */
+var sortKey = 'date', sortDir = -1, page = 1;
+var body = document.getElementById('relBody');
+
+function fillOptions(id, key){
+  var sel = document.getElementById(id), seen = {};
+  RELEASES.forEach(function(r){ seen[r[key]] = 1; });
+  Object.keys(seen).sort().forEach(function(v){
+    var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o);
+  });
+}
+fillOptions('fPlatform','platform');
+fillOptions('fType','type');
+
+function filtered(){
+  var p = document.getElementById('fPlatform').value,
+      t = document.getElementById('fType').value,
+      q = document.getElementById('search').value.trim().toLowerCase();
+  return RELEASES.filter(function(r){
+    if (p && r.platform !== p) return false;
+    if (t && r.type !== t) return false;
+    if (q){
+      var hay = (r.date+' '+r.version+' '+r.platform+' '+r.type).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }).sort(function(a,b){
+    var x = a[sortKey], y = b[sortKey];
+    if (sortKey === 'version'){ x = x.split('.').map(Number); y = y.split('.').map(Number);
+      for (var i=0;i<3;i++){ if ((x[i]||0)!==(y[i]||0)) return ((x[i]||0)-(y[i]||0))*sortDir; } return 0; }
+    return x < y ? -sortDir : x > y ? sortDir : 0;
+  });
+}
+
+function render(){
+  var rows = filtered();
+  var size = parseInt(document.getElementById('pageSize').value, 10);
+  var pages = Math.max(1, Math.ceil(rows.length / size));
+  if (page > pages) page = pages;
+  var start = (page - 1) * size, slice = rows.slice(start, start + size);
+  body.innerHTML = '';
+  if (!slice.length){
+    body.innerHTML = '<tr><td colspan="6" class="dt-empty">No releases match your filters.</td></tr>';
+  } else {
+    slice.forEach(function(r){
+      var tr = document.createElement('tr');
+      var dl = r.get.download ? ' download' : '';
+      var ext = /^https?:/.test(r.get.href) ? ' target="_blank" rel="noopener"' : '';
+      tr.innerHTML =
+        '<td>'+r.date+'</td>'+
+        '<td><strong style="color:#fff">'+r.version+'</strong></td>'+
+        '<td>'+r.platform+'</td>'+
+        '<td><span class="pill '+PILL[r.type]+'">'+r.type+'</span></td>'+
+        '<td><a class="dlbtn" href="'+r.get.href+'"'+dl+ext+'>'+r.get.label+'</a></td>'+
+        '<td><a href="docs/releases.html'+r.notes+'">Read release notes</a></td>';
+      body.appendChild(tr);
+    });
+  }
+  var showing = rows.length ? (start + 1) + ' to ' + Math.min(start + size, rows.length) : 0;
+  document.getElementById('relInfo').textContent = 'Showing ' + showing + ' of ' + rows.length + ' entries';
+  document.getElementById('relPages').textContent = 'Page ' + page + ' of ' + pages;
+  document.getElementById('prev').disabled = page <= 1;
+  document.getElementById('next').disabled = page >= pages;
+  document.querySelectorAll('#relTable th[data-key]').forEach(function(th){
+    th.setAttribute('aria-sort', th.dataset.key === sortKey ? (sortDir === 1 ? 'ascending' : 'descending') : 'none');
+  });
+}
+
+document.querySelectorAll('#relTable th[data-key]').forEach(function(th){
+  th.addEventListener('click', function(){
+    var k = th.dataset.key;
+    if (k === sortKey){ sortDir = -sortDir; } else { sortKey = k; sortDir = (k === 'date') ? -1 : 1; }
+    page = 1; render();
+  });
+});
+['pageSize','fPlatform','fType','search'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', function(){ page = 1; render(); });
+});
+document.getElementById('prev').addEventListener('click', function(){ if (page > 1){ page--; render(); } });
+document.getElementById('next').addEventListener('click', function(){ page++; render(); });
+render();
+</script>
 </body>
 </html>
