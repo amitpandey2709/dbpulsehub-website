@@ -79,16 +79,16 @@
 <li>Someone who can create a login on the database.</li>
 </ul>
 <h2 id="1-run-the-hub">1. Run the hub</h2>
-<pre><code class="language-bash">docker run -d --name dbpulse \
+<pre><code class="language-bash">docker run -d --name atyadb-sight \
   -p 8080:8080 \
-  -v dbpulse-data:/data \
+  -v atyadb-sight-data:/data \
   --restart unless-stopped \
   atyadb/atyadb-sight:6.8.0
 </code></pre>
 <p>In Windows PowerShell, put the command on one line without the backslashes.</p>
 <h2 id="2-read-the-setup-token">2. Read the setup token</h2>
 <p>On first start the hub writes a one-time token to its data volume. It stops anyone who merely reaches the page from claiming the hub.</p>
-<pre><code class="language-bash">docker exec dbpulse cat /data/first-admin-token.txt
+<pre><code class="language-bash">docker exec atyadb-sight cat /data/first-admin-token.txt
 </code></pre>
 <h2 id="3-create-the-first-admin">3. Create the first admin</h2>
 <ol>
@@ -99,8 +99,8 @@
 <p>The token file is deleted once the admin exists.</p>
 <h2 id="4-create-a-monitoring-login-on-the-database">4. Create a monitoring login on the database</h2>
 <p>Each engine has a ready-made script that creates a read-only login. For PostgreSQL, a superuser runs:</p>
-<pre><code class="language-sql">CREATE ROLE dbpulse WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
-GRANT pg_monitor TO dbpulse;
+<pre><code class="language-sql">CREATE ROLE atyadb WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
+GRANT pg_monitor TO atyadb;
 </code></pre>
 <p>For other engines, open the matching page under <a href="databases.html">Monitored databases</a>.</p>
 <h2 id="5-add-the-database">5. Add the database</h2>

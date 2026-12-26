@@ -32,7 +32,7 @@ Databases never open a connection to the hub. Licence keys are checked on the hu
 | Performance and session sampling | 15 seconds | **Settings → Preferences** |
 | Statement statistics | 60 seconds | **Settings → Preferences** |
 | Topology probe | 30 seconds, or 5 seconds during a DR drill | **Settings → Preferences** |
-| Backup detection | 5 minutes | `DBPULSE_BACKUP_INTERVAL` |
+| Backup detection | 5 minutes | `ATYADB_BACKUP_INTERVAL` |
 | Security scan | 24 hours | **Settings → Preferences** |
 
 ## What the hub never does
@@ -44,4 +44,4 @@ Databases never open a connection to the hub. Licence keys are checked on the hu
 
 ## How stored credentials are protected
 
-Database passwords and notification secrets are encrypted with a Fernet key. The key comes from `DBPULSE_SECRET_KEY`, or from `/data/secret.key`, which the hub creates on first start. If you lose the key, the stored passwords cannot be recovered, so [back it up](operations.html#back-up-the-hub).
+Database passwords and notification secrets are encrypted with a Fernet key. The key comes from `ATYADB_SECRET_KEY`, or from `/data/secret.key`, which the hub creates on first start. If you lose the key, the stored passwords cannot be recovered, so [back it up](operations.html#back-up-the-hub).

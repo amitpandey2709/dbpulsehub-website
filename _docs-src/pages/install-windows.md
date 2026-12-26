@@ -17,7 +17,7 @@ The script pulls the image, starts the hub, waits until it is healthy, then prin
 |---|---|---|
 | `-Port N` | Port on the host | 8080 |
 | `-Tag T` | Image version | 6.8.0 |
-| `-Name N` | Container name | `dbpulse-hub` |
+| `-Name N` | Container name | `atyadb-sight` |
 | `-Registry R` | Pull from your own registry | `atyadb` on Docker Hub |
 | `-Offline FILE` | Load the image from a [bundle](install-offline.html) | |
 
@@ -26,8 +26,8 @@ If port 8080 is taken, choose another: `.\install.ps1 install -Port 9000`.
 ## Use Docker directly
 
 ```powershell
-docker run -d --name dbpulse-hub -p 8080:8080 -v dbpulse-data:/data --restart unless-stopped atyadb/atyadb-sight:6.8.0
-docker exec dbpulse-hub cat /data/first-admin-token.txt
+docker run -d --name atyadb-sight -p 8080:8080 -v atyadb-sight-data:/data --restart unless-stopped atyadb/atyadb-sight:6.8.0
+docker exec atyadb-sight cat /data/first-admin-token.txt
 ```
 
 ## Good to know
@@ -41,4 +41,4 @@ docker exec dbpulse-hub cat /data/first-admin-token.txt
 .\install.ps1 uninstall
 ```
 
-The data volume is kept. `docker volume rm dbpulse-data` deletes it for good.
+The data volume is kept. `docker volume rm atyadb-sight-data` deletes it for good.

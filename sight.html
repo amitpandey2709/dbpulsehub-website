@@ -196,7 +196,7 @@
     <p class="sec-sub">No agents on your database servers. Create a read-only monitoring user, start the hub, and add your instances.</p>
     <div class="steps">
       <div class="step"><h3>Create a monitoring user</h3><p>Run the provided read-only script against each engine. The hub only ever reads.</p><code>psql -f postgresql_monitoring_user.sql</code></div>
-      <div class="step"><h3>Start the hub</h3><p>One container, your data on a local volume.</p><code>docker run -p 8080:8080 -v dbpulse-data:/data atyadb/atyadb-sight:6.8.0</code></div>
+      <div class="step"><h3>Start the hub</h3><p>One container, your data on a local volume.</p><code>docker run -p 8080:8080 -v atyadb-sight-data:/data atyadb/atyadb-sight:6.8.0</code></div>
       <div class="step"><h3>Add your databases</h3><p>Sign in, add each instance's host and the read-only credentials, and watch the dashboards fill in.</p><code>https://your-host/ &rarr; Add instance</code></div>
     </div>
   </div>

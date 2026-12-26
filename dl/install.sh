@@ -2,7 +2,7 @@
 # AtyaDB Sight installer for Linux (Docker-based).
 #
 #   Online install:     ./install.sh install
-#   Offline install:    ./install.sh install --offline dbpulse-bundle-6.8.0.tgz
+#   Offline install:    ./install.sh install --offline atyadb-sight-bundle-6.8.0.tgz
 #   Make an air-gapped bundle (run on an internet-connected machine):
 #                       ./install.sh bundle
 #
@@ -11,12 +11,12 @@
 # and import with "install --offline". No internet is needed on the target.
 set -euo pipefail
 
-IMAGE="${DBPULSE_IMAGE:-atyadb-sight}"
-TAG="${DBPULSE_TAG:-6.8.0}"
-PORT="${DBPULSE_PORT:-8080}"
-NAME="${DBPULSE_NAME:-dbpulse-hub}"
-VOLUME="${DBPULSE_VOLUME:-dbpulse-data}"
-REGISTRY="${DBPULSE_REGISTRY:-atyadb}"   # Docker Hub; override for a private/offline registry
+IMAGE="${ATYADB_IMAGE:-atyadb-sight}"
+TAG="${ATYADB_TAG:-6.8.0}"
+PORT="${ATYADB_PORT:-8080}"
+NAME="${ATYADB_NAME:-atyadb-sight}"
+VOLUME="${ATYADB_VOLUME:-atyadb-sight-data}"
+REGISTRY="${ATYADB_REGISTRY:-atyadb}"   # Docker Hub; override for a private/offline registry
 OFFLINE=""
 
 say()  { printf '\033[1;36m==>\033[0m %s\n' "$*"; }
@@ -45,13 +45,13 @@ Options for 'install':
   --registry R       Registry to pull from (default ${REGISTRY})
   --name  N          Container name (default ${NAME})
 
-Environment overrides: DBPULSE_IMAGE, DBPULSE_TAG, DBPULSE_PORT, DBPULSE_NAME, DBPULSE_VOLUME, DBPULSE_REGISTRY
+Environment overrides: ATYADB_IMAGE, ATYADB_TAG, ATYADB_PORT, ATYADB_NAME, ATYADB_VOLUME, ATYADB_REGISTRY
 EOF
 }
 
 do_bundle() {
   need_docker
-  local out="${1:-dbpulse-bundle-${TAG}.tgz}"
+  local out="${1:-atyadb-sight-bundle-${TAG}.tgz}"
   local img; img="$(ref)"
   if ! docker image inspect "$img" >/dev/null 2>&1; then
     say "Image $img not present locally; pulling it to put in the bundle..."
@@ -94,7 +94,7 @@ do_install() {
 
   say "Starting the hub ..."
   docker run -d --name "$NAME" -p "${PORT}:8080" \
-    -e DBPULSE_AUTH=1 -e DBPULSE_COOKIE_SECURE=auto \
+    -e ATYADB_AUTH=1 -e ATYADB_COOKIE_SECURE=auto \
     -v "${VOLUME}:/data" --restart unless-stopped "$img" >/dev/null
 
   say "Waiting for the hub to become healthy ..."

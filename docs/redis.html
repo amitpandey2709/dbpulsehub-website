@@ -79,11 +79,11 @@
 <pre><code class="language-text"># Least-privilege Redis 6+ / Valkey ACL user for AtyaDB Sight (no access to any key data).
 # Apply with redis-cli (replace the password), then CONFIG REWRITE or ACL SAVE to persist:
 #
-#   ACL SETUSER dbpulse on &gt;change-me resetkeys resetchannels -@all +ping +info +config|get +slowlog|len +slowlog|get +latency|latest +acl|list +acl|log +acl|dryrun +client|list +cluster|info +cluster|nodes +client|setname +hello +auth +subscribe &amp;__sentinel__:hello
+#   ACL SETUSER atyadb on &gt;change-me resetkeys resetchannels -@all +ping +info +config|get +slowlog|len +slowlog|get +latency|latest +acl|list +acl|log +acl|dryrun +client|list +cluster|info +cluster|nodes +client|setname +hello +auth +subscribe &amp;__sentinel__:hello
 #
 # On Redis Sentinel instances (HA &amp; DR: masters, replicas, peer Sentinels and quorum):
 #
-#   ACL SETUSER dbpulse on &gt;change-me -@all +ping +info +hello +auth +sentinel|masters +sentinel|replicas +sentinel|sentinels +sentinel|ckquorum
+#   ACL SETUSER atyadb on &gt;change-me -@all +ping +info +hello +auth +sentinel|masters +sentinel|replicas +sentinel|sentinels +sentinel|ckquorum
 #
 # Notes
 #  * +config|get  - configuration checks (maxmemory, persistence, bind, TLS...). Secrets are never stored.

@@ -72,29 +72,29 @@
 <div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Installation</div>
 <h1>Install on Kubernetes</h1>
 <p>The Helm chart ships inside the image. Copy it out first:</p>
-<pre><code class="language-bash">docker create --name dbpulse-chart atyadb/atyadb-sight:6.8.0
-docker cp dbpulse-chart:/opt/dbpulse/deploy/helm/dbpulse-hub ./dbpulse-hub
-docker rm dbpulse-chart
+<pre><code class="language-bash">docker create --name atyadb-sight-chart atyadb/atyadb-sight:6.8.0
+docker cp atyadb-sight-chart:/opt/atyadb-sight/deploy/helm/atyadb-sight ./atyadb-sight
+docker rm atyadb-sight-chart
 </code></pre>
 <h2 id="install">Install</h2>
-<pre><code class="language-bash">helm install dbpulse ./dbpulse-hub \
-  --namespace dbpulse --create-namespace \
+<pre><code class="language-bash">helm install atyadb-sight ./atyadb-sight \
+  --namespace atyadb-sight --create-namespace \
   --set image.repository=atyadb/atyadb-sight \
   --set image.tag=6.8.0
 </code></pre>
 <p>Set both image values, because the chart's defaults expect an image in your own registry. When the install finishes, Helm prints the commands for reading the setup token and opening the hub.</p>
 <h2 id="publish-it-with-an-ingress">Publish it with an ingress</h2>
-<pre><code class="language-bash">helm upgrade --install dbpulse ./dbpulse-hub \
-  --namespace dbpulse \
+<pre><code class="language-bash">helm upgrade --install atyadb-sight ./atyadb-sight \
+  --namespace atyadb-sight \
   --set image.repository=atyadb/atyadb-sight \
   --set image.tag=6.8.0 \
   --set ingress.enabled=true \
   --set ingress.className=nginx \
-  --set ingress.host=dbpulse.company.com \
+  --set ingress.host=sight.company.com \
   --set ingress.tls.enabled=true \
-  --set ingress.tls.secretName=dbpulse-tls
+  --set ingress.tls.secretName=atyadb-sight-tls
 </code></pre>
-<p><code>dbpulse-tls</code> is a <code>kubernetes.io/tls</code> secret that you create, or that cert-manager creates for you.</p>
+<p><code>atyadb-sight-tls</code> is a <code>kubernetes.io/tls</code> secret that you create, or that cert-manager creates for you.</p>
 <h2 id="chart-values">Chart values</h2>
 <div class="tw"><table>
 <thead>
@@ -128,7 +128,7 @@ docker rm dbpulse-chart
 <tr>
 <td><code>envFromSecret</code></td>
 <td>empty</td>
-<td>Existing secret holding <code>DBPULSE_SECRET_KEY</code> and <code>DBPULSE_API_TOKEN</code>.</td>
+<td>Existing secret holding <code>ATYADB_SECRET_KEY</code> and <code>ATYADB_API_TOKEN</code>.</td>
 </tr>
 <tr>
 <td><code>persistence.size</code></td>
@@ -158,15 +158,15 @@ docker rm dbpulse-chart
 </tbody>
 </table></div>
 <h2 id="keep-secrets-out-of-values-files">Keep secrets out of values files</h2>
-<pre><code class="language-bash">kubectl -n dbpulse create secret generic dbpulse-env \
-  --from-literal=DBPULSE_SECRET_KEY='&lt;your key&gt;'
+<pre><code class="language-bash">kubectl -n atyadb-sight create secret generic atyadb-sight-env \
+  --from-literal=ATYADB_SECRET_KEY='&lt;your key&gt;'
 </code></pre>
-<p>Then add <code>--set envFromSecret=dbpulse-env</code>. <a href="configuration.html#generate-an-encryption-key">Generate a key</a> first.</p>
+<p>Then add <code>--set envFromSecret=atyadb-sight-env</code>. <a href="configuration.html#generate-an-encryption-key">Generate a key</a> first.</p>
 <h2 id="clusters-without-internet-access">Clusters without internet access</h2>
 <p>Push the image to your internal registry, then point <code>image.repository</code> at it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Back up the volume</p>
-<p>The persistent volume claim holds the store and, unless you set <code>DBPULSE_SECRET_KEY</code>, the only copy of the encryption key.</p>
+<p>The persistent volume claim holds the store and, unless you set <code>ATYADB_SECRET_KEY</code>, the only copy of the encryption key.</p>
 </div>
 <nav class="pager" aria-label="Pages"><a class="pv" href="install-windows.html"><small>Previous</small>Windows</a><a class="nx" href="install-offline.html"><small>Next</small>Offline install</a></nav>
 </main>

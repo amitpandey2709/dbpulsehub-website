@@ -5,7 +5,7 @@ Connecting a database takes two steps: create a read-only login on it, then add 
 
 ## 1. Create the read-only login
 
-Each engine has a script that creates a least-privilege account called `dbpulse`. A DBA runs it once. Open the page for your engine to see the script and the settings that go with it:
+Each engine has a script that creates a least-privilege account called `atyadb`. A DBA runs it once. Open the page for your engine to see the script and the settings that go with it:
 
 | Engine | Default port | Run the script as |
 |---|---|---|

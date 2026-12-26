@@ -23,7 +23,7 @@ performance_schema = ON
 
 ## Add it to the hub
 
-Choose **MySQL**, **MariaDB** or **Percona Server**, then enter the host, port 3306 and user `dbpulse`.
+Choose **MySQL**, **MariaDB** or **Percona Server**, then enter the host, port 3306 and user `atyadb`.
 
 ## What is collected
 

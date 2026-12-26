@@ -38,7 +38,7 @@ Post each run to the API at the end of your backup job:
 
 ```bash
 curl -X POST $HUB/api/backups \
-  -H "Authorization: Bearer $DBPULSE_API_TOKEN" \
+  -H "Authorization: Bearer $ATYADB_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
         "server": "orders-pg-01",

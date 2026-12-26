@@ -83,7 +83,7 @@
 // clusterMonitor: serverStatus, hostInfo, getCmdLineOpts, replSetGetStatus, currentOp, getLog, oplog stats
 // readAnyDatabase: listDatabases + dbStats for the inventory (drop it to see only database names/sizes)
 db.getSiblingDB(&quot;admin&quot;).createUser({
-  user: &quot;dbpulse&quot;,
+  user: &quot;atyadb&quot;,
   pwd: passwordPrompt(),
   roles: [
     { role: &quot;clusterMonitor&quot;, db: &quot;admin&quot; },
@@ -96,17 +96,17 @@ db.getSiblingDB(&quot;admin&quot;).createUser({
 // usersInfo { forAllDBs: true } is authorized against the cluster resource, so viewUser is granted there as well
 // (without it the scan cannot list users; v6.3.2 fix). Existing installs: run the updateRole() below once.
 db.getSiblingDB(&quot;admin&quot;).createRole({
-  role: &quot;dbpulseUserViewer&quot;,
+  role: &quot;atyadbUserViewer&quot;,
   privileges: [
     { resource: { db: &quot;&quot;, collection: &quot;&quot; }, actions: [&quot;viewUser&quot;, &quot;viewRole&quot;] },
     { resource: { cluster: true }, actions: [&quot;viewUser&quot;] },
   ],
   roles: [],
 });
-//   db.getSiblingDB(&quot;admin&quot;).updateRole(&quot;dbpulseUserViewer&quot;, { privileges: [
+//   db.getSiblingDB(&quot;admin&quot;).updateRole(&quot;atyadbUserViewer&quot;, { privileges: [
 //     { resource: { db: &quot;&quot;, collection: &quot;&quot; }, actions: [&quot;viewUser&quot;, &quot;viewRole&quot;] },
 //     { resource: { cluster: true }, actions: [&quot;viewUser&quot;] }] });
-db.getSiblingDB(&quot;admin&quot;).grantRolesToUser(&quot;dbpulse&quot;, [{ role: &quot;dbpulseUserViewer&quot;, db: &quot;admin&quot; }]);
+db.getSiblingDB(&quot;admin&quot;).grantRolesToUser(&quot;atyadb&quot;, [{ role: &quot;atyadbUserViewer&quot;, db: &quot;admin&quot; }]);
 // Query performance (v5.0): reads the database profiler (system.profile) of the databases you want analysed and runs
 // explain (covered by readAnyDatabase). Enable the profiler for slow operations on each of those databases, e.g.
 //   db.getSiblingDB(&quot;shop&quot;).setProfilingLevel(1, { slowms: 100 })
@@ -114,16 +114,16 @@ db.getSiblingDB(&quot;admin&quot;).grantRolesToUser(&quot;dbpulse&quot;, [{ role
 const profiledDbs = []; // e.g. [&quot;shop&quot;, &quot;catalog&quot;]
 if (profiledDbs.length) {
   db.getSiblingDB(&quot;admin&quot;).createRole({
-    role: &quot;dbpulseProfileReader&quot;,
+    role: &quot;atyadbProfileReader&quot;,
     privileges: profiledDbs.map((d) =&gt; ({ resource: { db: d, collection: &quot;system.profile&quot; }, actions: [&quot;find&quot;] })),
     roles: [],
   });
-  db.getSiblingDB(&quot;admin&quot;).grantRolesToUser(&quot;dbpulse&quot;, [{ role: &quot;dbpulseProfileReader&quot;, db: &quot;admin&quot; }]);
+  db.getSiblingDB(&quot;admin&quot;).grantRolesToUser(&quot;atyadb&quot;, [{ role: &quot;atyadbProfileReader&quot;, db: &quot;admin&quot; }]);
 }
 // Schema history (v5.1) reads listCollections options (views, JSON-schema validators; fingerprinted only) - covered
 // by readAnyDatabase. Backups (v5.3) read the oplog window from local.oplog.rs (first and last entry only), which
 // clusterMonitor allows on replica-set members. MongoDB keeps no backup catalog: report mongodump / snapshot runs
-// with scripts/dbpulse_backup_report.py.
+// with scripts/atyadb_backup_report.py.
 </code></pre>
 </div>
 <p><code>readAnyDatabase</code> lets the account read documents. The hub uses it for the inventory and for <code>explain</code>. If you remove it, you see database names and sizes only.</p>

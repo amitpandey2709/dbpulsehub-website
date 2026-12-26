@@ -11,8 +11,8 @@ Pin a version number in production. The `latest` tag moves with each release.
 
 ## 6.8.0
 
-- **New name:** DB Pulse Hub is now AtyaDB Sight, and Virtual DBA is now AtyaDB Control. Features, prices and licence keys are the same.
-- **New image:** `atyadb/atyadb-sight`. Change the image name in your Compose file, Helm values or `docker run` command when you upgrade. Your data volume, `DBPULSE_*` settings and monitoring users stay as they are.
+- **Refreshed branding and a new Docker image.** Features, prices and licence keys are unchanged.
+- **New image:** `atyadb/atyadb-sight`. Change the image name in your Compose file, Helm values or `docker run` command when you upgrade. Your data volume, settings and monitoring users stay as they are.
 
 ## 6.7.10
 

@@ -78,8 +78,8 @@
 <div class="script-n">cockroachdb_monitoring_user.sql</div>
 <pre><code class="language-sql">-- Least-privilege CockroachDB account for AtyaDB Sight (CockroachDB 23.1+).
 -- Run as root or a member of admin. Replace the password (or use client certificates: omit WITH PASSWORD and
--- issue a client cert for dbpulse with `cockroach cert create-client dbpulse`).
-CREATE USER IF NOT EXISTS dbpulse WITH PASSWORD 'change-me';
+-- issue a client cert for atyadb with `cockroach cert create-client atyadb`).
+CREATE USER IF NOT EXISTS atyadb WITH PASSWORD 'change-me';
 
 -- Cluster-wide, read-only system privileges (no data access, no admin):
 --   VIEWACTIVITY          crdb_internal.cluster_sessions / cluster_queries / cluster_transactions / cluster_locks,
@@ -88,19 +88,19 @@ CREATE USER IF NOT EXISTS dbpulse WITH PASSWORD 'change-me';
 --   VIEWCLUSTERSETTING    SHOW ALL CLUSTER SETTINGS
 --   VIEWJOB               crdb_internal.jobs (failed / paused jobs, BACKUP jobs)
 --   VIEWSYSTEMTABLE       system tables behind SHOW SCHEDULES and SHOW USERS
-GRANT SYSTEM VIEWACTIVITY, VIEWCLUSTERMETADATA, VIEWCLUSTERSETTING, VIEWJOB, VIEWSYSTEMTABLE TO dbpulse;
+GRANT SYSTEM VIEWACTIVITY, VIEWCLUSTERMETADATA, VIEWCLUSTERSETTING, VIEWJOB, VIEWSYSTEMTABLE TO atyadb;
 
 -- CockroachDB 26.x restricts crdb_internal / system tables. AtyaDB Sight never sets allow_unsafe_internals; it
 -- reads information_schema.crdb_* views and the allow-listed crdb_internal activity tables instead. The grants above
 -- are sufficient (verified on v26.4.2). Password-hash types (system.users) are not visible there and are skipped.
 
 -- Optional: cap the account's connections.
--- ALTER ROLE dbpulse WITH CONNECTION LIMIT 5;
+-- ALTER ROLE atyadb WITH CONNECTION LIMIT 5;
 
 -- Query performance (v6.5.0)
 --  * Statement statistics come from crdb_internal.statement_statistics (VIEWACTIVITY), no extension needed.
 --  * EXPLAIN needs SELECT on the tables of the statement. Grant it per database you want plans for:
--- GRANT SELECT ON ALL TABLES IN DATABASE &lt;dbname&gt; TO dbpulse;   -- 23.2+: ALTER DEFAULT PRIVILEGES for new tables
+-- GRANT SELECT ON ALL TABLES IN DATABASE &lt;dbname&gt; TO atyadb;   -- 23.2+: ALTER DEFAULT PRIVILEGES for new tables
 --    EXPLAIN ANALYZE runs only read-only statements, inside BEGIN READ ONLY ... ROLLBACK with statement_timeout.
 
 -- Security &amp; Compliance
@@ -115,7 +115,7 @@ GRANT SYSTEM VIEWACTIVITY, VIEWCLUSTERMETADATA, VIEWCLUSTERSETTING, VIEWJOB, VIE
 </div>
 <p>These system privileges give no access to your data.</p>
 <h2 id="optional-allow-execution-plans">Optional: allow execution plans</h2>
-<pre><code class="language-sql">GRANT SELECT ON ALL TABLES IN DATABASE shop TO dbpulse;
+<pre><code class="language-sql">GRANT SELECT ON ALL TABLES IN DATABASE shop TO atyadb;
 </code></pre>
 <p>Run this in each database whose queries you want explained. It lets the account read those tables.</p>
 <h2 id="add-it-to-the-hub">Add it to the hub</h2>

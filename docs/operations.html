@@ -71,7 +71,7 @@
 <main class="doc">
 <div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Installation</div>
 <h1>Operate and upgrade</h1>
-<p>The commands below assume a container called <code>dbpulse-hub</code>. If you followed the Quickstart, yours is called <code>dbpulse</code>. For the <a href="deployment.html">production stack</a>, use the Compose versions.</p>
+<p>The commands below assume a container called <code>atyadb-sight</code>, as created by the Quickstart and the installer. For the <a href="deployment.html">production stack</a>, use the Compose versions.</p>
 <h2 id="start-stop-and-view-logs">Start, stop and view logs</h2>
 <div class="tw"><table>
 <thead>
@@ -84,23 +84,23 @@
 <tbody>
 <tr>
 <td>Stop</td>
-<td><code>docker stop dbpulse-hub</code></td>
+<td><code>docker stop atyadb-sight</code></td>
 <td><code>docker compose -f docker-compose.prod.yml stop</code></td>
 </tr>
 <tr>
 <td>Start</td>
-<td><code>docker start dbpulse-hub</code></td>
+<td><code>docker start atyadb-sight</code></td>
 <td><code>docker compose -f docker-compose.prod.yml start</code></td>
 </tr>
 <tr>
 <td>Restart</td>
-<td><code>docker restart dbpulse-hub</code></td>
+<td><code>docker restart atyadb-sight</code></td>
 <td><code>docker compose -f docker-compose.prod.yml restart</code></td>
 </tr>
 <tr>
 <td>Logs</td>
-<td><code>docker logs -f dbpulse-hub</code></td>
-<td><code>docker compose -f docker-compose.prod.yml logs -f dbpulse</code></td>
+<td><code>docker logs -f atyadb-sight</code></td>
+<td><code>docker compose -f docker-compose.prod.yml logs -f atyadb-sight</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -115,24 +115,24 @@ docker compose -f docker-compose.prod.yml up -d
 <p><strong>Kubernetes:</strong> run <code>helm upgrade</code> with the new <code>image.tag</code>.</p>
 <p>Afterwards, reload open browser tabs and check the version under <strong>Help → Self monitoring</strong>.</p>
 <h2 id="back-up-the-hub">Back up the hub</h2>
-<p>The data volume holds the store and, unless you set <code>DBPULSE_SECRET_KEY</code>, the only copy of the encryption key. Stop the hub so the files are consistent:</p>
-<pre><code class="language-bash">docker stop dbpulse-hub
-docker run --rm -v dbpulse-data:/data:ro -v &quot;$PWD&quot;:/backup alpine \
-  tar czf /backup/dbpulse-data.tgz -C /data .
-docker start dbpulse-hub
+<p>The data volume holds the store and, unless you set <code>ATYADB_SECRET_KEY</code>, the only copy of the encryption key. Stop the hub so the files are consistent:</p>
+<pre><code class="language-bash">docker stop atyadb-sight
+docker run --rm -v atyadb-sight-data:/data:ro -v &quot;$PWD&quot;:/backup alpine \
+  tar czf /backup/atyadb-sight-data.tgz -C /data .
+docker start atyadb-sight
 </code></pre>
 <p>Protect the archive as you would the hub itself. It can contain everything needed to decrypt the stored database passwords.</p>
 <div class="admonition note">
 <p class="admonition-title">Volume names under Compose</p>
-<p>Compose puts the project name in front of the volume, for example <code>dbpulse_dbpulse-data</code>. Run <code>docker volume ls</code> to see yours.</p>
+<p>Compose puts the project name in front of the volume, for example <code>atyadb-sight_atyadb-sight-data</code>. Run <code>docker volume ls</code> to see yours.</p>
 </div>
 <h2 id="restore-the-hub">Restore the hub</h2>
 <p>Restore into an empty volume, then start a hub that uses it:</p>
-<pre><code class="language-bash">docker volume create dbpulse-restored
-docker run --rm -v dbpulse-restored:/data -v &quot;$PWD&quot;:/backup alpine \
-  tar xzf /backup/dbpulse-data.tgz -C /data
+<pre><code class="language-bash">docker volume create atyadb-sight-restored
+docker run --rm -v atyadb-sight-restored:/data -v &quot;$PWD&quot;:/backup alpine \
+  tar xzf /backup/atyadb-sight-data.tgz -C /data
 </code></pre>
-<p>If you set <code>DBPULSE_SECRET_KEY</code>, the restored hub must use the same value.</p>
+<p>If you set <code>ATYADB_SECRET_KEY</code>, the restored hub must use the same value.</p>
 <h2 id="renew-the-https-certificate">Renew the HTTPS certificate</h2>
 <p>Replace the two files in <code>deploy/nginx/certs/</code>, then run <code>docker compose -f docker-compose.prod.yml restart nginx</code>.</p>
 <h2 id="watch-the-hub-itself">Watch the hub itself</h2>

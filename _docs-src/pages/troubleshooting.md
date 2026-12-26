@@ -3,7 +3,7 @@ desc: Fix common AtyaDB Sight problems: connection errors, missing statistics, s
 
 ## The hub does not start
 
-Read the log with `docker logs dbpulse-hub`.
+Read the log with `docker logs atyadb-sight`.
 
 | Symptom | Fix |
 |---|---|
@@ -30,7 +30,7 @@ The token exists only until the first admin is created. If the file is missing, 
 To test the network from inside the container:
 
 ```bash
-docker exec dbpulse-hub python -c "import socket; socket.create_connection(('db.example.com', 5432), 5); print('reachable')"
+docker exec atyadb-sight python -c "import socket; socket.create_connection(('db.example.com', 5432), 5); print('reachable')"
 ```
 
 ## Statements are missing
@@ -56,7 +56,7 @@ Open **More → Health** on the instance and look for **probes skipped**. It lis
 
 ## I am signed out straight after signing in
 
-The browser is dropping the cookie. This happens with `DBPULSE_COOKIE_SECURE=1` on a plain HTTP address. Use HTTPS, or set it back to `auto`.
+The browser is dropping the cookie. This happens with `ATYADB_COOKIE_SECURE=1` on a plain HTTP address. Use HTTPS, or set it back to `auto`.
 
 ## My account is locked
 

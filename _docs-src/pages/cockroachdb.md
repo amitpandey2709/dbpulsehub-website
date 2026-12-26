@@ -14,7 +14,7 @@ These system privileges give no access to your data.
 ## Optional: allow execution plans
 
 ```sql
-GRANT SELECT ON ALL TABLES IN DATABASE shop TO dbpulse;
+GRANT SELECT ON ALL TABLES IN DATABASE shop TO atyadb;
 ```
 
 Run this in each database whose queries you want explained. It lets the account read those tables.

@@ -53,7 +53,7 @@
 <!-- HERO -->
 <section class="hero2" style="padding-top:30px">
   <div class="wrap">
-    <a class="news" href="/docs/releases.html" style="margin:0 0 44px"><b>AtyaDB Sight 6.8.0 is now available</b><span>DB Pulse Hub is now AtyaDB Sight, with a new Docker image and the same features, prices and licence keys. <i>Read the release notes &rarr;</i></span></a>
+    <a class="news" href="/docs/releases.html" style="margin:0 0 44px"><b>AtyaDB Sight 6.8.0 is now available</b><span>A new Docker image, with the same features, prices and licence keys. <i>Read the release notes &rarr;</i></span></a>
     <div class="cols">
       <div>
         <h1>Watch, fix and run your databases on <span class="grad">your own servers</span></h1>
@@ -333,7 +333,7 @@
       email:f.email.value.trim(),company:f.company.value.trim(),
       reason:(f.querySelector('input[name=reason]:checked')||{}).value||'Not specified',
       ts:new Date().toISOString()};
-    try{sessionStorage.setItem('dbpulse_lead',JSON.stringify(lead));}catch(_){}
+    try{sessionStorage.setItem('atyadb_lead',JSON.stringify(lead));}catch(_){}
     if(WEB3FORMS_KEY && WEB3FORMS_KEY!=='YOUR_ACCESS_KEY'){
       try{
         fetch('https://api.web3forms.com/submit',{
@@ -352,7 +352,7 @@
       }catch(_){}
     }
     var dest='downloads.html';
-    try{dest=sessionStorage.getItem('dbpulse_return')||dest;sessionStorage.removeItem('dbpulse_return');}catch(_){}
+    try{dest=sessionStorage.getItem('atyadb_return')||dest;sessionStorage.removeItem('atyadb_return');}catch(_){}
     window.location.href=dest;
   });
 })();

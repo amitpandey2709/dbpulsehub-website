@@ -125,25 +125,25 @@
 <p>Run the hub inside the same private network as the databases and use their private endpoints. The hub warns you when a managed endpoint resolves to a public address. SSH tunnels are not supported.</p>
 <h2 id="postgresql">PostgreSQL</h2>
 <p>For RDS, Aurora, Azure Database, Cloud SQL and AlloyDB. Run as the service's admin user:</p>
-<pre><code class="language-sql">CREATE ROLE dbpulse WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
-GRANT pg_monitor TO dbpulse;
+<pre><code class="language-sql">CREATE ROLE atyadb WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
+GRANT pg_monitor TO atyadb;
 
 -- Optional: execution plans on PostgreSQL 14+. Allows reading table data.
--- GRANT pg_read_all_data TO dbpulse;
+-- GRANT pg_read_all_data TO atyadb;
 </code></pre>
 <p>Enable <code>pg_stat_statements</code> through the DB parameter group, server parameters or database flags. On Azure, also allow it in <code>azure.extensions</code>. Restart, then run <code>CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code>.</p>
 <h2 id="mysql">MySQL</h2>
 <p>For RDS, Aurora, Azure Database and Cloud SQL. Run as the service's admin user:</p>
-<pre><code class="language-sql">CREATE USER 'dbpulse'@'%' IDENTIFIED BY 'change-me' REQUIRE SSL WITH MAX_USER_CONNECTIONS 5;
-GRANT PROCESS, REPLICATION CLIENT ON *.* TO 'dbpulse'@'%';
-GRANT REPLICATION SLAVE ON *.* TO 'dbpulse'@'%';   -- optional: find replicas from the source
-GRANT SELECT ON *.* TO 'dbpulse'@'%';
-GRANT SHOW VIEW ON *.* TO 'dbpulse'@'%';
+<pre><code class="language-sql">CREATE USER 'atyadb'@'%' IDENTIFIED BY 'change-me' REQUIRE SSL WITH MAX_USER_CONNECTIONS 5;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO 'atyadb'@'%';
+GRANT REPLICATION SLAVE ON *.* TO 'atyadb'@'%';   -- optional: find replicas from the source
+GRANT SELECT ON *.* TO 'atyadb'@'%';
+GRANT SHOW VIEW ON *.* TO 'atyadb'@'%';
 </code></pre>
 <p>Turn on <code>performance_schema</code> in the parameter group, server parameters or flags, then restart. See <a href="mysql.html">MySQL</a> for a tighter alternative to <code>SELECT ON *.*</code>.</p>
 <h2 id="mongodb">MongoDB</h2>
 <p><strong>Atlas</strong> does not allow creating users from <code>mongosh</code>. Use the Atlas console or its CLI:</p>
-<pre><code class="language-bash">atlas dbusers create --username dbpulse --password '&lt;change-me&gt;' \
+<pre><code class="language-bash">atlas dbusers create --username atyadb --password '&lt;change-me&gt;' \
   --role clusterMonitor@admin,readAnyDatabase@admin --projectId &lt;project-id&gt;
 </code></pre>
 <p>Add the hub to the project's IP access list or use a private endpoint. Then paste the <code>mongodb+srv://</code> address into the hub and select <strong>Resolve members</strong>.</p>

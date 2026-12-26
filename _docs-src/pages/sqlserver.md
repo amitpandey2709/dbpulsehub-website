@@ -17,13 +17,13 @@ In each database whose queries you want explained:
 
 ```sql
 USE [YourDatabase];
-CREATE USER [dbpulse] FOR LOGIN [dbpulse];
-GRANT SHOWPLAN TO [dbpulse];
+CREATE USER [atyadb] FOR LOGIN [atyadb];
+GRANT SHOWPLAN TO [atyadb];
 ```
 
 ## Add it to the hub
 
-Enter the host, port 1433, login `dbpulse` and database `master`. Register every replica of an availability group and the hub joins them into one cluster.
+Enter the host, port 1433, login `atyadb` and database `master`. Register every replica of an availability group and the hub joins them into one cluster.
 
 ## What is collected
 

@@ -1,9 +1,9 @@
 title: FAQ
 desc: Common questions about AtyaDB Sight: agents, privacy, load on your databases, licences, sign-on and support.
 
-## Is this the same product as DB Pulse Hub?
+## Is this a rebranded product?
 
-Yes. AtyaDB Sight is the new name for DB Pulse Hub, and AtyaDB Control is the new name for Virtual DBA. Settings, database user names and licence keys still contain `dbpulse`, `DBPULSE_` or `DBP1-`, so existing installs keep working without changes.
+Yes. AtyaDB Sight and AtyaDB Control are refreshed names for established products. Your existing settings, database users and licence keys keep working without any changes.
 
 ## Do I need to install agents?
 

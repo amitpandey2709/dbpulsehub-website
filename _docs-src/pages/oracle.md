@@ -17,7 +17,7 @@ Run as `SYSDBA`. **Option A** creates one common user in the root container that
 Plans of statements that have already run need nothing extra. To explain a statement you type in, the user needs `READ` on its tables:
 
 ```sql
-GRANT READ ON shop.orders TO C##DBPULSE;
+GRANT READ ON shop.orders TO C##ATYADB;
 ```
 
 ## Add it to the hub
@@ -26,8 +26,8 @@ Enter the host, port 1521 and the **service name**:
 
 | Service | User | You see |
 |---|---|---|
-| The root service, for example `ORCLCDB` | `C##DBPULSE` | Every pluggable database |
-| A pluggable database, for example `ORCLPDB1` | `DBPULSE` | That database only |
+| The root service, for example `ORCLCDB` | `C##ATYADB` | Every pluggable database |
+| A pluggable database, for example `ORCLPDB1` | `ATYADB` | That database only |
 
 For encrypted connections, use a TCPS listener port with `require`, `verify-ca` or `verify-full`.
 
