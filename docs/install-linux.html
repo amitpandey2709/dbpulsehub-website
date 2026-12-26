@@ -101,7 +101,7 @@ chmod +x install.sh
 <tr>
 <td><code>--name N</code></td>
 <td>Container name</td>
-<td><code>dbpulse-hub</code></td>
+<td><code>atyadb-sight</code></td>
 </tr>
 <tr>
 <td><code>--registry R</code></td>
@@ -115,21 +115,21 @@ chmod +x install.sh
 </tr>
 </tbody>
 </table></div>
-<p>You can also set <code>DBPULSE_PORT</code>, <code>DBPULSE_TAG</code>, <code>DBPULSE_NAME</code>, <code>DBPULSE_REGISTRY</code>, <code>DBPULSE_IMAGE</code> and <code>DBPULSE_VOLUME</code> in the environment.</p>
+<p>You can also set <code>ATYADB_PORT</code>, <code>ATYADB_TAG</code>, <code>ATYADB_NAME</code>, <code>ATYADB_REGISTRY</code>, <code>ATYADB_IMAGE</code> and <code>ATYADB_VOLUME</code> in the environment.</p>
 <h2 id="use-docker-directly">Use Docker directly</h2>
-<pre><code class="language-bash">docker run -d --name dbpulse-hub \
+<pre><code class="language-bash">docker run -d --name atyadb-sight \
   -p 8080:8080 \
-  -v dbpulse-data:/data \
+  -v atyadb-sight-data:/data \
   --restart unless-stopped \
   atyadb/atyadb-sight:6.8.0
 
-docker exec dbpulse-hub cat /data/first-admin-token.txt
+docker exec atyadb-sight cat /data/first-admin-token.txt
 </code></pre>
-<p>Add settings with <code>-e</code>, for example <code>-e DBPULSE_DEFAULT_SCHEDULE=15</code>. They are listed in <a href="configuration.html">Configuration</a>.</p>
+<p>Add settings with <code>-e</code>, for example <code>-e ATYADB_DEFAULT_SCHEDULE=15</code>. They are listed in <a href="configuration.html">Configuration</a>.</p>
 <h2 id="remove-the-hub">Remove the hub</h2>
 <pre><code class="language-bash">./install.sh uninstall
 </code></pre>
-<p>This removes the container and keeps the data volume. To delete all history and stored settings as well, run <code>docker volume rm dbpulse-data</code>. That cannot be undone.</p>
+<p>This removes the container and keeps the data volume. To delete all history and stored settings as well, run <code>docker volume rm atyadb-sight-data</code>. That cannot be undone.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="install.html"><small>Previous</small>Overview</a><a class="nx" href="install-windows.html"><small>Next</small>Windows</a></nav>
 </main>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#use-the-installer-script">Use the installer script</a><a href="#use-docker-directly">Use Docker directly</a><a href="#remove-the-hub">Remove the hub</a></nav>

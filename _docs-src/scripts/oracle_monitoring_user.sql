@@ -11,42 +11,42 @@
 
 -- =====================================================================================================================
 -- Option A (multitenant, recommended): one COMMON user in CDB$ROOT that sees every PDB.
--- Register the server in AtyaDB Sight with the CDB service name (e.g. ORCLCDB / FREE) and user C##DBPULSE.
+-- Register the server in AtyaDB Sight with the CDB service name (e.g. ORCLCDB / FREE) and user C##ATYADB.
 -- =====================================================================================================================
 -- ALTER SESSION SET CONTAINER = CDB$ROOT;
-CREATE USER C##DBPULSE IDENTIFIED BY "ChangeMe_Str0ng_Pass" CONTAINER = ALL;
-GRANT CREATE SESSION TO C##DBPULSE CONTAINER = ALL;
+CREATE USER C##ATYADB IDENTIFIED BY "ChangeMe_Str0ng_Pass" CONTAINER = ALL;
+GRANT CREATE SESSION TO C##ATYADB CONTAINER = ALL;
 -- read access to the data dictionary and V$ / GV$ views (no table data, no password hashes)
-GRANT SELECT_CATALOG_ROLE TO C##DBPULSE CONTAINER = ALL;
+GRANT SELECT_CATALOG_ROLE TO C##ATYADB CONTAINER = ALL;
 -- let the CDB-level V$ / CDB_* views return rows for every PDB, not only CDB$ROOT
-ALTER USER C##DBPULSE SET CONTAINER_DATA = ALL CONTAINER = CURRENT;
-ALTER USER C##DBPULSE PROFILE DEFAULT;
+ALTER USER C##ATYADB SET CONTAINER_DATA = ALL CONTAINER = CURRENT;
+ALTER USER C##ATYADB PROFILE DEFAULT;
 -- Security scan: accounts still using Oracle's default passwords (the view shows names only, never hashes) and the
 -- unified-audit policy configuration (AUDIT_VIEWER also allows reading UNIFIED_AUDIT_TRAIL; the hub only reads the
 -- policy views). Both are optional - without them those two checks report "not evaluated".
-GRANT SELECT ON SYS.DBA_USERS_WITH_DEFPWD TO C##DBPULSE CONTAINER = ALL;
-GRANT AUDIT_VIEWER TO C##DBPULSE CONTAINER = ALL;
+GRANT SELECT ON SYS.DBA_USERS_WITH_DEFPWD TO C##ATYADB CONTAINER = ALL;
+GRANT AUDIT_VIEWER TO C##ATYADB CONTAINER = ALL;
 
 -- Optional: SELECT_CATALOG_ROLE is a role, and roles are not used by definer-rights code. If your security policy
 -- prefers a system privilege instead, use (it still excludes password hashes on 12c+):
---   GRANT SELECT ANY DICTIONARY TO C##DBPULSE CONTAINER = ALL;
+--   GRANT SELECT ANY DICTIONARY TO C##ATYADB CONTAINER = ALL;
 
 -- =====================================================================================================================
 -- Option B: a LOCAL user in one PDB (or in a non-CDB). The hub then sees that PDB only.
 -- Register the server with the PDB service name (e.g. ORCLPDB1 / FREEPDB1).
 -- =====================================================================================================================
 -- ALTER SESSION SET CONTAINER = FREEPDB1;
--- CREATE USER DBPULSE IDENTIFIED BY "ChangeMe_Str0ng_Pass";
--- GRANT CREATE SESSION TO DBPULSE;
--- GRANT SELECT_CATALOG_ROLE TO DBPULSE;
--- GRANT SELECT ON SYS.DBA_USERS_WITH_DEFPWD TO DBPULSE;
--- GRANT AUDIT_VIEWER TO DBPULSE;
+-- CREATE USER ATYADB IDENTIFIED BY "ChangeMe_Str0ng_Pass";
+-- GRANT CREATE SESSION TO ATYADB;
+-- GRANT SELECT_CATALOG_ROLE TO ATYADB;
+-- GRANT SELECT ON SYS.DBA_USERS_WITH_DEFPWD TO ATYADB;
+-- GRANT AUDIT_VIEWER TO ATYADB;
 
 -- =====================================================================================================================
 -- EXPLAIN of ad-hoc statements (Query tuning): EXPLAIN PLAN needs the privileges the statement needs (SELECT on the
 -- tables). Plans of statements that already ran are read from V$SQL_PLAN and need nothing extra. Only if you want
 -- EXPLAIN of ad-hoc statements, grant READ (not SELECT: no row locks) on the application tables you choose, e.g.:
---   GRANT READ ON shop.orders TO C##DBPULSE;
+--   GRANT READ ON shop.orders TO C##ATYADB;
 -- =====================================================================================================================
 
 -- Data Guard: a mounted (not open) physical standby only accepts SYSDG / SYSDBA logins, so the hub reads standby

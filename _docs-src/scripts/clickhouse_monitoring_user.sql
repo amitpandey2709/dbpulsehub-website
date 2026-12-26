@@ -6,35 +6,35 @@
 
 -- readonly = 2: no INSERT / DDL / ALTER, but per-query settings are allowed. AtyaDB Sight sets
 -- max_execution_time and query_id on its own queries, which readonly = 1 would reject.
-CREATE SETTINGS PROFILE IF NOT EXISTS dbpulse_readonly SETTINGS
+CREATE SETTINGS PROFILE IF NOT EXISTS atyadb_readonly SETTINGS
     readonly = 2,
     max_execution_time = 30,
     max_memory_usage = 2000000000,
     log_queries = 1;
 
-CREATE USER IF NOT EXISTS dbpulse
+CREATE USER IF NOT EXISTS atyadb
     IDENTIFIED WITH sha256_password BY 'change-me'
     -- HOST IP '10.0.0.0/8'          -- restrict to the AtyaDB Sight host / network
-    SETTINGS PROFILE 'dbpulse_readonly';
+    SETTINGS PROFILE 'atyadb_readonly';
 
 -- Monitoring: system tables (metrics, events, parts, merges, mutations, replicas, clusters, Keeper connection,
 -- disks, query_log, backups / backup_log, dictionaries, errors, server_settings, ...).
-GRANT SELECT ON system.* TO dbpulse;
+GRANT SELECT ON system.* TO atyadb;
 
 -- Object inventory and schema-change history: names of databases, tables, columns and dictionaries
 -- (system.tables / system.columns only list objects the user may SHOW). No data access.
-GRANT SHOW DATABASES, SHOW TABLES, SHOW COLUMNS, SHOW DICTIONARIES ON *.* TO dbpulse;
+GRANT SHOW DATABASES, SHOW TABLES, SHOW COLUMNS, SHOW DICTIONARIES ON *.* TO atyadb;
 
 -- Security & Compliance: users, roles, grants, quotas, row policies and settings profiles
 -- (system.users / system.grants / system.role_grants / system.quotas / ...). Password hashes are never readable.
-GRANT SHOW USERS, SHOW ROLES, SHOW QUOTAS, SHOW ROW POLICIES, SHOW SETTINGS PROFILES ON *.* TO dbpulse;
+GRANT SHOW USERS, SHOW ROLES, SHOW QUOTAS, SHOW ROW POLICIES, SHOW SETTINGS PROFILES ON *.* TO atyadb;
 
 -- Query performance (v6.5.3)
 --  * Statement statistics come from system.query_log (enabled by default; log_queries = 1), grouped by
 --    normalized_query_hash. No extra privilege beyond SELECT ON system.*.
 --  * EXPLAIN / EXPLAIN ESTIMATE / "measure" need SELECT on the tables of the statement. Grant it per database you
 --    want plans for:
--- GRANT SELECT ON <db>.* TO dbpulse;
+-- GRANT SELECT ON <db>.* TO atyadb;
 --    "Measure" runs only a single SELECT with FORMAT Null and max_execution_time = 30 - never INSERT, DDL,
 --    table functions (url, s3, file, remote ...) or INTO OUTFILE.
 
@@ -42,10 +42,10 @@ GRANT SHOW USERS, SHOW ROLES, SHOW QUOTAS, SHOW ROW POLICIES, SHOW SETTINGS PROF
 -- config.xml, otherwise from system.backups (since the last server start only).
 
 -- users.xml alternative (no SQL access control):
---   <users><dbpulse>
+--   <users><atyadb>
 --     <password_sha256_hex>...</password_sha256_hex>
---     <profile>dbpulse_readonly</profile>          <!-- profile with <readonly>2</readonly> -->
+--     <profile>atyadb_readonly</profile>          <!-- profile with <readonly>2</readonly> -->
 --     <networks><ip>10.0.0.0/8</ip></networks>
 --     <grants><query>GRANT SELECT ON system.*</query><query>GRANT SHOW ON *.*</query>
 --             <query>GRANT SHOW ACCESS ON *.*</query></grants>
---   </dbpulse></users>
+--   </atyadb></users>

@@ -165,7 +165,7 @@
 <tr>
 <td>Backup detection</td>
 <td>5 minutes</td>
-<td><code>DBPULSE_BACKUP_INTERVAL</code></td>
+<td><code>ATYADB_BACKUP_INTERVAL</code></td>
 </tr>
 <tr>
 <td>Security scan</td>
@@ -182,7 +182,7 @@
 <li>It never reads or stores password hashes, only their type.</li>
 </ul>
 <h2 id="how-stored-credentials-are-protected">How stored credentials are protected</h2>
-<p>Database passwords and notification secrets are encrypted with a Fernet key. The key comes from <code>DBPULSE_SECRET_KEY</code>, or from <code>/data/secret.key</code>, which the hub creates on first start. If you lose the key, the stored passwords cannot be recovered, so <a href="operations.html#back-up-the-hub">back it up</a>.</p>
+<p>Database passwords and notification secrets are encrypted with a Fernet key. The key comes from <code>ATYADB_SECRET_KEY</code>, or from <code>/data/secret.key</code>, which the hub creates on first start. If you lose the key, the stored passwords cannot be recovered, so <a href="operations.html#back-up-the-hub">back it up</a>.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="getting-started.html"><small>Previous</small>Quickstart</a><a class="nx" href="cookbook.html"><small>Next</small>Cookbook</a></nav>
 </main>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#components">Components</a><a href="#network-connections">Network connections</a><a href="#how-often-data-is-collected">How often data is collected</a><a href="#what-the-hub-never-does">What the hub never does</a><a href="#how-stored-credentials-are-protected">How stored credentials are protected</a></nav>

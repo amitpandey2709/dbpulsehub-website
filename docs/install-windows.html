@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 <tr>
 <td><code>-Name N</code></td>
 <td>Container name</td>
-<td><code>dbpulse-hub</code></td>
+<td><code>atyadb-sight</code></td>
 </tr>
 <tr>
 <td><code>-Registry R</code></td>
@@ -116,8 +116,8 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 install
 </table></div>
 <p>If port 8080 is taken, choose another: <code>.\install.ps1 install -Port 9000</code>.</p>
 <h2 id="use-docker-directly">Use Docker directly</h2>
-<pre><code class="language-powershell">docker run -d --name dbpulse-hub -p 8080:8080 -v dbpulse-data:/data --restart unless-stopped atyadb/atyadb-sight:6.8.0
-docker exec dbpulse-hub cat /data/first-admin-token.txt
+<pre><code class="language-powershell">docker run -d --name atyadb-sight -p 8080:8080 -v atyadb-sight-data:/data --restart unless-stopped atyadb/atyadb-sight:6.8.0
+docker exec atyadb-sight cat /data/first-admin-token.txt
 </code></pre>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
@@ -127,7 +127,7 @@ docker exec dbpulse-hub cat /data/first-admin-token.txt
 <h2 id="remove-the-hub">Remove the hub</h2>
 <pre><code class="language-powershell">.\install.ps1 uninstall
 </code></pre>
-<p>The data volume is kept. <code>docker volume rm dbpulse-data</code> deletes it for good.</p>
+<p>The data volume is kept. <code>docker volume rm atyadb-sight-data</code> deletes it for good.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="install-linux.html"><small>Previous</small>Linux</a><a class="nx" href="install-kubernetes.html"><small>Next</small>Kubernetes</a></nav>
 </main>
 <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#use-the-installer-script">Use the installer script</a><a href="#use-docker-directly">Use Docker directly</a><a href="#good-to-know">Good to know</a><a href="#remove-the-hub">Remove the hub</a></nav>

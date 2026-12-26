@@ -73,9 +73,9 @@
 <h1>API and automation</h1>
 <p>Everything the web app does goes through a JSON API. Your hub also serves an interactive reference at <code>/docs</code>.</p>
 <h2 id="authenticate">Authenticate</h2>
-<p>Set <code>DBPULSE_API_TOKEN</code> on the hub to a long random value, for example from <code>openssl rand -hex 32</code>. Then send it as a bearer token:</p>
-<pre><code class="language-bash">export HUB=https://dbpulse.company.com
-curl -H &quot;Authorization: Bearer $DBPULSE_API_TOKEN&quot; $HUB/api/overview
+<p>Set <code>ATYADB_API_TOKEN</code> on the hub to a long random value, for example from <code>openssl rand -hex 32</code>. Then send it as a bearer token:</p>
+<pre><code class="language-bash">export HUB=https://sight.company.com
+curl -H &quot;Authorization: Bearer $ATYADB_API_TOKEN&quot; $HUB/api/overview
 </code></pre>
 <div class="admonition warning">
 <p class="admonition-title">The token has admin rights</p>
@@ -84,7 +84,7 @@ curl -H &quot;Authorization: Bearer $DBPULSE_API_TOKEN&quot; $HUB/api/overview
 <h2 id="record-a-deployment">Record a deployment</h2>
 <p>Post an event after each release and it appears on the charts and in <strong>Event history</strong>:</p>
 <pre><code class="language-bash">curl -X POST $HUB/api/events \
-  -H &quot;Authorization: Bearer $DBPULSE_API_TOKEN&quot; \
+  -H &quot;Authorization: Bearer $ATYADB_API_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{
         &quot;event_id&quot;: &quot;deploy-1234&quot;,

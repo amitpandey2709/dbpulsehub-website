@@ -93,9 +93,9 @@
 <p>The API enforces the roles as well as the pages.</p>
 <h2 id="create-the-first-admin">Create the first admin</h2>
 <p>A new hub shows a set-up screen that asks for a one-time token. Read it from the data volume:</p>
-<pre><code class="language-bash">docker exec dbpulse-hub cat /data/first-admin-token.txt
+<pre><code class="language-bash">docker exec atyadb-sight cat /data/first-admin-token.txt
 </code></pre>
-<p>The token is deleted once the admin exists. For unattended installs, set <code>DBPULSE_ADMIN_USER</code> and <code>DBPULSE_ADMIN_PASSWORD</code> instead.</p>
+<p>The token is deleted once the admin exists. For unattended installs, set <code>ATYADB_ADMIN_USER</code> and <code>ATYADB_ADMIN_PASSWORD</code> instead.</p>
 <h2 id="add-people">Add people</h2>
 <ol>
 <li>Open <strong>Settings → Users &amp; sign-ins</strong>.</li>
@@ -109,7 +109,7 @@
 <p><strong>Users &amp; sign-ins</strong> also lists sign-ins, failures and account changes: who, when and from which address. Entries are kept for 180 days.</p>
 <h2 id="reset-a-lost-password">Reset a lost password</h2>
 <p>Another admin can reset it on <strong>Users &amp; sign-ins</strong>. If nobody can sign in, reset it on the server that runs the hub.</p>
-<pre><code class="language-bash">docker exec -it dbpulse-hub python scripts/dbpulse_reset_password.py --user admin
+<pre><code class="language-bash">docker exec -it atyadb-sight python scripts/atyadb_reset_password.py --user admin
 </code></pre>
 <p>You are asked for the new password twice. The account is also unlocked and enabled again. In place of <code>--user admin</code> you can use:</p>
 <div class="tw"><table>

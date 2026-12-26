@@ -48,7 +48,7 @@ Enter the hub's own address on the same page to put links in the messages. Faile
 
 ## Check a webhook signature
 
-If you set a signing secret, each request has an `X-DBPulse-Signature` header. It is `sha256=` followed by the HMAC-SHA256 of the raw request body:
+If you set a signing secret, each request has an `X-AtyaDB-Signature` header. It is `sha256=` followed by the HMAC-SHA256 of the raw request body:
 
 ```python
 import hashlib, hmac

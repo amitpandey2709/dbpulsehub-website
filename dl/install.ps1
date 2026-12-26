@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Online install:   .\install.ps1 install
-  Offline install:  .\install.ps1 install -Offline dbpulse-bundle-6.8.0.tgz
+  Offline install:  .\install.ps1 install -Offline atyadb-sight-bundle-6.8.0.tgz
   Make a bundle:    .\install.ps1 bundle          (run on an internet-connected machine)
 
   The bundle is the offline equivalent of a package repository: a tarball holding the hub's Docker
@@ -16,12 +16,12 @@ param(
   [Parameter(Position = 0)][ValidateSet('install', 'bundle', 'uninstall', 'help')][string]$Command = 'help',
   [Parameter(Position = 1)][string]$BundleOut,
   [string]$Offline,
-  [int]$Port = $(if ($env:DBPULSE_PORT) { [int]$env:DBPULSE_PORT } else { 8080 }),
-  [string]$Tag = $(if ($env:DBPULSE_TAG) { $env:DBPULSE_TAG } else { '6.8.0' }),
-  [string]$Image = $(if ($env:DBPULSE_IMAGE) { $env:DBPULSE_IMAGE } else { 'atyadb-sight' }),
-  [string]$Name = $(if ($env:DBPULSE_NAME) { $env:DBPULSE_NAME } else { 'dbpulse-hub' }),
-  [string]$Volume = $(if ($env:DBPULSE_VOLUME) { $env:DBPULSE_VOLUME } else { 'dbpulse-data' }),
-  [string]$Registry = $(if ($env:DBPULSE_REGISTRY) { $env:DBPULSE_REGISTRY } else { 'atyadb' })
+  [int]$Port = $(if ($env:ATYADB_PORT) { [int]$env:ATYADB_PORT } else { 8080 }),
+  [string]$Tag = $(if ($env:ATYADB_TAG) { $env:ATYADB_TAG } else { '6.8.0' }),
+  [string]$Image = $(if ($env:ATYADB_IMAGE) { $env:ATYADB_IMAGE } else { 'atyadb-sight' }),
+  [string]$Name = $(if ($env:ATYADB_NAME) { $env:ATYADB_NAME } else { 'atyadb-sight' }),
+  [string]$Volume = $(if ($env:ATYADB_VOLUME) { $env:ATYADB_VOLUME } else { 'atyadb-sight-data' }),
+  [string]$Registry = $(if ($env:ATYADB_REGISTRY) { $env:ATYADB_REGISTRY } else { 'atyadb' })
 )
 
 $ErrorActionPreference = 'Stop'
@@ -46,13 +46,13 @@ Usage:
   .\install.ps1 bundle  [out.tgz]
   .\install.ps1 uninstall
 
-Environment overrides: DBPULSE_IMAGE, DBPULSE_TAG, DBPULSE_PORT, DBPULSE_NAME, DBPULSE_VOLUME, DBPULSE_REGISTRY
+Environment overrides: ATYADB_IMAGE, ATYADB_TAG, ATYADB_PORT, ATYADB_NAME, ATYADB_VOLUME, ATYADB_REGISTRY
 "@ | Write-Host
 }
 
 function Invoke-Bundle {
   Need-Docker
-  $out = if ($BundleOut) { $BundleOut } else { "dbpulse-bundle-$Tag.tgz" }
+  $out = if ($BundleOut) { $BundleOut } else { "atyadb-sight-bundle-$Tag.tgz" }
   $img = Ref
   docker image inspect $img *> $null
   if ($LASTEXITCODE -ne 0) { Say "Image $img not present locally; pulling it..."; docker pull $img; if ($LASTEXITCODE -ne 0) { Die "pull failed" } }
@@ -98,7 +98,7 @@ function Invoke-Install {
 
   Say "Starting the hub ..."
   docker run -d --name $Name -p "$($Port):8080" `
-    -e DBPULSE_AUTH=1 -e DBPULSE_COOKIE_SECURE=auto `
+    -e ATYADB_AUTH=1 -e ATYADB_COOKIE_SECURE=auto `
     -v "$($Volume):/data" --restart unless-stopped $img *> $null
   if ($LASTEXITCODE -ne 0) { Die "docker run failed" }
 

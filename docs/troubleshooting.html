@@ -72,7 +72,7 @@
 <div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Reference</div>
 <h1>Troubleshooting</h1>
 <h2 id="the-hub-does-not-start">The hub does not start</h2>
-<p>Read the log with <code>docker logs dbpulse-hub</code>.</p>
+<p>Read the log with <code>docker logs atyadb-sight</code>.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -137,7 +137,7 @@
 </tbody>
 </table></div>
 <p>To test the network from inside the container:</p>
-<pre><code class="language-bash">docker exec dbpulse-hub python -c &quot;import socket; socket.create_connection(('db.example.com', 5432), 5); print('reachable')&quot;
+<pre><code class="language-bash">docker exec atyadb-sight python -c &quot;import socket; socket.create_connection(('db.example.com', 5432), 5); print('reachable')&quot;
 </code></pre>
 <h2 id="statements-are-missing">Statements are missing</h2>
 <ul>
@@ -157,7 +157,7 @@
 <li>On a large estate, give the hub more CPU or lengthen the sampling interval.</li>
 </ol>
 <h2 id="i-am-signed-out-straight-after-signing-in">I am signed out straight after signing in</h2>
-<p>The browser is dropping the cookie. This happens with <code>DBPULSE_COOKIE_SECURE=1</code> on a plain HTTP address. Use HTTPS, or set it back to <code>auto</code>.</p>
+<p>The browser is dropping the cookie. This happens with <code>ATYADB_COOKIE_SECURE=1</code> on a plain HTTP address. Use HTTPS, or set it back to <code>auto</code>.</p>
 <h2 id="my-account-is-locked">My account is locked</h2>
 <p>Wait 15 minutes, ask an admin to unlock it, or <a href="admin.html#reset-a-lost-password">use the reset script</a>.</p>
 <h2 id="the-disk-is-filling-up">The disk is filling up</h2>

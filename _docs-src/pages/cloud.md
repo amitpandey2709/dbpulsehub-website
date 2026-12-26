@@ -34,11 +34,11 @@ Run the hub inside the same private network as the databases and use their priva
 For RDS, Aurora, Azure Database, Cloud SQL and AlloyDB. Run as the service's admin user:
 
 ```sql
-CREATE ROLE dbpulse WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
-GRANT pg_monitor TO dbpulse;
+CREATE ROLE atyadb WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
+GRANT pg_monitor TO atyadb;
 
 -- Optional: execution plans on PostgreSQL 14+. Allows reading table data.
--- GRANT pg_read_all_data TO dbpulse;
+-- GRANT pg_read_all_data TO atyadb;
 ```
 
 Enable `pg_stat_statements` through the DB parameter group, server parameters or database flags. On Azure, also allow it in `azure.extensions`. Restart, then run `CREATE EXTENSION IF NOT EXISTS pg_stat_statements;`.
@@ -48,11 +48,11 @@ Enable `pg_stat_statements` through the DB parameter group, server parameters or
 For RDS, Aurora, Azure Database and Cloud SQL. Run as the service's admin user:
 
 ```sql
-CREATE USER 'dbpulse'@'%' IDENTIFIED BY 'change-me' REQUIRE SSL WITH MAX_USER_CONNECTIONS 5;
-GRANT PROCESS, REPLICATION CLIENT ON *.* TO 'dbpulse'@'%';
-GRANT REPLICATION SLAVE ON *.* TO 'dbpulse'@'%';   -- optional: find replicas from the source
-GRANT SELECT ON *.* TO 'dbpulse'@'%';
-GRANT SHOW VIEW ON *.* TO 'dbpulse'@'%';
+CREATE USER 'atyadb'@'%' IDENTIFIED BY 'change-me' REQUIRE SSL WITH MAX_USER_CONNECTIONS 5;
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO 'atyadb'@'%';
+GRANT REPLICATION SLAVE ON *.* TO 'atyadb'@'%';   -- optional: find replicas from the source
+GRANT SELECT ON *.* TO 'atyadb'@'%';
+GRANT SHOW VIEW ON *.* TO 'atyadb'@'%';
 ```
 
 Turn on `performance_schema` in the parameter group, server parameters or flags, then restart. See [MySQL](mysql.html) for a tighter alternative to `SELECT ON *.*`.
@@ -62,7 +62,7 @@ Turn on `performance_schema` in the parameter group, server parameters or flags,
 **Atlas** does not allow creating users from `mongosh`. Use the Atlas console or its CLI:
 
 ```bash
-atlas dbusers create --username dbpulse --password '<change-me>' \
+atlas dbusers create --username atyadb --password '<change-me>' \
   --role clusterMonitor@admin,readAnyDatabase@admin --projectId <project-id>
 ```
 

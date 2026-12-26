@@ -33,14 +33,14 @@ Without `pg_stat_statements` the hub cannot rank your queries.
 `EXPLAIN` needs `SELECT` on the tables in the statement. On PostgreSQL 14 and later you can grant it for everything:
 
 ```sql
-GRANT pg_read_all_data TO dbpulse;
+GRANT pg_read_all_data TO atyadb;
 ```
 
 This lets the account read table data, so decide whether your policy allows it. Everything except plans works without it.
 
 ## Add it to the hub
 
-Choose **PostgreSQL** and enter the host, port 5432, user `dbpulse` and a database name. To see objects in several databases, make sure the role can connect to each one.
+Choose **PostgreSQL** and enter the host, port 5432, user `atyadb` and a database name. To see objects in several databases, make sure the role can connect to each one.
 
 ## What is collected
 

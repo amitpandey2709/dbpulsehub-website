@@ -154,7 +154,7 @@
 </table></div>
 <p>Enter the hub's own address on the same page to put links in the messages. Failed deliveries are tried up to three times and listed under <strong>Recent deliveries</strong>. Secrets are stored encrypted and never shown again.</p>
 <h2 id="check-a-webhook-signature">Check a webhook signature</h2>
-<p>If you set a signing secret, each request has an <code>X-DBPulse-Signature</code> header. It is <code>sha256=</code> followed by the HMAC-SHA256 of the raw request body:</p>
+<p>If you set a signing secret, each request has an <code>X-AtyaDB-Signature</code> header. It is <code>sha256=</code> followed by the HMAC-SHA256 of the raw request body:</p>
 <pre><code class="language-python">import hashlib, hmac
 
 def is_valid(body: bytes, header: str, secret: str) -&gt; bool:

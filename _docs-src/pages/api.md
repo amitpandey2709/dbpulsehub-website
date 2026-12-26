@@ -5,11 +5,11 @@ Everything the web app does goes through a JSON API. Your hub also serves an int
 
 ## Authenticate
 
-Set `DBPULSE_API_TOKEN` on the hub to a long random value, for example from `openssl rand -hex 32`. Then send it as a bearer token:
+Set `ATYADB_API_TOKEN` on the hub to a long random value, for example from `openssl rand -hex 32`. Then send it as a bearer token:
 
 ```bash
-export HUB=https://dbpulse.company.com
-curl -H "Authorization: Bearer $DBPULSE_API_TOKEN" $HUB/api/overview
+export HUB=https://sight.company.com
+curl -H "Authorization: Bearer $ATYADB_API_TOKEN" $HUB/api/overview
 ```
 
 !!! warning "The token has admin rights"
@@ -21,7 +21,7 @@ Post an event after each release and it appears on the charts and in **Event his
 
 ```bash
 curl -X POST $HUB/api/events \
-  -H "Authorization: Bearer $DBPULSE_API_TOKEN" \
+  -H "Authorization: Bearer $ATYADB_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
         "event_id": "deploy-1234",

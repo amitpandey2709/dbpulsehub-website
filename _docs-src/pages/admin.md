@@ -15,10 +15,10 @@ The API enforces the roles as well as the pages.
 A new hub shows a set-up screen that asks for a one-time token. Read it from the data volume:
 
 ```bash
-docker exec dbpulse-hub cat /data/first-admin-token.txt
+docker exec atyadb-sight cat /data/first-admin-token.txt
 ```
 
-The token is deleted once the admin exists. For unattended installs, set `DBPULSE_ADMIN_USER` and `DBPULSE_ADMIN_PASSWORD` instead.
+The token is deleted once the admin exists. For unattended installs, set `ATYADB_ADMIN_USER` and `ATYADB_ADMIN_PASSWORD` instead.
 
 ## Add people
 
@@ -40,7 +40,7 @@ The hub will not let you delete, disable or demote the last active admin.
 Another admin can reset it on **Users & sign-ins**. If nobody can sign in, reset it on the server that runs the hub.
 
 ```bash
-docker exec -it dbpulse-hub python scripts/dbpulse_reset_password.py --user admin
+docker exec -it atyadb-sight python scripts/atyadb_reset_password.py --user admin
 ```
 
 You are asked for the new password twice. The account is also unlocked and enabled again. In place of `--user admin` you can use:

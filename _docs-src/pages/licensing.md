@@ -18,7 +18,7 @@ Keys issued before version 6.7.10 still add to the two instances that were free 
 ## Register a key
 
 1. Sign in as an admin and open **Settings → Licences**.
-2. Select **Register key** and paste the key, which begins with `DBP1-`.
+2. Select **Register key** and paste the key, which begins with `ATYA1-`.
 
 The new allowance applies at once. Keys add up, so you can register another one later. When a new key replaces an old one, delete the old key. The **Covers** column shows which products a key unlocks.
 

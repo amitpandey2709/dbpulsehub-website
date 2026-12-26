@@ -12,9 +12,9 @@ This guide gets you from nothing to one monitored database. It suits a trial on 
 ## 1. Run the hub
 
 ```bash
-docker run -d --name dbpulse \
+docker run -d --name atyadb-sight \
   -p 8080:8080 \
-  -v dbpulse-data:/data \
+  -v atyadb-sight-data:/data \
   --restart unless-stopped \
   atyadb/atyadb-sight:6.8.0
 ```
@@ -26,7 +26,7 @@ In Windows PowerShell, put the command on one line without the backslashes.
 On first start the hub writes a one-time token to its data volume. It stops anyone who merely reaches the page from claiming the hub.
 
 ```bash
-docker exec dbpulse cat /data/first-admin-token.txt
+docker exec atyadb-sight cat /data/first-admin-token.txt
 ```
 
 ## 3. Create the first admin
@@ -42,8 +42,8 @@ The token file is deleted once the admin exists.
 Each engine has a ready-made script that creates a read-only login. For PostgreSQL, a superuser runs:
 
 ```sql
-CREATE ROLE dbpulse WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
-GRANT pg_monitor TO dbpulse;
+CREATE ROLE atyadb WITH LOGIN PASSWORD 'change-me' CONNECTION LIMIT 5;
+GRANT pg_monitor TO atyadb;
 ```
 
 For other engines, open the matching page under [Monitored databases](databases.html).

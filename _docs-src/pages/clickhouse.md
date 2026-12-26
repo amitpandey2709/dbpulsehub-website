@@ -12,7 +12,7 @@ Run with `clickhouse-client` as a user that may manage access. On a cluster, add
 ## Optional: allow execution plans
 
 ```sql
-GRANT SELECT ON shop.* TO dbpulse;
+GRANT SELECT ON shop.* TO atyadb;
 ```
 
 The hub needs this to run `EXPLAIN` on queries against those tables. It lets the account read them.
