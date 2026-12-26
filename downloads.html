@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Downloads — AtyaDB Sight releases</title>
+<title>Downloads — AtyaDB releases</title>
 <meta name="robots" content="noindex" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%93%8A</text></svg>" />
 <link rel="stylesheet" href="docs/docs.css" />
@@ -41,6 +41,9 @@
   table.rel th[aria-sort=ascending] .arr,table.rel th[aria-sort=descending] .arr{opacity:1;color:var(--brand2)}
   table.rel tbody tr:hover{background:rgba(255,255,255,.03)}
   table.rel td{color:#cfd6ea}
+  .prod{font-weight:600}
+  .prod.sight{color:#8fd6c4}
+  .prod.control{color:#9cc2ff}
   .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}
   .pill.img{color:#8fd6c4;border-color:#20514a;background:rgba(56,214,176,.08)}
   .pill.scr{color:#9cc2ff;border-color:#27406e;background:rgba(79,140,255,.08)}
@@ -102,10 +105,10 @@
 
 <div class="band"><div class="wrap">
   <div class="eyebrow">Downloads</div>
-  <h1>AtyaDB Sight releases</h1>
-  <p>All container images and install tooling for Linux, Windows and Kubernetes.</p>
+  <h1>AtyaDB releases</h1>
+  <p>Every AtyaDB Sight and AtyaDB Control build — container images and install tooling for Linux, Windows and Kubernetes.</p>
   <div class="actions">
-    <a href="https://hub.docker.com/r/atyadb/atyadb-sight" target="_blank" rel="noopener">Docker Hub</a>
+    <a href="https://hub.docker.com/u/atyadb" target="_blank" rel="noopener">Docker Hub</a>
     <a href="docs/install-kubernetes.html">Kubernetes deploy YAML</a>
     <a href="docs/install-offline.html">Air-gapped bundle</a>
     <a href="#platforms">Supported platforms</a>
@@ -113,16 +116,21 @@
 </div></div>
 
 <div class="wrap sec">
-  <h2 class="h" id="docker">Get the container image</h2>
-  <p class="muted">The hub runs as a single container. Pull the image, then follow the install guide for your platform to start it.</p>
+  <h2 class="h" id="docker">Get the container images</h2>
+  <p class="muted">Each product runs as a single container. Pull the image, then follow the install guide for your platform to start it.</p>
+  <p class="muted" style="margin:12px 0 4px"><strong style="color:#fff">AtyaDB Sight</strong> — monitoring hub (Free plan monitors 1 instance)</p>
   <div class="pull">
-    <code id="pullcmd">docker pull atyadb/atyadb-sight:6.8.0</code>
-    <button onclick="(function(b){navigator.clipboard&amp;&amp;navigator.clipboard.writeText(document.getElementById('pullcmd').textContent);b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);})(this)">Copy</button>
+    <code id="pullSight">docker pull atyadb/atyadb-sight:6.8.0</code>
+    <button onclick="copyPull('pullSight',this)">Copy</button>
   </div>
-  <p class="muted">The Free plan monitors 1 instance. A licence key raises the limit — see <a href="buy.html">pricing</a>.</p>
+  <p class="muted" style="margin:12px 0 4px"><strong style="color:#fff">AtyaDB Control</strong> — automation (licensed per server — see <a href="buy.html">pricing</a>)</p>
+  <div class="pull">
+    <code id="pullControl">docker pull atyadb/atyadb-control:0.16.4</code>
+    <button onclick="copyPull('pullControl',this)">Copy</button>
+  </div>
 
   <h2 class="h" id="releases">All releases</h2>
-  <p class="muted">Every server build for Windows and Linux. Filter by platform or type, or search for a version.</p>
+  <p class="muted">Every server build for Windows and Linux, for both products. Filter by product, platform or type, or search for a version.</p>
 
   <div class="dt">
     <div class="dt-top">
@@ -130,13 +138,15 @@
         <label>Show
           <select id="pageSize"><option>10</option><option>25</option><option>50</option><option value="1000">All</option></select>
           entries</label>
+        <label>Product
+          <select id="fProduct"><option value="">All</option></select></label>
         <label>Platform
           <select id="fPlatform"><option value="">All</option></select></label>
         <label>Type
           <select id="fType"><option value="">All</option></select></label>
       </div>
       <div class="dt-ctl">
-        <label>Search <input id="search" type="search" placeholder="e.g. 6.8.0 or Windows" aria-label="Search releases"></label>
+        <label>Search <input id="search" type="search" placeholder="e.g. 0.16.4 or Windows" aria-label="Search releases"></label>
       </div>
     </div>
 
@@ -144,6 +154,7 @@
       <thead><tr>
         <th data-key="date" aria-sort="descending">Date <span class="arr">&#9660;</span></th>
         <th data-key="version">Version <span class="arr">&#9650;&#9660;</span></th>
+        <th data-key="product">Product <span class="arr">&#9650;&#9660;</span></th>
         <th data-key="platform">Platform <span class="arr">&#9650;&#9660;</span></th>
         <th data-key="type">Type <span class="arr">&#9650;&#9660;</span></th>
         <th>Get</th>
@@ -162,31 +173,41 @@
     </div>
   </div>
 
-  <p class="muted">After starting the hub, open <strong style="color:#fff">http://localhost:8080</strong> and create your admin account. For production (HTTPS behind a reverse proxy) follow the <a href="docs/deployment.html">deployment guide</a>.</p>
+  <p class="muted">After starting a product, open its address (Sight on <strong style="color:#fff">:8080</strong>, Control on <strong style="color:#fff">:8090</strong>) and create your admin account. For production (HTTPS behind a reverse proxy) follow the <a href="docs/deployment.html">deployment guide</a>.</p>
 
   <h2 class="h" id="platforms">Supported databases</h2>
   <div class="engines">
     <div>PostgreSQL</div><div>MySQL / MariaDB</div><div>MongoDB</div><div>Redis</div>
     <div>CockroachDB</div><div>SQL Server</div><div>Oracle</div><div>ClickHouse</div>
   </div>
-  <p class="muted" style="margin-top:14px">Requirements: Docker Engine (Linux) or Docker Desktop (Windows), or a Kubernetes cluster. The hub connects to your databases over the network with a read-only user — nothing is installed on the database servers.</p>
+  <p class="muted" style="margin-top:14px">Requirements: Docker Engine (Linux) or Docker Desktop (Windows), or a Kubernetes cluster. Sight connects with a read-only user; Control connects with an executor login — in both cases nothing is installed on the database servers.</p>
 </div>
 
-<footer><div class="wrap">&copy; <span id="yr"></span> AtyaDB Sight &middot; <a href="/">atyadb.com</a></div></footer>
+<footer><div class="wrap">&copy; <span id="yr"></span> AtyaDB &middot; <a href="/">atyadb.com</a></div></footer>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
+function copyPull(id, b){ try{ navigator.clipboard.writeText(document.getElementById(id).textContent); b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy'; },1500); }catch(e){} }
 
-/* ---- release data (dates from the hub release commits) ------------------- */
+/* ---- release data (dates from the product release commits) --------------- */
 var RELEASES = [
-  {date:'2026-12-24', version:'6.8.0',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'#680'},
-  {date:'2026-12-24', version:'6.8.0',  platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install.ps1', download:true},     notes:'#680'},
-  {date:'2026-12-24', version:'6.8.0',  platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install.sh', download:true},      notes:'#680'},
-  {date:'2026-12-24', version:'6.8.0',  platform:'Kubernetes',            type:'Helm chart',       get:{label:'Instructions', href:'docs/install-kubernetes.html'}, notes:'#680'},
-  {date:'2026-12-24', version:'6.8.0',  platform:'Docker Compose',        type:'Production stack', get:{label:'Guide', href:'docs/deployment.html'},                notes:'#680'},
-  {date:'2026-12-24', version:'6.7.10', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'#6710'},
-  {date:'2026-12-24', version:'6.7.9',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'#679'},
-  {date:'2026-12-17', version:'6.7.8',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'#678'}
+  // AtyaDB Sight
+  {date:'2026-12-24', version:'6.8.0',  product:'AtyaDB Sight',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'docs/releases.html#680'},
+  {date:'2026-12-24', version:'6.8.0',  product:'AtyaDB Sight',  platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install.ps1', download:true},     notes:'docs/releases.html#680'},
+  {date:'2026-12-24', version:'6.8.0',  product:'AtyaDB Sight',  platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install.sh', download:true},      notes:'docs/releases.html#680'},
+  {date:'2026-12-24', version:'6.8.0',  product:'AtyaDB Sight',  platform:'Kubernetes',            type:'Helm chart',       get:{label:'Instructions', href:'docs/install-kubernetes.html'}, notes:'docs/releases.html#680'},
+  {date:'2026-12-24', version:'6.8.0',  product:'AtyaDB Sight',  platform:'Docker Compose',        type:'Production stack', get:{label:'Guide', href:'docs/deployment.html'},                notes:'docs/releases.html#680'},
+  {date:'2026-12-24', version:'6.7.10', product:'AtyaDB Sight',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'docs/releases.html#6710'},
+  {date:'2026-12-24', version:'6.7.9',  product:'AtyaDB Sight',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'docs/releases.html#679'},
+  {date:'2026-12-17', version:'6.7.8',  product:'AtyaDB Sight',  platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                        notes:'docs/releases.html#678'},
+  // AtyaDB Control
+  {date:'2026-12-26', version:'0.16.4', product:'AtyaDB Control', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0164'},
+  {date:'2026-12-26', version:'0.16.4', product:'AtyaDB Control', platform:'Windows (PowerShell)',  type:'Installer script', get:{label:'Download', href:'dl/install-control.ps1', download:true}, notes:'docs/releases-control.html#0164'},
+  {date:'2026-12-26', version:'0.16.4', product:'AtyaDB Control', platform:'Linux (shell)',         type:'Installer script', get:{label:'Download', href:'dl/install-control.sh', download:true},  notes:'docs/releases-control.html#0164'},
+  {date:'2026-12-25', version:'0.16.3', product:'AtyaDB Control', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0163'},
+  {date:'2026-12-25', version:'0.16.2', product:'AtyaDB Control', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0162'},
+  {date:'2026-12-25', version:'0.16.1', product:'AtyaDB Control', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0161'},
+  {date:'2026-12-25', version:'0.16.0', product:'AtyaDB Control', platform:'Docker · Linux x86-64', type:'Container image', get:{label:'Pull command', href:'#docker'},                             notes:'docs/releases-control.html#0160'}
 ];
 var PILL = {'Container image':'img','Installer script':'scr','Helm chart':'helm','Production stack':'stack'};
 
@@ -201,18 +222,21 @@ function fillOptions(id, key){
     var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o);
   });
 }
+fillOptions('fProduct','product');
 fillOptions('fPlatform','platform');
 fillOptions('fType','type');
 
 function filtered(){
-  var p = document.getElementById('fPlatform').value,
+  var pr = document.getElementById('fProduct').value,
+      p = document.getElementById('fPlatform').value,
       t = document.getElementById('fType').value,
       q = document.getElementById('search').value.trim().toLowerCase();
   return RELEASES.filter(function(r){
+    if (pr && r.product !== pr) return false;
     if (p && r.platform !== p) return false;
     if (t && r.type !== t) return false;
     if (q){
-      var hay = (r.date+' '+r.version+' '+r.platform+' '+r.type).toLowerCase();
+      var hay = (r.date+' '+r.version+' '+r.product+' '+r.platform+' '+r.type).toLowerCase();
       if (hay.indexOf(q) === -1) return false;
     }
     return true;
@@ -232,19 +256,21 @@ function render(){
   var start = (page - 1) * size, slice = rows.slice(start, start + size);
   body.innerHTML = '';
   if (!slice.length){
-    body.innerHTML = '<tr><td colspan="6" class="dt-empty">No releases match your filters.</td></tr>';
+    body.innerHTML = '<tr><td colspan="7" class="dt-empty">No releases match your filters.</td></tr>';
   } else {
     slice.forEach(function(r){
       var tr = document.createElement('tr');
       var dl = r.get.download ? ' download' : '';
       var ext = /^https?:/.test(r.get.href) ? ' target="_blank" rel="noopener"' : '';
+      var pcls = r.product.indexOf('Control') > -1 ? 'control' : 'sight';
       tr.innerHTML =
         '<td>'+r.date+'</td>'+
         '<td><strong style="color:#fff">'+r.version+'</strong></td>'+
+        '<td><span class="prod '+pcls+'">'+r.product+'</span></td>'+
         '<td>'+r.platform+'</td>'+
         '<td><span class="pill '+PILL[r.type]+'">'+r.type+'</span></td>'+
         '<td><a class="dlbtn" href="'+r.get.href+'"'+dl+ext+'>'+r.get.label+'</a></td>'+
-        '<td><a href="docs/releases.html'+r.notes+'">Read release notes</a></td>';
+        '<td><a href="'+r.notes+'">Read release notes</a></td>';
       body.appendChild(tr);
     });
   }
@@ -265,7 +291,7 @@ document.querySelectorAll('#relTable th[data-key]').forEach(function(th){
     page = 1; render();
   });
 });
-['pageSize','fPlatform','fType','search'].forEach(function(id){
+['pageSize','fProduct','fPlatform','fType','search'].forEach(function(id){
   document.getElementById(id).addEventListener('input', function(){ page = 1; render(); });
 });
 document.getElementById('prev').addEventListener('click', function(){ if (page > 1){ page--; render(); } });
