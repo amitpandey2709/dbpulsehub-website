@@ -13,15 +13,18 @@
   .pricing-hero .eyebrow{margin-bottom:8px}
   .pricing-hero h1{font-size:clamp(30px,5vw,46px);color:#fff;margin:0 0 10px;letter-spacing:-.5px}
   .pricing-hero p.lead{color:var(--muted);font-size:17px;max-width:680px;margin:0 auto}
-  /* Product chooser cards (same look as the homepage "AtyaDB" platform cards) */
-  .pchoose{padding:4px 0 0}
-  .pchoose .pf-sub{margin-bottom:0}
-  .pf-item{appearance:none;background:none;border:2px solid transparent;width:100%;font:inherit;text-align:left;cursor:pointer;
-    padding:10px;border-radius:22px;transition:border-color .15s,background .15s,box-shadow .15s}
-  .pf-item:hover{background:#f4f8ff}
-  .pf-item[aria-selected="true"]{border-color:#1f7fe5;background:#eef5ff;box-shadow:0 10px 30px rgba(31,127,229,.12)}
-  .pf-item[aria-selected="true"] .pf-btn{background:#175bb3}
-  .pf-item .pf-btn:after{content:" \2193";font-weight:700}
+  /* Product toggle buttons (severalnines-style: icon + name, selected = outlined) */
+  .switch{display:flex;gap:16px;justify-content:center;margin:30px auto 6px;max-width:760px;flex-wrap:wrap}
+  .switch button{appearance:none;flex:1 1 320px;display:flex;align-items:center;justify-content:center;gap:13px;
+    padding:18px 22px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);color:#fff;
+    font-weight:800;font-size:20px;letter-spacing:-.2px;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+  .switch button:hover{border-color:#5b6a86}
+  .switch button .ic{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+  .switch button .ic.obs{background:#16a34a}
+  .switch button .ic.ops{background:#1f6fd6}
+  .switch button .ic svg{width:21px;height:21px;display:block}
+  .switch button[aria-selected="true"]{border-color:#fff;box-shadow:0 0 0 1px #fff,0 10px 30px rgba(0,0,0,.25)}
+  @media(max-width:700px){.switch button{font-size:18px;padding:16px 18px}}
   .pane{display:none}
   .pane.active{display:block;animation:fade .2s ease}
   @keyframes fade{from{opacity:.4}to{opacity:1}}
@@ -81,40 +84,21 @@
   </div>
 </div></header>
 
-<!-- HERO -->
+<!-- HERO + PRODUCT TOGGLE -->
 <section class="pricing-hero"><div class="wrap">
   <div class="eyebrow">Pricing</div>
   <h1>Choose your product</h1>
-  <p class="lead">Licences are verified offline — no phone-home. Prices are in US dollars, and paying for a year gives you two months free.</p>
-</div></section>
-
-<!-- PRODUCT CHOOSER CARDS -->
-<section class="pchoose"><div class="wrap">
-  <div class="pf">
-    <h2>AtyaDB</h2>
-    <p class="pf-tag">Intelligent Database Platform</p>
-    <p class="pf-sub">Pick a product to see its pricing — click a card and its plans appear below.</p>
-    <div class="pf-grid" role="tablist" aria-label="Choose a product">
-      <button type="button" class="pf-item" data-p="sight" role="tab" aria-selected="true" aria-controls="sight">
-        <img src="/img/atyadb-sight.webp" width="1200" height="960" loading="lazy" alt="AtyaDB Sight instance page with activity, top statements and waits">
-        <h3>AtyaDB Sight</h3>
-        <span class="pf-pill observe">Observe</span>
-        <p class="k">Database Monitoring &amp; Observability</p>
-        <p class="v">Monitor. Analyze. Optimize.</p>
-        <p class="d">Priced by the number of monitored instances — free for one, no time limit.</p>
-        <span class="pf-btn">See Sight pricing</span>
-      </button>
-      <button type="button" class="pf-item" data-p="control" role="tab" aria-selected="false" aria-controls="control">
-        <img src="/img/atyadb-control.webp" width="1200" height="960" loading="lazy" alt="AtyaDB Control findings ranked by severity">
-        <h3>AtyaDB Control</h3>
-        <span class="pf-pill operate">Operate</span>
-        <p class="k">AI Virtual DBA &amp; Operations</p>
-        <p class="v">Investigate. Automate. Control.</p>
-        <p class="d">Priced per database server — one database is free, no time limit.</p>
-        <span class="pf-btn">See Control pricing</span>
-      </button>
-    </div>
+  <div class="switch" role="tablist" aria-label="Choose a product">
+    <button type="button" data-p="sight" role="tab" aria-selected="true" aria-controls="sight">
+      <span class="ic obs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg></span>
+      AtyaDB Sight
+    </button>
+    <button type="button" data-p="control" role="tab" aria-selected="false" aria-controls="control">
+      <span class="ic ops" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>
+      AtyaDB Control
+    </button>
   </div>
+  <p class="lead">Licences are verified offline — no phone-home. Prices are in US dollars, and paying for a year gives you two months free.</p>
 </div></section>
 
 <!-- SIGHT -->
@@ -241,7 +225,7 @@
 document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){
   var panes={sight:document.getElementById('sight'),control:document.getElementById('control')};
-  var btns=[].slice.call(document.querySelectorAll('.pf-grid .pf-item'));
+  var btns=[].slice.call(document.querySelectorAll('.switch button'));
   function show(p,scroll){
     if(!panes[p])p='sight';
     for(var k in panes){panes[k].classList.toggle('active',k===p);}
