@@ -71,10 +71,14 @@
 <main class="doc">
 <div class="bc"><a href="./">Docs</a> / AtyaDB Sight / Reference</div>
 <h1>Release notes</h1>
-<p>The current version is <strong>6.8.0</strong>. See <a href="operations.html#upgrade">Upgrade</a> for the steps, and back up the data volume first.</p>
-<pre><code class="language-bash">docker pull atyadb/atyadb-sight:6.8.0
+<p>The current version is <strong>6.9.0</strong>. See <a href="operations.html#upgrade">Upgrade</a> for the steps, and back up the data volume first.</p>
+<pre><code class="language-bash">docker pull atyadb/atyadb-sight:6.9.0
 </code></pre>
 <p>Pin a version number in production. The <code>latest</code> tag moves with each release.</p>
+<h2 id="690">6.9.0</h2>
+<ul>
+<li><strong>Single sign-on (SSO).</strong> Optional OpenID Connect sign-on: point AtyaDB Sight at your own identity provider (Keycloak, Microsoft Entra ID, Google Workspace, Okta, or any OIDC provider) and map groups to the Admin and Viewer roles. It is off until you configure it, and the hub's own accounts keep working alongside it as a break-glass path. Point AtyaDB Sight and AtyaDB Control at the same provider for one sign-on across both. See <a href="admin.html#single-sign-on-sso">Single sign-on</a>.</li>
+</ul>
 <h2 id="680">6.8.0</h2>
 <ul>
 <li><strong>Refreshed branding and a new Docker image.</strong> Features, prices and licence keys are unchanged.</li>
@@ -149,7 +153,7 @@
 </ul>
 <nav class="pager" aria-label="Pages"><a class="pv" href="faq.html"><small>Previous</small>FAQ</a><span></span></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#680">6.8.0</a><a href="#6710">6.7.10</a><a href="#679">6.7.9</a><a href="#678">6.7.8</a><a href="#677">6.7.7</a><a href="#676">6.7.6</a><a href="#675">6.7.5</a><a href="#674">6.7.4</a><a href="#673">6.7.3</a><a href="#672">6.7.2</a><a href="#671">6.7.1</a><a href="#670">6.7.0</a><a href="#66">6.6</a><a href="#65">6.5</a><a href="#64">6.4</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#690">6.9.0</a><a href="#680">6.8.0</a><a href="#6710">6.7.10</a><a href="#679">6.7.9</a><a href="#678">6.7.8</a><a href="#677">6.7.7</a><a href="#676">6.7.6</a><a href="#675">6.7.5</a><a href="#674">6.7.4</a><a href="#673">6.7.3</a><a href="#672">6.7.2</a><a href="#671">6.7.1</a><a href="#670">6.7.0</a><a href="#66">6.6</a><a href="#65">6.5</a><a href="#64">6.4</a></nav>
 </div>
 <footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>
