@@ -65,5 +65,25 @@ The reset is recorded in the sign-in activity.
 
 You can adjust the limits in [Configuration](configuration.html#core-and-security).
 
-!!! note "Single sign-on"
-    The hub does not support SAML, OIDC or LDAP. To require company sign-on, put the hub behind a VPN or an authenticating proxy, and keep the hub's own accounts on.
+## Single sign-on (SSO)
+
+AtyaDB Sight can federate sign-in to your own identity provider over **OpenID Connect** — Keycloak, Microsoft Entra ID, Google Workspace, Okta, or any OIDC provider. It is **off until you configure it**, and the hub's own password accounts keep working alongside it as a break-glass path. SSO only establishes *who* the person is and maps your provider's claims onto a Sight role (Admin or Viewer); the read-only viewer rules still apply.
+
+Register AtyaDB Sight as a confidential OIDC client with your provider, set the redirect URI to `https://<your-host>/api/auth/sso/callback`, then set these environment variables:
+
+| Variable | What it does |
+| --- | --- |
+| `DBPULSE_SSO_ENABLED` | `1` to turn SSO on. |
+| `DBPULSE_SSO_ISSUER` | Your provider's issuer URL (the base of its `/.well-known/openid-configuration`). |
+| `DBPULSE_SSO_CLIENT_ID` | The client ID you registered. |
+| `DBPULSE_SSO_CLIENT_SECRET` | The client secret (keep it in a secret, not in an image). |
+| `DBPULSE_SSO_REDIRECT_URL` | `https://<your-host>/api/auth/sso/callback`. |
+| `DBPULSE_SSO_DEFAULT_ROLE` | Role for anyone without a mapped group: `viewer` (default) or `admin`. |
+| `DBPULSE_SSO_ROLE_CLAIM` | The token claim holding the person's groups. Default `groups`. |
+| `DBPULSE_SSO_ROLE_MAP` | Map a group to `admin`, e.g. `dba-admins=admin`. A mapped group can only *raise* the default role, never lower it. |
+| `DBPULSE_SSO_ALLOWED_DOMAINS` | Optional comma-separated e-mail domains allowed to sign in, e.g. `example.com`. |
+| `DBPULSE_SSO_PASSWORD_LOGIN` | `0` to hide the password form and require SSO (keep `1` for a break-glass path). |
+
+Only verified e-mail addresses are accepted. On first sign-in a matching local account (same e-mail) is linked; otherwise an account is created automatically with the mapped role. Each sign-in re-syncs the role from your provider, without ever removing your last admin. Sign-in is still protected by HTTPS; put the hub behind HTTPS if people reach it over a network.
+
+> **Cross-product SSO.** Point AtyaDB Sight and [AtyaDB Control](control-admin.html#single-sign-on-sso) at the same identity provider and people sign in to both with one set of credentials.

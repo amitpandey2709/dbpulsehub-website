@@ -19,7 +19,7 @@ You can use it today, but some features are still being finished. Scans, backups
 
 ## How do people sign in?
 
-Each person has their own username and password, and one of four [roles](control-admin.html). An administrator adds people and can switch an account off. Single sign-on (SSO) is not built in yet. If people reach it over a network, put it behind HTTPS.
+Each person has their own username and password, and one of four [roles](control-admin.html). An administrator adds people and can switch an account off. **Single sign-on** over OpenID Connect is optional: point it at your own identity provider (Keycloak, Entra ID, Google Workspace, Okta, any OIDC provider) and map groups to roles — see [Single sign-on](control-admin.html#single-sign-on-sso). It is off until configured, and password sign-in keeps working alongside it. If people reach it over a network, put it behind HTTPS.
 
 ## What happens if it restarts in the middle of something?
 
