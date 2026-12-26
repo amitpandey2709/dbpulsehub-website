@@ -408,8 +408,8 @@
           headers:{'Content-Type':'application/json', Accept:'application/json'},
           body:JSON.stringify({
             access_key:WEB3FORMS_KEY,
-            subject:'AtyaDB Sight \u2014 download request',
-            from_name:'AtyaDB Sight website',
+            subject:'AtyaDB \u2014 download request',
+            from_name:'AtyaDB website',
             name:lead.firstName+' '+lead.lastName,
             email:lead.email,
             company:lead.company||'-',
@@ -418,7 +418,9 @@
         }).catch(function(){});
       }catch(_){}
     }
-    window.location.href='downloads.html';
+    var dest='downloads.html';
+    try{dest=sessionStorage.getItem('dbpulse_return')||dest;sessionStorage.removeItem('dbpulse_return');}catch(_){}
+    window.location.href=dest;
   });
 })();
 </script>
