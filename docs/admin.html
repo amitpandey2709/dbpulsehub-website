@@ -147,13 +147,66 @@
 <li>Changes made from a browser must come from the hub's own address.</li>
 </ul>
 <p>You can adjust the limits in <a href="configuration.html#core-and-security">Configuration</a>.</p>
-<div class="admonition note">
-<p class="admonition-title">Single sign-on</p>
-<p>The hub does not support SAML, OIDC or LDAP. To require company sign-on, put the hub behind a VPN or an authenticating proxy, and keep the hub's own accounts on.</p>
-</div>
+<h2 id="single-sign-on-sso">Single sign-on (SSO)</h2>
+<p>AtyaDB Sight can federate sign-in to your own identity provider over <strong>OpenID Connect</strong> — Keycloak, Microsoft Entra ID, Google Workspace, Okta, or any OIDC provider. It is <strong>off until you configure it</strong>, and the hub's own password accounts keep working alongside it as a break-glass path. SSO only establishes <em>who</em> the person is and maps your provider's claims onto a Sight role (Admin or Viewer); the read-only viewer rules still apply.</p>
+<p>Register AtyaDB Sight as a confidential OIDC client with your provider, set the redirect URI to <code>https://&lt;your-host&gt;/api/auth/sso/callback</code>, then set these environment variables:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DBPULSE_SSO_ENABLED</code></td>
+<td><code>1</code> to turn SSO on.</td>
+</tr>
+<tr>
+<td><code>DBPULSE_SSO_ISSUER</code></td>
+<td>Your provider's issuer URL (the base of its <code>/.well-known/openid-configuration</code>).</td>
+</tr>
+<tr>
+<td><code>DBPULSE_SSO_CLIENT_ID</code></td>
+<td>The client ID you registered.</td>
+</tr>
+<tr>
+<td><code>DBPULSE_SSO_CLIENT_SECRET</code></td>
+<td>The client secret (keep it in a secret, not in an image).</td>
+</tr>
+<tr>
+<td><code>DBPULSE_SSO_REDIRECT_URL</code></td>
+<td><code>https://&lt;your-host&gt;/api/auth/sso/callback</code>.</td>
+</tr>
+<tr>
+<td><code>DBPULSE_SSO_DEFAULT_ROLE</code></td>
+<td>Role for anyone without a mapped group: <code>viewer</code> (default) or <code>admin</code>.</td>
+</tr>
+<tr>
+<td><code>DBPULSE_SSO_ROLE_CLAIM</code></td>
+<td>The token claim holding the person's groups. Default <code>groups</code>.</td>
+</tr>
+<tr>
+<td><code>DBPULSE_SSO_ROLE_MAP</code></td>
+<td>Map a group to <code>admin</code>, e.g. <code>dba-admins=admin</code>. A mapped group can only <em>raise</em> the default role, never lower it.</td>
+</tr>
+<tr>
+<td><code>DBPULSE_SSO_ALLOWED_DOMAINS</code></td>
+<td>Optional comma-separated e-mail domains allowed to sign in, e.g. <code>example.com</code>.</td>
+</tr>
+<tr>
+<td><code>DBPULSE_SSO_PASSWORD_LOGIN</code></td>
+<td><code>0</code> to hide the password form and require SSO (keep <code>1</code> for a break-glass path).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only verified e-mail addresses are accepted. On first sign-in a matching local account (same e-mail) is linked; otherwise an account is created automatically with the mapped role. Each sign-in re-syncs the role from your provider, without ever removing your last admin. Sign-in is still protected by HTTPS; put the hub behind HTTPS if people reach it over a network.</p>
+<blockquote>
+<p><strong>Cross-product SSO.</strong> Point AtyaDB Sight and <a href="control-admin.html#single-sign-on-sso">AtyaDB Control</a> at the same identity provider and people sign in to both with one set of credentials.</p>
+</blockquote>
 <nav class="pager" aria-label="Pages"><a class="pv" href="backups.html"><small>Previous</small>Backups</a><a class="nx" href="licensing.html"><small>Next</small>Licences</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#create-the-first-admin">Create the first admin</a><a href="#add-people">Add people</a><a href="#review-sign-ins">Review sign-ins</a><a href="#reset-a-lost-password">Reset a lost password</a><a href="#how-sign-in-is-protected">How sign-in is protected</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#create-the-first-admin">Create the first admin</a><a href="#add-people">Add people</a><a href="#review-sign-ins">Review sign-ins</a><a href="#reset-a-lost-password">Reset a lost password</a><a href="#how-sign-in-is-protected">How sign-in is protected</a><a href="#single-sign-on-sso">Single sign-on (SSO)</a></nav>
 </div>
 <footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>

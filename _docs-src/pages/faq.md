@@ -39,7 +39,7 @@ It keeps counting for 14 days. After that, instances you have already added are 
 
 ## Does it support single sign-on?
 
-Not yet. The hub has its own accounts with Admin and Viewer roles. See [Users and sign-in](admin.html).
+Yes. AtyaDB Sight can federate sign-in to your own identity provider over OpenID Connect (Keycloak, Entra ID, Google Workspace, Okta, any OIDC provider) and map groups to the Admin and Viewer roles. It is off until you configure it, and the hub's own password accounts keep working alongside it. See [Single sign-on](admin.html#single-sign-on-sso).
 
 ## Can it run without internet access?
 

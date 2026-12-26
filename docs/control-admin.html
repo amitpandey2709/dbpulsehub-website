@@ -103,8 +103,66 @@
 <ul>
 <li>Each person has their own username and password.</li>
 <li>An administrator adds people and can switch an account off at any time.</li>
-<li>Single sign-on (SSO) is not built in yet. If people reach AtyaDB Control over a network, put it <a href="control-install.html#put-it-behind-https">behind HTTPS</a>.</li>
+<li>Single sign-on (SSO) is optional and off until you configure it — see below.</li>
+<li>If people reach AtyaDB Control over a network, put it <a href="control-install.html#put-it-behind-https">behind HTTPS</a>.</li>
 </ul>
+<h2 id="single-sign-on-sso">Single sign-on (SSO)</h2>
+<p>AtyaDB Control can federate sign-in to your own identity provider over <strong>OpenID Connect</strong> — Keycloak, Microsoft Entra ID, Google Workspace, Okta, or any OIDC provider. It is <strong>off until you configure it</strong>, and password sign-in keeps working alongside it as a break-glass path. SSO only establishes <em>who</em> the person is and maps your provider's claims onto a Control role; it never grants a licence and never bypasses the role or approval checks.</p>
+<p>Register AtyaDB Control as a confidential OIDC client with your provider, set the redirect URI to <code>https://&lt;your-host&gt;/api/auth/sso/callback</code>, then set these environment variables:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VDBA_SSO_ENABLED</code></td>
+<td><code>1</code> to turn SSO on.</td>
+</tr>
+<tr>
+<td><code>VDBA_SSO_ISSUER</code></td>
+<td>Your provider's issuer URL (the base of its <code>/.well-known/openid-configuration</code>).</td>
+</tr>
+<tr>
+<td><code>VDBA_SSO_CLIENT_ID</code></td>
+<td>The client ID you registered.</td>
+</tr>
+<tr>
+<td><code>VDBA_SSO_CLIENT_SECRET</code></td>
+<td>The client secret (keep it in a secret, not in an image).</td>
+</tr>
+<tr>
+<td><code>VDBA_SSO_REDIRECT_URL</code></td>
+<td><code>https://&lt;your-host&gt;/api/auth/sso/callback</code>.</td>
+</tr>
+<tr>
+<td><code>VDBA_SSO_DEFAULT_ROLE</code></td>
+<td>Role for anyone who signs in without a mapped group. Default <code>viewer</code>.</td>
+</tr>
+<tr>
+<td><code>VDBA_SSO_ROLE_CLAIM</code></td>
+<td>The token claim holding the person's groups. Default <code>groups</code>.</td>
+</tr>
+<tr>
+<td><code>VDBA_SSO_ROLE_MAP</code></td>
+<td>Map groups to roles, e.g. <code>dba-admins=admin,dba-ops=operator</code>. A mapped group can only <em>raise</em> the default role, never lower it.</td>
+</tr>
+<tr>
+<td><code>VDBA_SSO_ALLOWED_DOMAINS</code></td>
+<td>Optional comma-separated e-mail domains allowed to sign in, e.g. <code>example.com</code>.</td>
+</tr>
+<tr>
+<td><code>VDBA_SSO_PASSWORD_LOGIN</code></td>
+<td><code>0</code> to hide the password form and require SSO (keep <code>1</code> for a break-glass path).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only verified e-mail addresses are accepted. On first sign-in a matching local account (same e-mail) is linked; otherwise an account is created automatically with the mapped role. Each sign-in re-syncs the role from your provider, so group changes take effect on the next login — without ever removing your last administrator. Keep at least one local admin password for emergencies.</p>
+<blockquote>
+<p><strong>Cross-product SSO.</strong> Point AtyaDB Control and <a href="admin.html#single-sign-on-sso">AtyaDB Sight</a> at the same identity provider and people sign in to both with one set of credentials.</p>
+</blockquote>
 <h2 id="who-can-approve">Who can approve</h2>
 <ul>
 <li><strong>One approver</strong> (or a <a href="control-fixes.html#policies">policy</a>) is enough for low and medium-risk changes.</li>
@@ -122,7 +180,7 @@
 <p>The audit log is also reachable through the <a href="control-api.html">API</a> for your own automation and archiving.</p>
 <nav class="pager" aria-label="Pages"><a class="pv" href="control-install.html"><small>Previous</small>Install and upgrade</a><a class="nx" href="control-licensing.html"><small>Next</small>Licences and plans</a></nav>
 </main>
-<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#roles">Roles</a><a href="#signing-in">Signing in</a><a href="#who-can-approve">Who can approve</a><a href="#audit-log">Audit log</a></nav>
+<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#roles">Roles</a><a href="#signing-in">Signing in</a><a href="#single-sign-on-sso">Single sign-on (SSO)</a><a href="#who-can-approve">Who can approve</a><a href="#audit-log">Audit log</a></nav>
 </div>
 <footer><div class="wrap">&copy; <span id="yr">2026</span> AtyaDB &middot; <a href="/">atyadb.com</a> &middot; <a href="mailto:hello@atyadb.com">hello@atyadb.com</a></div></footer>
 <script src="docs.js?v=2" defer></script>

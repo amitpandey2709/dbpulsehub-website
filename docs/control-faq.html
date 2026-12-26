@@ -79,7 +79,7 @@
 <h2 id="what-does-public-preview-mean">What does public preview mean?</h2>
 <p>You can use it today, but some features are still being finished. Scans, backups, and planned switchovers on MySQL and MariaDB have been tested on real servers. Many other changes have mostly been tested on simulated ones, so try them on a test database first.</p>
 <h2 id="how-do-people-sign-in">How do people sign in?</h2>
-<p>Each person has their own username and password, and one of four <a href="control-admin.html">roles</a>. An administrator adds people and can switch an account off. Single sign-on (SSO) is not built in yet. If people reach it over a network, put it behind HTTPS.</p>
+<p>Each person has their own username and password, and one of four <a href="control-admin.html">roles</a>. An administrator adds people and can switch an account off. <strong>Single sign-on</strong> over OpenID Connect is optional: point it at your own identity provider (Keycloak, Entra ID, Google Workspace, Okta, any OIDC provider) and map groups to roles — see <a href="control-admin.html#single-sign-on-sso">Single sign-on</a>. It is off until configured, and password sign-in keeps working alongside it. If people reach it over a network, put it behind HTTPS.</p>
 <h2 id="what-happens-if-it-restarts-in-the-middle-of-something">What happens if it restarts in the middle of something?</h2>
 <p>Work is saved before it starts. Scans, investigations and backups start again. A change that was cut off is never repeated by itself: it tells you how far it got, so a person can check and decide.</p>
 <h2 id="which-databases-does-it-support">Which databases does it support?</h2>
